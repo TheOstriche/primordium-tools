@@ -9,7 +9,8 @@
 - History:
   - 2026-12-08 S-001: registered at import.
   - 2026-12-26 S-002: guided character creation added (questions, suggested characters, step-by-step choices); offline version primordium-v21.
-  - 2026-12-26 S-003: reworked after the owner's review: introduction, skills and background together, trait limits, wealth and equipment apart; Damage bonus and magic focuses added; offline version primordium-v31. Uncommitted.
+  - 2026-12-26 S-003: reworked after the owner's review: introduction, skills and background together, trait limits, wealth and equipment apart; Damage bonus and magic focuses added; offline version primordium-v31.
+  - 2026-12-27 S-004: skills and background open straight from race; dice and cards fold; way back to the front page.
 
 ## W-002: Codex
 - Type: build (phone web app)
@@ -81,4 +82,14 @@
 - Status: ready (the owner brings the changes into the written guides)
 - Notes: Every game text that differs from the guides as of 2026-11-13, old beside new, in the order of the Game Guide, Skill Guide, NPC Guide and Game Master's Guide.
 - History:
-  - 2026-12-26 S-003: created from the data itself, 132 changes.
+  - 2026-12-26 S-003: created from the data itself.
+  - 2026-12-27 S-004: completed to 139 changes (two creatures, the Avichai point, shop stock and other GM notes were missing); `docs/guide-update-brief.md` added.
+
+## W-010: Handoff package for the claude.ai Project
+- Type: tool and generated folder
+- Location: `tools/pack-claude-project.js` writes `exports/claude-ai/` (not in git)
+- Current version: 2026-12-27
+- Status: ready (the owner uploads it)
+- Notes: The files to upload, the Project instructions to paste, a first message, and steps for the owner. Run it again after any change to rules, data or context.
+- History:
+  - 2026-12-27 S-004: created for the update of the written guides.

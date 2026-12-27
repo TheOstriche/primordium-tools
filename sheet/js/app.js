@@ -139,6 +139,7 @@ const TAPS = [
     if (confirm(`Delete ${c.name || 'this character'}? This can not be undone unless you have a backup.`)) { delete db[d.delchar]; saveNow(); toast([`Deleted ${c.name || 'character'}`]); }
     listView();
   }],
+  ['fold', d => { toggleFold(d.fold); charView(current.id); $(`[data-fold="${d.fold}"]`).focus({ preventScroll: true }); }],
   ['tab', d => charView(current.id, d.tab)],
   ['sk', d => stepSkill(d.sk, d.kind, Number(d.by))],
   ['s', d => { set(current, d.s, n(get(current, d.s)) + Number(d.by)); rerender(); }],

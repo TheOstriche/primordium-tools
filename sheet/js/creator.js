@@ -46,7 +46,7 @@ const bar = (at, of, label) => `<div class="ccprog" role="img" aria-label="${esc
 function footHTML() {
   const s = making.step;
   if (s === 'start') return '';
-  const wait = s === 'kit' && !making.side ? 'Pick either one. You can switch at any time.' : Make.blocker(making), last = s === 'finish';
+  const wait = Make.blocker(making), last = s === 'finish';
   const next = s === 'quiz' ? (making.answers[Make.questions(making)[making.q].id] ? 'Next' : '') : s === 'builds' ? '' : last ? 'Create character' : 'Next';
   return `<div class="ccbar"><div>
     ${wait && !last ? `<p>${esc(wait)}</p>` : ''}
@@ -92,21 +92,15 @@ const SCREENS = {
       <div class="pickers">${Object.keys(D.races).map(r => raceCard(r, pick && pick.race === r)).join('')}</div>`;
   },
 
-  // Skills and background traits on one step, because each changes what the other is worth. The player picks which to
-  // open first and switches freely; both balances stay in view, and either may be overspent until it is time to go on.
+  // Skills and background traits on one step, because each changes what the other is worth. It opens on
+  // skills and the player switches freely; both balances stay in view, and either may be overspent until it is time to go on.
   kit() {
-    const lead = 'Your skills are what you can do. Your background is who you were before. Each can change what you want from the other, so switch between them as often as you like.';
-    if (!making.side) {
-      return `<section><h2>Skills and background</h2><p class="lead">${lead}</p><h3>Where do you want to begin?</h3>
-        <button class="route" data-cc="side" data-v="skills"><b>Skills first</b><span>Decide what you can do, then choose a background that supports it.</span></button>
-        <button class="route" data-cc="side" data-v="traits"><b>Background first</b><span>Decide who you were, then choose skills that fit.</span></button></section>`;
-    }
     const b = Make.budget(making), tleft = Make.traitsLeft(making), on = making.side;
     const tab = (side, title, left) => `<button role="tab" aria-selected="${on === side}" data-cc="side" data-v="${side}" class="${left < 0 ? 'over' : left === 0 ? 'done' : ''}"><b>${title}</b><span>${left < 0 ? `${-left} over` : `${left} left`}</span></button>`;
     const chosen = on === 'skills'
       ? Make.trained(making).map(s => `<button class="chosen" data-cc="about" data-v="${esc(s)}">${esc(s)} ${Make.tierOf(making, s)}</button>`)
       : making.traits.map(x => `<button class="chosen" data-cc="trait" data-v="${esc(x)}" aria-label="Remove ${esc(x)}">${esc(x)} ×</button>`);
-    return `<section class="kithead"><h2>Skills and background</h2></section>
+    return `<section class="kithead"><h2>Skills and background</h2><p class="lead">Each can change what you want from the other, so switch between them as often as you like.</p></section>
       <div class="tally"><div class="kittabs" role="tablist">${tab('skills', 'Skills', b.left)}${tab('traits', 'Background', tleft)}</div>
         <div>${chosen.join('') || `<span>${on === 'skills' ? 'Nothing trained yet.' : `No traits yet. Up to ${PrimordiumCharacter.TRAIT_MAX}, or none.`}</span>`}${on === 'traits' && chosen.length ? `<span class="count">${chosen.length} of ${PrimordiumCharacter.TRAIT_MAX}</span>` : ''}</div></div>
       ${on === 'skills' ? skillsHTML() : traitsHTML()}`;
@@ -267,7 +261,6 @@ function finishCreating() {
   const c0 = Make.unready(making);
   if (c0) {
     toast([Make.blocker(making, c0)]);
-    if (c0 === 'kit' && !making.side) making.side = 'skills';
     if (c0 !== 'finish') return goStep(c0);
     const box = $('[data-ccf="name"]'); if (box) box.focus();
     return;
@@ -300,7 +293,7 @@ const CC = {
     making.answers[q.id] = v;
     moveStep(1);
   },
-  build(v) { Make.applyBuild(making, Number(v)); making.side = ''; goStep('race'); },
+  build(v) { Make.applyBuild(making, Number(v)); making.side = 'skills'; goStep('race'); },
   race(v) { making.race = v; redrawStep(); },
   tsection(v) { traitSection = v; createView(); },
   sgroup(v) { skillGroup = v; createView(); },

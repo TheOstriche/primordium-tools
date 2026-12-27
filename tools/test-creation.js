@@ -125,7 +125,7 @@ const round = M.shaped(JSON.parse(JSON.stringify(d)));
 check(JSON.stringify(round) === JSON.stringify({ ...d, step: 'start' }) || JSON.stringify(round) === JSON.stringify(d), 'a draft reads back as it was saved');
 check([null, 1, 'x', [], {}, { v: 9 }].every(x => M.shaped(x) === null), 'something that is not a draft is refused');
 const odd = M.shaped({ v: 1, step: 'nope', race: '__proto__', traits: ['x', 'Strong', 'Strong', 7], skills: { constructor: 3, Sword: 99, Dagger: -1, Bow: 1.5 }, gear: ['x', 'Sword'], wealth: 9, gearRoll: 2, side: 'x', answers: { role: '<b>' }, trin: null, tier: 1, name: 5 });
-check(odd.step === 'start' && odd.race === '' && odd.traits.join() === 'Strong' && JSON.stringify(odd.skills) === '{"Sword":1}' && odd.gear.join() === 'Sword' && !odd.wealth && !Object.keys(odd.answers).length && odd.tier === 0 && odd.name === '' && odd.side === '', 'unknown values in a damaged draft are dropped');
+check(odd.step === 'start' && odd.race === '' && odd.traits.join() === 'Strong' && JSON.stringify(odd.skills) === '{"Sword":1}' && odd.gear.join() === 'Sword' && !odd.wealth && !Object.keys(odd.answers).length && odd.tier === 0 && odd.name === '' && odd.side === 'skills', 'unknown values in a damaged draft are dropped');
 
 check(M.shaped({ v: 1, step: 'traits', race: 'Trin' }).step === 'kit' && M.shaped({ v: 1, traits: ['Quick', 'Fast', 'Sonic'] }).traits.join() === 'Fast', 'a draft saved before this change opens on the joined step, within the trait limits');
 

@@ -30,6 +30,7 @@
 <main id="view"></main>
 <nav id="tabs" class="tabs" hidden></nav>
 <dialog id="menu">
+  <a class="btn ghost homelink" data-tools-home></a>
   <h2>Backup</h2>
   <p>Characters are saved on this device. Export a backup to move them to another phone or keep them safe.</p>
   <button id="exportBtn" class="btn">Export all characters</button>
@@ -45,6 +46,7 @@
 <dialog id="sheet" class="bottom" aria-label="Choose"></dialog>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <!-- Shared rules and game data (../shared/), then the sheet's own lists and code, in this order -->
+<script src="../shared/tools-menu.js"></script>
 <script src="../shared/core.js"></script>
 <script src="../shared/items-data.js"></script>
 <script src="../shared/items.js"></script>

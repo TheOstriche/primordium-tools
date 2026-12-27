@@ -28,6 +28,8 @@ for (const [page, phoneApp] of Object.entries(PAGES)) {
   // No modules and no inline scripts: the GM tool opens from a double-clicked file, and the phone apps' security
   // policy only allows this site's own script files.
   check(!/<script\b[^>]*type="module"/.test(html) && !/<script\b(?![^>]*\bsrc=)[^>]*>\s*\S/.test(html), `${page}: plain script files only (no modules, no inline scripts)`);
+  // Every tool leads back to the front page from the ⋯ menu in its corner.
+  if (page !== 'index.html') check(files.includes('shared/tools-menu.js') && (/data-tools-(?:menu|home)/.test(html) || /PrimordiumTools\.home/.test(fs.readFileSync(path.join(root, path.dirname(page), 'js/app.js'), 'utf8'))), `${page}: has the way back to the front page`);
   if (!phoneApp) continue;
   check(/http-equiv="Content-Security-Policy"/.test(html) && !/\son[a-z]+="/.test(html), `${page}: has its security policy and no inline event handlers`);
 

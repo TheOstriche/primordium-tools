@@ -247,3 +247,19 @@
 - Why: The owner approved the whole list. These abilities had lost more than about 15%, or applied far more stacks, under the Damage bonus. Afterwards all of them are within 8% of their old damage except Legacy of War (83% on two targets, 96% on one).
 - Alternatives considered: leaving Whistling Dagger and Blade Dash as they are (kept: they lose a point or two to the half bonus on Quick abilities).
 - Resolves: Q-023
+
+## D-032: The skills and background step opens straight away
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: Next from race goes straight to the skills and background step, open on skills, with the switch between the two. The "Where do you want to begin?" screen is gone. This refines D-022; the rest of it stands. The owner is happy with the questionnaire for now.
+- Why: The owner: the extra screen is not needed.
+- Alternatives considered: none recorded.
+- Resolves: none
+
+## D-033: Every tool leads back to the front page from its ⋯ menu, and the dice and cards fold away
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: "All Primordium tools" is the first entry of the ⋯ menu in the corner of the sheet, Codex, GM tool and map (`shared/tools-menu.js`). On the sheet's Overview, tapping the Dice or Cards heading folds that section; the phone remembers, and it is not saved with a character.
+- Why: The owner wanted an easy way back from any tool, and a way to clear crowded screens.
+- Alternatives considered: none recorded.
+- Resolves: none

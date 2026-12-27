@@ -16,10 +16,10 @@
   /* ---------- the draft ---------- */
   // skills holds only the tiers bought with points; tiers a trait gives are added on top (freeSkills).
   // traitPick: { trait name: skill } for a trait that starts one of several skills. side: which half of the "kit" step is
-  // open, 'skills' or 'traits' ('' until the player picks where to begin). magicPick: the magic a race's own point trains. wealth and gearRoll are the two D4 rolls.
+  // open, 'skills' or 'traits'. magicPick: the magic a race's own point trains. wealth and gearRoll are the two D4 rolls.
   const blankDraft = () => ({
     v: 1, step: 'start', route: 'browse', q: 0, answers: {}, build: null, race: '', trin: { dmg: '', a: '', b: '' },
-    side: '', traits: [], traitPick: {}, skills: {}, magicPick: '', wealth: 0, gearRoll: 0, gear: [], tier: 0, name: ''
+    side: 'skills', traits: [], traitPick: {}, skills: {}, magicPick: '', wealth: 0, gearRoll: 0, gear: [], tier: 0, name: ''
   });
   // A saved draft, read back safely: anything this version does not know is dropped.
   function shaped(raw) {

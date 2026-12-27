@@ -289,6 +289,8 @@
     $('btn-close-details').onclick = () => { P.mapDetails(false); E.select(null); };
     if (prefs.browse) browse(true);
     menu($('btn-more'), () => [
+      [PrimordiumTools.LABEL, PrimordiumTools.home, navigator.onLine !== false || location.protocol === 'file:'],
+      null,
       ['Copy a link to this view', async () => { const url = location.href.split('#')[0] + link(); toast((await copy(url)) ? 'Link copied. It opens the map at this spot and zoom.' : url); }],
       ['How to use the map', () => dialog('How to use the map', P.help(), [])],
       ['Export a picture…', exportDialog],

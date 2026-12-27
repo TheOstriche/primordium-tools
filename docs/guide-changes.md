@@ -243,6 +243,12 @@ These change how you play, so talk to your GM first. One at most.
 
 **Removed:** Sonic, Perfectly Attuned, Politician, Night Stalker, Disdain for Magic, Disdain for Barbarism, Bound Spirit.
 
+### Races
+
+**Avichai, special attribute**
+- Was: Start with a skill point in a magic skill.
+- Now: Start with one extra skill point in a magic skill. It is separate from your 2 starting points, and can not go to a skill you spent one of them on.
+
 ### Items
 
 **Magic focus** (new). Anything held that magic can flow through: a wand, staff, orb, or instrument. It is made of the same materials as weapons, has a weapon's Condition, and its tier counts toward the Damage bonus of every magic. Prices, Tier 0 to 7: 50, 100, 200, 420, 850, 1,750, 3,600, 7,250 marks. Sold by Mage merchants.
@@ -601,6 +607,14 @@ These change how you play, so talk to your GM first. One at most.
 
 ## NPC Guide
 
+**Bandit Lord (attributes)**
+- Was: Rally the Band: Quick, once per combat. Every allied outlaw within 10M may immediately move up to 3M and gains +1 attack bonus until the end of the phase. Call for Ransom: When a player character is downed within its sight, the Bandit Lord may order them taken alive. Its allies stop attacking that character, and the GM may let the party bargain for them after the fight. Boss: takes two turns each phase (each rolls on its tactics table). Usually fights with a Bandit Lieutenant and a band of Bandits nearby.
+- Now: Rally the Band: Quick, once per combat. Every allied outlaw within 10M may immediately move up to 3M and gains +1 temporary Damage bonus until the end of the phase. Call for Ransom: When a player character is downed within its sight, the Bandit Lord may order them taken alive. Its allies stop attacking that character, and the GM may let the party bargain for them after the fight. Boss: takes two turns each phase (each rolls on its tactics table). Usually fights with a Bandit Lieutenant and a band of Bandits nearby.
+
+**Ash Corsair Warlord (attributes)**
+- Was: War Horn: Quick, once per combat. Every allied Ash Corsair within 10M gains +2 attack bonus until the end of the phase. 50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.
+- Now: War Horn: Quick, once per combat. Every allied Ash Corsair within 10M gains +2 temporary Damage bonus until the end of the phase. 50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.
+
 Humanoids that fight with player skills use the same Damage bonus: damage stat + weapon tier + path tier.
 
 ## Game Master's Guide
@@ -617,4 +631,9 @@ Target numbers are now only here, as suggestions. New section:
 - Abilities outside combat (D10): around 4 for Rare, 7 for Epic, 9 for Legendary.
 - Persuasion: beating the difficulty by about 5 can move an attitude two steps; failing by about 5 moves it one step worse.
 
-How the Damage bonus works when the GM runs a humanoid is in the Game Guide's Damage section above.
+Other places to change:
+
+- **Humanoids:** they use the same Damage bonus as players (the Game Guide's Damage section above). The old modifier per die is gone from here too.
+- **Starting equipment:** the GM rolls the D4 with the player and decides what the equipment includes, after hearing about the character.
+- **Shops:** Mage merchants also sell the Magic focus.
+- **Enemy budgets:** the numbers stay. They were worked out with the old modifier, and average damage under the Damage bonus is close to it.

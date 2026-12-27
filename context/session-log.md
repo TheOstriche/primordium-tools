@@ -17,3 +17,9 @@
 - Decisions: D-019 to D-031 added.
 - Questions: Q-014, Q-015, Q-016, Q-018, Q-019 resolved, A-007, A-008 confirmed; Q-017, Q-021, Q-022 and Q-023 resolved; Q-020, A-010 and A-011 open.
 - Files changed: `sheet/`, `shared/primordium-data.js`, `shared/guide-data.js`, `shared/character-rules.js`, `codex/js/`, `gm/js/reference.js`, `tools/`, docs; context: state v3 to v7, plan v3, knowledge v3, decisions, questions, work-products, session-log.
+
+## S-004 · 2026-12-27 · Small changes after the review
+- Summary: Removed the "where to begin" screen from the guided creation, put a way back to the front page in every tool's ⋯ menu, and made the sheet's dice and cards fold away. Then prepared the handoff for updating the written guides: a completed change list, a brief, and a packaging tool. The Avichai's special attribute now states D-024 in full.
+- Decisions: D-032, D-033 added.
+- Questions: A-009 confirmed for now.
+- Files changed: `shared/tools-menu.js` (new), `shared/theme.css`, `sheet/`, `codex/index.html`, `codex/style.css`, `gm/index.html`, `gm/css/style.css`, `map/index.html`, `map/js/app.js`, tests and docs; `docs/guide-update-brief.md` and `tools/pack-claude-project.js` (new); context: state v8 and v9, plan v4, decisions, questions, work-products, session-log.

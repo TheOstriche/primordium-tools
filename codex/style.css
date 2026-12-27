@@ -14,6 +14,9 @@ html,body{height:100%}
 .brand h1 b{color:var(--glow);font-weight:400}
 .brand small{font:500 .72rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gilt)}
 .brand .theme-btn{width:32px;height:32px}
+.brand h1{white-space:nowrap}
+@media (max-width:420px){.brand small{display:none}}   /* room for the title on one line */
+@media (max-width:340px){.brand h1{font-size:1.25rem}}
 .search{display:flex;align-items:center;gap:8px;background:var(--leaf);border:1px solid var(--rule);border-radius:var(--radius);padding:0 12px}
 .search:focus-within{border-color:var(--glow)}
 .search svg{flex:none;color:var(--ink-dim)}

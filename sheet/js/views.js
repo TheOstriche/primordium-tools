@@ -106,10 +106,14 @@ function damageHTML(T) {
     <p class="note">Roll your strikes, then hand the bonus out among them: all on one, or split. Armor comes off each strike. Add temporary bonuses once.</p></section>`;
 }
 
+// The heading of a section that folds away with a tap (folded, in store.js).
+const foldHead = (name, title, note = '') => `<h2 class="foldhead"><button data-fold="${name}" aria-expanded="${!folded.has(name)}"><span>${title}</span>${note ? `<small>${note}</small>` : ''}</button></h2>`;
+
 // The dice tray (same buttons as the Codex: ../shared/dice.js) and the quick rolls with this character's stats.
 function diceHTML(T) {
+  if (folded.has('dice')) return `<section class="dice">${foldHead('dice', 'Dice')}</section>`;
   const S = T.live, sg = v => (v >= 0 ? '+ ' : '- ') + Math.abs(v), ex = DICE.poolExpr(tray.pool, tray.mod);
-  return `<section class="dice"><h2>Dice</h2>
+  return `<section class="dice">${foldHead('dice', 'Dice')}
     <div class="tray compact">${DICE.FACES.map(f => DICE.trayButton(f, tray.pool.filter(x => x === f).length)).join('')}</div>
     <div class="pool"><code>${ex ? esc(ex) : 'Tap dice to build a roll'}</code>
       <div class="mini"><button data-mod="-1" aria-label="Minus one">−1</button><button data-mod="1" aria-label="Plus one">+1</button></div></div>
@@ -125,8 +129,10 @@ function diceHTML(T) {
 
 // The tactical deck, built from this character's Tactics (../shared/tactics-deck.js).
 function cardsHTML() {
+  const head = foldHead('cards', 'Cards', 'Tactics ' + esc(DK.levelLabel(tacLevel(current))));
+  if (folded.has('cards')) return `<section class="deck">${head}</section>`;
   const b = deckBuild(current);
-  return `<section class="deck"><div class="listbar"><h2>Cards</h2><span class="note">Tactics ${esc(DK.levelLabel(tacLevel(current)))}</span></div>
+  return `<section class="deck">${head}
     <div class="decklist">${RAR.filter(r => b.counts[r]).map(r => `<span class="r-${r}"><b>${b.counts[r]}</b> ${r}</span>`).join('')}</div>
     ${DK.render(deckState(current, b), b)}</section>`;
 }

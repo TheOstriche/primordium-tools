@@ -37,8 +37,8 @@
     <button type="button" class="pill" id="btn-measure" aria-pressed="false" title="Measure a distance (M)">Measure</button>
     <span class="save-status edit-only" id="status" role="status"></span>
     <button type="button" class="pill primary edit-only" id="btn-save" title="Save the map to its file (Ctrl+S)">Save</button>
-    <div class="menu-wrap right"><button type="button" class="pill" id="btn-more">More</button></div>
     <button type="button" data-theme-toggle></button>
+    <div class="menu-wrap right"><button type="button" class="pill" id="btn-more" aria-label="More" title="More">⋯</button></div>
   </div>
 
   <div id="banner" hidden></div>
@@ -74,6 +74,7 @@
   <div id="toasts" role="status" aria-live="polite"></div>
   <input type="file" id="file" accept=".json,application/json" hidden>
 
+  <script src="../shared/tools-menu.js"></script>
   <!-- The map: its data (generated from shared/map/primordium-map.json) and the rules of that data -->
   <script src="../shared/map/map-data.js"></script>
   <script src="../shared/map/map-model.js"></script>

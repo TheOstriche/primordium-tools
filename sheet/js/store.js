@@ -67,6 +67,13 @@ function saveDraft() {
 let making = null;               // the draft being created (null when not creating)
 let current = null;              // the open character (null on the list)
 let tab = 'overview';            // its open tab
+// Overview sections folded away ('dice', 'cards'): a choice about this phone's screen, so it is not part of a character.
+const FOLD_KEY = 'primordium.sheet.folded.v1';
+const folded = new Set((() => { try { return [].concat(JSON.parse(localStorage.getItem(FOLD_KEY)) || []); } catch (e) { return []; } })());
+function toggleFold(name) {
+  if (!folded.delete(name)) folded.add(name);
+  try { localStorage.setItem(FOLD_KEY, JSON.stringify([...folded])); } catch (e) { /* still folded until the page closes */ }
+}
 let editList = false;            // the character list shows Delete buttons
 const openGroups = new Set();    // skill groups left open on the Skills tab
 const tray = { pool: [], mod: 0, rolls: [] };   // the dice tray (kept until the page closes)

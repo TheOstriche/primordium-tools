@@ -145,7 +145,7 @@
 ### A-009: The questionnaire's questions and what each answer points to are Claude's first draft
 - Raised: 2026-12-26 · Session: S-002
 - Risk if wrong: medium
-- Status: unverified
+- Status: confirmed for now (D-032)
 - How to verify: The owner reads `sheet/creation-data.js` (or answers the questions a few times) and rewords or rebalances them.
 
 ### Q-016: How should the background trait costs be rebalanced?
@@ -206,4 +206,4 @@
 - Raised: 2026-12-26 · Session: S-003
 - Risk if wrong: low
 - Status: unverified
-- How to verify: The owner reads the "Now" lines in `docs/guide-changes.md`. Claude's readings: damage from speed rolls (Charging Impalement, Piercing Lance, Heaven's Fall), Momentum, Ambusher and Executioner's Chop are temporary Damage bonuses, so they are never multiplied; Sundering Hammerfall's doubled Strength counts twice inside the Damage bonus, so it is multiplied by rarity; Soul Tear gains no Damage bonus, as its old text said; "Rolls of 18+ are doubled" and similar lines (Superheated Firebolt, Beam of Incineration) mean the dice only.
+- How to verify: Claude on claude.ai asks the owner before updating the guides (`docs/guide-update-brief.md`), or the owner reads the "Now" lines in `docs/guide-changes.md`. Claude's readings: damage from speed rolls (Charging Impalement, Piercing Lance, Heaven's Fall), Momentum, Ambusher and Executioner's Chop are temporary Damage bonuses, so they are never multiplied; Sundering Hammerfall's doubled Strength counts twice inside the Damage bonus, so it is multiplied by rarity; Soul Tear gains no Damage bonus, as its old text said; "Rolls of 18+ are doubled" and similar lines (Superheated Firebolt, Beam of Incineration) mean the dice only.
