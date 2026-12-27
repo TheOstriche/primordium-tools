@@ -4,16 +4,16 @@ For Claude in the owner's claude.ai Project. The job: update the four written gu
 
 | Guide | What changes |
 |---|---|
-| Game Guide 2.0 | The most: damage, making checks, character creation, background traits, the magic focus, and small lines elsewhere |
-| Skill Guide 2.0 | 77 abilities and perks: new dice for some, one wording for damage bonuses in all |
-| Game Master's Guide 2.0 | A new section of suggested target numbers, and a few lines |
-| NPC Guide 2.0 | Two creatures, and how humanoids deal damage |
+| Game Guide 2.0 | The most: damage, making checks, character creation, background traits, the magic focus, and soul vessels, falling, stack limits, and small lines elsewhere |
+| Skill Guide 2.0 | 95 abilities and perks: new dice for some, one wording for damage bonuses in all, and new level limits |
+| Game Master's Guide 2.0 | A new section of suggested target numbers, a new way to build encounters, and a few lines |
+| NPC Guide 2.0 | The level of 139 creatures, two creatures' texts, and how humanoids deal damage |
 
 ## Which source wins
 
 1. **`guide-changes.md`**: every changed text, old beside new. The "Now" lines are the rules as the owner approved them.
 2. **`skills.md`, `races-and-traits.md`, `rules-text.md`, `items.md`, `npcs.md`, `gm-rules-and-scaling.md`**: the full current data, for checking.
-3. **`decisions.md`** (D-019 to D-031): why each rule changed.
+3. **`decisions.md`** (D-019 to D-037): why each rule changed.
 4. **The written guides**: right about everything the sources above do not mention. They hold prose, examples and lore the data does not.
 
 ## How to work
@@ -55,6 +55,16 @@ These examples are worked out and safe to use:
 - **Background traits:** use the sections and limits in `guide-changes.md`: one per stat, one age, one previous job, one gameplay changing, 6 in total. Normal rules out every other trait and all starting skill points.
 - **Starting wealth** and **starting equipment** are two separate D4 rolls. The second is made with the GM, who decides what it includes after hearing about the character.
 
+## Creature levels, in full
+
+A creature's level used to be the party level it suited, so a level 6 Boss was far stronger than a level 6 Standard. A level is now a creature's power, on one scale for every role. The points to cover:
+
+1. **NPC Guide:** change only the Level line of each creature in the table in `guide-changes.md`. HP, armor, damage and XP stay exactly as printed. Explain in the introduction what a level means.
+2. **Game Master's Guide:** building a fight is adding up the enemies' levels and comparing them with the table. Write the examples out.
+3. **XP** depends on the party level a creature was built for (its old level), which is why the printed numbers do not change.
+4. **Everything that names a creature's level** was rebalanced: soul trapping, summoning, reanimating, and two Warhammer perks. Soul shards are now one per level.
+5. **Players' levels did not change.** Only creatures moved.
+
 ## What players should not see
 
 The Game Guide and Skill Guide do not tell players what number a check needs, or that a natural 1 or 10 on a check always fails or succeeds. Use examples of easier and harder tasks instead. The numbers live only in the Game Master's Guide, clearly marked as suggestions.
@@ -76,6 +86,9 @@ The change list was made from the apps' copy of the rules, so the guides may rep
 | "2 skill points to spend in any skills" | Each in a different skill |
 | Sonic, Perfectly Attuned, Politician, Disdain for Magic, Disdain for Barbarism, Night Stalker, Bound Spirit | Removed traits |
 | "Staff or Focus" as a weapon type | Magic focus |
+| "more stacks than its level", "half its level", "stacks equal to its level" | The stack limit: level + 3, for players and creatures |
+| "half the creature's level" for soul shards; vessels that hold 10 | One shard per level; a vessel holds 15 and costs about 100 marks empty |
+| "SE per player" for judging a fight | Total enemy levels. SE stays only as a measure of XP and rewards |
 
 "Sneak attack bonuses" is a different thing and stays. So does "attack" on its own.
 

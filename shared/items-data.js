@@ -466,7 +466,17 @@ window.PRIMORDIUM_ITEMS = {
    "name": "Soul shard",
    "price": 25,
    "sell": 12,
-   "notes": "Kept in a soul vessel (10 each). Mage merchants sell at 25 marks and buy at 12."
+   "notes": "Kept in a soul vessel (15 each). Mage merchants sell at 25 marks and buy at 12."
+  },
+  {
+   "name": "Soul vessel",
+   "price": 100,
+   "holds": 15,
+   "stockQty": [
+    1,
+    3
+   ],
+   "notes": "Holds up to 15 soul shards. The price is for an empty one."
   }
  ],
  "gearTiers": [
@@ -604,6 +614,7 @@ window.PRIMORDIUM_ITEMS = {
   "Mage merchant": {
    "stock": [
     "Soul shard",
+    "Soul vessel",
     "Magic focus"
    ]
   }

@@ -11,6 +11,15 @@ function tierItems(c, skill, kind, t) {
   return kind === 'base' ? [...(t === 1 ? (d.base[0] || []) : []), ...(d.base[t] || [])] : ((d.paths[s.path] || {})[t] || []);
 }
 
+/* ---------- soul shards ---------- */
+// Soul Shards are belongings, not a passing effect: ending a combat or resting never removes them.
+const isShards = a => a.cat === 'resource' && a.type === 'Soul Shards';
+// How many a character can hold: 15 in each soul vessel carried, and 30 in themself with Fragmented Soul.
+function shardRoom(c) {
+  const vessels = (c.items || []).filter(i => /^soul vessel\b/i.test(i.name || '')).reduce((a, i) => a + Math.max(1, n(i.qty)), 0);
+  return vessels * PRIMORDIUM_ITEMS.other.find(o => o.name === 'Soul vessel').holds + (has(c, 'Fragmented Soul') ? 30 : 0);
+}
+
 /* ---------- totals ---------- */
 // Everything the screens show that is worked out from the sheet: stats (st: outside combat, live: with this
 // fight's effects), HP, armor, skill points, carrying, and warnings (notes) for the overview.
@@ -34,15 +43,15 @@ function totals(c) {
     live.SPD -= 2;
     notes.push(carried >= 2 * carryLimit ? 'Encumbered: −2 Speed, no running or rolled movement' : 'Encumbered: −2 Speed');
   }
-  const L = n(c.level);
+  const limit = Core.stackLimit(c.level);
   for (const a of c.aug) {
     const k = n(a.count);
     if (a.cat === 'stack' && a.type === 'Frozen') {
-      if (k > L) notes.push('Frozen solid: no actions until you recover');
-      else if (k >= Core.chilledAt(L)) notes.push('Chilled: no Defensive abilities; Quick abilities only as Standard on your turn');
+      if (k > limit) notes.push('Frozen solid: no actions until you recover');
+      else if (k >= Core.CHILLED_AT) notes.push('Chilled: no Defensive abilities; Quick abilities only as Standard on your turn');
     }
-    if (a.cat === 'stack' && a.type === 'Paralysis' && k > L) notes.push('Paralyzed: no actions until you recover');
-    if (a.cat === 'stack' && ['Calm', 'Anger', 'Fear'].includes(a.type) && k > L / 2) {
+    if (a.cat === 'stack' && a.type === 'Paralysis' && k > limit) notes.push('Paralyzed: no actions until you recover');
+    if (a.cat === 'stack' && ['Calm', 'Anger', 'Fear'].includes(a.type) && k > limit / 2) {
       notes.push(`${a.type}: roll Knowledge against 1D10 + ${k} or be ${({ Calm: 'calmed', Anger: 'enraged', Fear: 'terrified' })[a.type]}`);
     }
     if (a.cat === 'condition' && a.type === 'Disoriented') notes.push('Disoriented: abilities cost a card one rarity higher');

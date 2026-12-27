@@ -9,7 +9,7 @@ Read this file first. The files listed here are the current versions. Ignore any
 | Group | File | Version | Updated | Kind |
 |---|---|---|---|---|
 | charter | charter_v1.md | 1 | 2026-12-08 | snapshot |
-| state | state_v9.md | 9 | 2026-12-27 | snapshot |
+| state | state_v10.md | 10 | 2026-12-27 | snapshot |
 | plan | plan_v4.md | 4 | 2026-12-27 | snapshot |
 | knowledge | knowledge_v3.md | 3 | 2026-12-26 | snapshot |
 | decisions | decisions.md | - | 2026-12-26 | append |

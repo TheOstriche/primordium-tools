@@ -80,6 +80,18 @@
 - Status: open
 - Notes: Noticed in the map logic run and left as on the original map. (source: `map/docs/map-notes.md`)
 
+### Q-024: Night review items waiting on the owner
+- Raised: 2026-12-27 · Session: S-004
+- Priority: high
+- Status: open
+- Notes: One item is left: skills reach their last tier by level 6 or 7 while the enemy budget expects level 15 or 16 (B1); the owner will revisit it. When it changes, the encounter table and the creature levels must be worked out again, because both use the budget's reference players. The rest is settled: Bosses and levels (D-037), Gravity Shift and falling (D-035), soul shards (D-036).
+
+### Q-025: Which condensed level scale, and which new limits for the abilities that name a level?
+- Raised: 2026-12-27 · Session: S-004
+- Priority: high
+- Status: resolved (D-037)
+- Notes: Proposed to the owner: creature level = power / 5, giving levels 1 to 26, where levels simply add up in an encounter. Nothing is applied. The proposal and every ability limit are in `exports/level-proposal.md`.
+
 ## Assumptions
 
 ### A-001: The humanoid damage modifier is damage stat × (½ per D4 or D6, 1 per D8 to D12, 2 per D20) per die, plus weapon tier on the first strike

@@ -76,7 +76,7 @@ check(!oldWords.length, 'flat bonuses are called a Damage bonus, or a temporary 
 /* ---------- creatures ---------- */
 check(new Set(NPCS.map(n => n.name)).size === NPCS.length, `${NPCS.length} creatures, all names unique`);
 const badNpc = NPCS.filter(n => !Core.ROLES.includes(n.role) || !Core.TACTICS.includes(n.tactics) || !Core.SIZES.includes(n.size) ||
-  !same(Object.keys(n.stats), Core.STATS) || !Number.isInteger(n.level) || !Number.isFinite(n.armor) || !(Number.isFinite(n.hp) || (n.hp == null && n.specialHp)));
+  !same(Object.keys(n.stats), Core.STATS) || !(Number.isInteger(n.level) && n.level > 0) || !(Number.isInteger(n.partyLevel) && n.partyLevel > 0) || !Number.isFinite(n.armor) || !(Number.isFinite(n.hp) || (n.hp == null && n.specialHp)));
 check(!badNpc.length, 'every creature has a valid role, tactics, size, level, armor, HP (or special HP), and six stats', badNpc.map(n => n.name));
 const badAb = NPCS.flatMap(n => (n.abilities || []).filter(a => !Core.RARITIES.includes(a.rarity) || !a.text).map(a => n.name + ' / ' + a.name));
 check(!badAb.length, 'every creature ability has a rarity and text', badAb);

@@ -16,7 +16,7 @@
 
   function blank() {
     return {
-      name: '', family: '', role: 'Standard', level: 1, tactics: 'Basic', hp: 27, armor: 0, size: 'Average',
+      name: '', family: '', role: 'Standard', level: 1, partyLevel: 1, tactics: 'Basic', hp: 27, armor: 0, size: 'Average',
       alignment: 'Neutral', stats: { STR: 0, AGI: 0, KNO: 0, SPD: 0, PER: 0, SPE: 0 },
       attributes: 'None', description: '', abilities: [{ name: '', rarity: 'Basic', text: '', attack: { strikes: 1, dice: 1, sides: 10, flat: 0 } }]
     };
@@ -38,7 +38,7 @@
   }
 
   function guessArmorClass(n) {
-    const sug = Rules.suggestStats(n.role, n.level, 'Medium', n.tactics);
+    const sug = Rules.suggestStats(n.role, Rules.builtFor(n), 'Medium', n.tactics);
     if (!sug || !n.armor) return 'None';
     const ratio = n.armor / sug.armor;
     return ratio < 0.25 ? 'None' : ratio < 0.75 ? 'Light' : ratio < 1.25 ? 'Medium' : 'Heavy';
@@ -80,7 +80,7 @@
         h('p.muted', 'Start with "New NPC type", or copy an existing one and change it. Changes for the whole game (the built-in list) belong in shared/npc-data.js.'));
     }
     const d = draft;
-    const sug = Rules.suggestStats(d.role, d.level, armorClass, d.tactics);
+    const sug = Rules.suggestStats(d.role, d.partyLevel, armorClass, d.tactics);
     const field = (label, input, cls) => h('label.field' + (cls ? '.' + cls : ''), label, input);
     const text = (key, attrs) => h('input', Object.assign({ value: d[key] ?? '', oninput: e => { d[key] = e.target.value; } }, attrs || {}));
     const number = (obj, key, after) => h('input', {
@@ -110,7 +110,7 @@
               if (d.role === 'Boss') d.turnsPerPhase = 2; else delete d.turnsPerPhase;
               redraw();
             })),
-            field('Level', number(d, 'level', redraw)),
+            field('For party level', number(d, 'partyLevel', redraw)),
             field('Tactics', select('tactics', GameData.TACTICS)),
             field('Size', select('size', GameData.SIZES)),
             field('Armor class', h('select', { onchange: e => { armorClass = e.target.value; redraw(); } },
@@ -257,14 +257,14 @@
   function drawBudget() {
     const d = draft;
     if (!d || !els.budget) return;
-    const sug = Rules.suggestStats(d.role, d.level, armorClass, d.tactics);
-    if (!sug) return fill(els.budget, h('p.muted', 'Pick a role and level to see the budget.'));
+    const sug = Rules.suggestStats(d.role, d.partyLevel, armorClass, d.tactics);
+    if (!sug) return fill(els.budget, h('p.muted', 'Pick a role and party level to see the budget.'));
     const est = d.humanoid ? null : Rules.estimateDamagePerTurn(d);
     const warnings = [];
     const off = (actual, target) => target ? (actual - target) / target : 0;
     const pct = v => (v > 0 ? '+' : '') + Math.round(v * 100) + '%';
     if (d.hp != null && Math.abs(off(d.hp, sug.hp)) > 0.25) warnings.push('HP is ' + pct(off(d.hp, sug.hp)) + ' from the budget.');
-    if (Math.abs((d.armor || 0) - sug.armor) >= 2) warnings.push('Armor is ' + (d.armor || 0) + '; ' + armorClass + ' armor at this level is about ' + sug.armor + '.');
+    if (Math.abs((d.armor || 0) - sug.armor) >= 2) warnings.push('Armor is ' + (d.armor || 0) + '; ' + armorClass + ' armor at this party level is about ' + sug.armor + '.');
     if (est != null && Math.abs(off(est, sug.damagePerTurn)) > 0.25) {
       warnings.push('Damage per ' + (sug.turnsPerPhase > 1 ? 'phase' : 'turn') + ' is ' + pct(off(est, sug.damagePerTurn)) + ' from the budget.');
     }
@@ -275,14 +275,16 @@
 
     const apply = (key, value) => { draft[key] = value; redraw(); };
     fill(els.budget,
+      h('h3', 'Level ' + Rules.powerLevel(d)),
+      h('p.muted.small', 'Worked out from its HP, armor, and damage: the same number means the same power for every role.' + (est == null ? ' Its damage is estimated from the budget.' : '')),
       h('h3', 'Budget'),
-      h('p.muted.small', 'Level ' + d.level + ' is power step ' + sug.step + ' (' + sug.stage + '). ' + d.role + ', ' + armorClass + ' armor, ' + d.tactics + ' tactics.'),
+      h('p.muted.small', 'Party level ' + d.partyLevel + ' is power step ' + sug.step + ' (' + sug.stage + '). ' + d.role + ', ' + armorClass + ' armor, ' + d.tactics + ' tactics.'),
       h('table.budget-table',
         h('tbody',
           budgetRow('HP', d.hp != null ? d.hp : '—', sug.hp, d.hp != null ? () => apply('hp', sug.hp) : null),
           budgetRow('Armor', d.armor || 0, sug.armor, () => apply('armor', sug.armor)),
           budgetRow(sug.turnsPerPhase > 1 ? 'Damage per phase (both turns)' : 'Damage per turn', est != null ? fmt(est, 1) : '—', fmt(sug.damagePerTurn, 1)),
-          budgetRow('XP', '', fmt(Rules.xpFor(d.role, d.level), 2)))),
+          budgetRow('XP', '', fmt(Rules.xpFor(d.role, d.partyLevel), 2)))),
       h('h3', 'Average damage per ability' + (sug.turnsPerPhase > 1 ? ' (each turn)' : '')),
       h('table.budget-table',
         h('tbody', RARITIES.filter(r => sug.rarity[r]).map(r => h('tr',
@@ -319,8 +321,9 @@
       if (d.abilities.some(a => !a.name.trim())) return toast('Every ability needs a name.', 'bad');
     }
     if (d.role === 'Boss') d.turnsPerPhase = d.turnsPerPhase || 2;
-    d.level = Math.max(1, d.level || 1);
-    d.xp = Rules.xpFor(d.role, d.level);
+    d.partyLevel = Math.max(1, d.partyLevel || 1);
+    d.level = Rules.powerLevel(d);
+    d.xp = Rules.xpFor(d.role, d.partyLevel);
     d.custom = true;
     d.id = d.id || Store.newId();
     const list = S().customNpcs;

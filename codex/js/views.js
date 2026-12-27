@@ -234,10 +234,10 @@ function tablesHTML(T) {
   <div class="panel" style="margin-top:0">
     <div class="btns" style="align-items:center">
       <select id="xpRole" aria-label="Role">${Core.ROLES.map(r => `<option ${r === 'Standard' ? 'selected' : ''}>${r}</option>`).join('')}</select>
-      <label class="inline" for="xpLvl">Level <input id="xpLvl" type="number" min="1" max="40" value="5" style="width:70px"></label>
+      <label class="inline" for="xpLvl">Party level <input id="xpLvl" type="number" min="1" max="40" value="5" style="width:70px"></label>
       <span class="ui">= <b class="num" id="xpOut">${Core.xpFor('Standard', 5)}</b> XP</span>
     </div>
-    <p class="note" style="margin:8px 0 0">Role × (20 + 6 × level). Level <span id="lvTo">5</span> needs <b class="num" id="lvNeed">${Core.xpToNextLevel(5)}</b> XP to reach the next.</p>
+    <p class="note" style="margin:8px 0 0">Role × (20 + 6 × the party level the creature was built for). Level <span id="lvTo">5</span> needs <b class="num" id="lvNeed">${Core.xpToNextLevel(5)}</b> XP to reach the next.</p>
   </div>
 
   ${sec('Out-of-combat XP')}

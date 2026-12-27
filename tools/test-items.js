@@ -29,6 +29,8 @@ const seq = list => { let i = 0; return () => list[i++ % list.length]; };   // s
   const sword = I.gear('Sword', 0, 'Iron'), shop = { adjust: 0 };
   check(I.sellOffer(sword) === 27 && I.sellOffer(sword, true) === 33 && I.buyPrice(shop, sword, true) === 44, 'sell at 50% (60% with Haggler); Haggler buys 20% cheaper');
   check(I.sellOffer(I.other('Soul shard')) === 12 && I.other('Soul shard').price === 25, 'soul shards: mage merchants sell at 25 and buy at 12');
+  check(I.other('Soul vessel').price === 100 && I.OTHER['Soul vessel'].holds === 15, 'an empty soul vessel is 100 marks and holds 15 shards');
+  check(I.autoStock('Mage merchant', 5, () => 0.999).find(x => x.base === 'Soul vessel').qty === 3, 'mage merchants stock a few soul vessels, not a crate');
   check(I.listPrice({ adjust: 20 }, sword) === 66 && I.listPrice({ adjust: -10 }, sword) === 50, "a shop's price adjustment");
 
   // Stock by level (Game Master's Guide, Rewards): levels 1-4 Tier 0 (rarely 1), 9-12 Tiers 2-3, 21+ Tiers 5-7.

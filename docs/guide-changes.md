@@ -2,7 +2,7 @@
 
 The apps and the project's data hold the new rules. The written Game Guide, Skill Guide, NPC Guide and Game Master's Guide still hold the old text. This page lists every difference, old beside new, in each guide's order. The "Now" lines are exactly what the apps show. Once a guide is updated, its section here is done.
 
-Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the reasons, see decisions D-019 to D-031 in `context/decisions.md`.
+Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the reasons, see decisions D-019 to D-037 in `context/decisions.md`.
 
 ## Game Guide
 
@@ -92,6 +92,39 @@ Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the re
 - Was: A weapon adds its tier to one strike per attack. Shield strikes add the shield's tier the same way.
 - **Remove it.**
 
+### Phases and Initiative
+
+**Phase**
+- Was: One full round: everyone takes a turn, then the phase resolves. Stacks deal damage, per-phase effects resolve, durations tick.
+- Now: One full round, about 6 to 10 seconds: everyone takes a turn, then the phase resolves. Stacks deal damage, per-phase effects resolve, durations tick.
+
+### Leveling and XP
+
+**Enemy XP**
+- Was: Role multiplier × (20 + 6 × level), rounded with halves up. Minion ×0.25, Standard ×1, Elite ×3, Boss ×10. Split evenly across the party.
+- Now: Listed in each creature's stat block and split evenly across the party. It is set by role and by the party level the creature was built for, not by its own level: role multiplier × (20 + 6 × that party level), rounded with halves up. Minion ×0.25, Standard ×1, Elite ×3, Boss ×10.
+
+**Outside combat**
+- Was: Measured in Standard Encounters (SE): the XP of one Standard enemy at the party's level, given to each player. Up to 0.5 SE for standout roleplay.
+- Now: Measured in Standard Encounters (SE): the XP of one Standard enemy built for the party's level, given to each player. Up to 0.5 SE for standout roleplay.
+
+### Stacks and Conditions
+
+**Stack limit** (new)
+- Now: Level + 3, for players and creatures alike. It is how many stacks an entity can hold before Frozen or Paralysis stops it, and half of it is how much Calm, Anger, or Fear it can ignore.
+
+**Frozen**
+- Was: At 3+ stacks, or at stacks equal to its level if that is lower, an entity is Chilled: no Defensive abilities, and Quick abilities only as Standard on its own turn. More frozen stacks than its level: frozen solid until it recovers.
+- Now: At 3+ stacks an entity is Chilled: no Defensive abilities, and Quick abilities only as Standard on its own turn. More frozen stacks than its stack limit: frozen solid until it recovers.
+
+**Paralysis**
+- Was: Each stack is -1 Strength and Agility. More stacks than its level: paralyzed until it recovers.
+- Now: Each stack is -1 Strength and Agility. More stacks than its stack limit: paralyzed until it recovers.
+
+**Calm, Anger, Fear**
+- Was: More of one than 50% of its level: Knowledge check against 1D10 + those stacks or be calmed, enraged, or terrified for a phase.
+- Now: More of one than half its stack limit: Knowledge check against 1D10 + those stacks or be calmed, enraged, or terrified for a phase.
+
 ### Sneak Attacks
 
 **Sneak attack**
@@ -105,6 +138,10 @@ Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the re
 - Now: Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed at 0 HP until healed outside combat or rested.
 
 ### Exploration
+
+**Falling**
+- Was: 1D6 per 2.5M fallen, ignoring armor. Under 2.5M is harmless.
+- Now: Damage by size, ignoring armor: Tiny none, Small 1D6 per 5M, Average 1D6 per 2.5M, Large 1D8 per 2.5M, Huge 1D10 per 2.5M, Massive 1D12 per 2.5M. Under 2.5M is harmless, and damage stops growing at 50M. Hitting a wall counts as a fall for the distance that was left.
 
 **Climbing**
 - Was: Half speed. Agility or Strength check of 6+ (rough) or 9+ (sheer); failure means a fall.
@@ -121,6 +158,14 @@ Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the re
 **NPC attitudes**
 - Was: Hostile, Unfriendly, Neutral, Friendly, Allied. A successful persuasion moves one step (two if it beats the difficulty by 5); failing by 5+ moves one step worse.
 - Now: Hostile, Unfriendly, Neutral, Friendly, Allied. A successful persuasion moves one step, and a great one can move two; a bad failure moves one step worse.
+
+### Crafting and Enchanting
+
+**Soul shards**
+- Was: Half the creature's level, rounded up (minimum 1). Mage merchants sell at 25 marks, buy at 12. Kept in a soul vessel (10 each).
+- Now: A trapped soul gives one per level of the creature. Mage merchants sell at 25 marks, buy at 12. Kept in a soul vessel (15 each; an empty one is about 100 marks).
+
+New item, sold by Mage merchants: **Soul vessel**, about 100 marks empty, holds 15 soul shards. Shards are kept after combat and rests as long as there is a vessel (or Fragmented Soul) to hold them.
 
 ### Starting wealth and equipment (tables)
 
@@ -239,7 +284,7 @@ These change how you play, so talk to your GM first. One at most.
 | Patron | **2** (was 3) | Player is devoted to a patron that provides power determined by player and GM |
 | Blood for Blood | 4 | Remove combat deck. Abilities cost a share of maximum HP instead of cards: Basic 2%, Common 4%, Uncommon 8%, Rare 12%, Epic 16%, Legendary 30%, Mythic 50%. |
 | Shifter | **2** (was 4) | -1 to all stats and -10 HP. Once per phase, may reduce any stat by up to 3 to add up to 3 to another. The change is visible. |
-| Lycan | **4** (was 5) | Once per combat, as a Standard action, transform into the Werewolf form of the highest level at or below your own (see the Werewolves in the NPC Guide). Gain the form's HP as temporary HP and use its stats and abilities with your own deck; you can not use weapons, spells, or items. Revert as a Quick action, or when the temporary HP is gone. |
+| Lycan | **4** (was 5) | Once per combat, as a Standard action, transform into the strongest Werewolf form your level allows: Young Werewolf from level 1, Werewolf from 4, Blooded from 8, Elder from 12, Alpha from 16, Primal from 20 (see the Werewolves in the NPC Guide). Gain the form's HP as temporary HP and use its stats and abilities with your own deck; you can not use weapons, spells, or items. Revert as a Quick action, or when the temporary HP is gone. |
 
 **Removed:** Sonic, Perfectly Attuned, Politician, Night Stalker, Disdain for Magic, Disdain for Barbarism, Bound Spirit.
 
@@ -359,6 +404,10 @@ These change how you play, so talk to your GM first. One at most.
 - Was: Strike once with 2D12. Damages all enemies within 2M. All enemies within 5M are pulled 2M closer (but not overlapping another character). While performing King’s Guard Vortex armor is increased by 4 and the user is immune to actions that would prevent continuation of the attack. May perform this ability for 3 phases continuously.
 - Now: Strike once with 2D12. Damages all enemies within 2M. All enemies within 5M are pulled 2M closer (but not overlapping another character). While performing King’s Guard Vortex armor is increased by 4 and the user is immune to actions that would prevent continuation of the attack. May perform this ability for 3 phases continuously. The rarity multiplier counts in the first phase only.
 
+**Nexriad’s Wrath (Paladin Tier 4, Mythic)**
+- Was: Strike once with D20. Targeted Enemy then receives their level divided by 2 strikes with D12 radiant damage ignoring physical armor.
+- Now: Strike once with D20. Targeted Enemy then receives their level divided by 2 (rounded up) strikes with D12 radiant damage ignoring physical armor.
+
 ### Battle Axe
 
 **Leaping Chop (Base Tier 2, Rare)**
@@ -418,6 +467,14 @@ These change how you play, so talk to your GM first. One at most.
 **Heavy Grip (Juggernaut Tier 2, perk)**
 - Was: The user may wield a warhammer one-handed. If wielded two-handed gain +1 attack bonus.
 - Now: The user may wield a warhammer one-handed. If wielded two-handed gain +1 Damage bonus.
+
+**Disorienting Impact (Base Tier 4, perk)**
+- Was: Warhammer attacks from user have a 50% chance to disorient targets under level 10 for 3 phases.
+- Now: Warhammer attacks from user have a 50% chance to disorient targets under level 6 for 3 phases.
+
+**Ear Ringing Power (Warlord Tier 4, perk)**
+- Was: Warhammer attacks from user have a 100% chance to disorient targets under level 10 for 3 phases, 50% chance to disorient targets under level 20 for 2 phases, and 25% chance to disorient targets under level 30 for 2 phases.
+- Now: Warhammer attacks from user have a 100% chance to disorient targets under level 6 for 3 phases, 50% chance to disorient targets under level 18 for 2 phases, and 25% chance to disorient targets under level 30 for 2 phases.
 
 ### Bow
 
@@ -547,15 +604,71 @@ These change how you play, so talk to your GM first. One at most.
 
 **Soul Tear (Soul Caster Tier 3, Rare)**
 - Was: Strike once with D20 against a living target ignoring all resistance and armor (gains no bonus from users attack or knowledge modifiers). If the target is over level 4, gain 3 soul shards. Targets under level 3 are stunned for a phase and are unable to act. If a target under level 10 dies within 4 phases, trap their soul in an appropriate vessel.
-- Now: Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). If the target is over level 4, gain 3 soul shards. Targets under level 3 are stunned for a phase and are unable to act. If a target under level 10 dies within 4 phases, trap their soul in an appropriate vessel.
+- Now: Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). If the target is level 5 or higher, gain 3 soul shards. Level 1 targets are stunned for a phase and are unable to act. If a target of level 7 or lower that is not a Boss dies within 4 phases, trap their soul in an appropriate vessel.
 
 **Trap of Unyielding Damnation (Soul Caster Tier 4, Mythic)**
 - Was: User creates a 50M^2 continuous zone of soul trapping for 5 phases. Entities under level 15 within the zone or that enter the zone are soul trapped if they die while the zone is active. When cast, place 3 marks on every living entity within the zone. Every phase the zone is active places a mark on living entities within it. If the number of marks is higher than their level they are executed and soul trapped. At the end of 5 phases, strike once with D10 per mark on each living entity ignoring all resistances and armor (gains no bonus from users attack or knowledge modifiers).
-- Now: User creates a 50M^2 continuous zone of soul trapping for 5 phases. Entities under level 15 within the zone or that enter the zone are soul trapped if they die while the zone is active. When cast, place 3 marks on every living entity within the zone. Every phase the zone is active places a mark on living entities within it. If the number of marks is higher than their level they are executed and soul trapped. At the end of 5 phases, strike once with D10 per mark on each living entity ignoring all resistances and armor (gains no Damage bonus).
+- Now: User creates a 50M^2 continuous zone of soul trapping for 5 phases. Entities of any level within the zone or that enter the zone are soul trapped if they die while the zone is active. This is the only ability that can trap the soul of a Boss. When cast, place 3 marks on every living entity within the zone. Every phase the zone is active places a mark on living entities within it. If the number of marks is higher than twice their level they are executed and soul trapped. At the end of 5 phases, strike once with D10 per mark on each living entity ignoring all resistances and armor (gains no Damage bonus).
 
 **Reanimated Revenant (Necromage Tier 4, Mythic)**
 - Was: Soul rift the bones and soul of a previously living entity the user took part in killing up to level 15. Reanimate it with 100% HP and base stats. Upon summoning it cause a shockwave of poisonous damage striking once with D20 to all entities within 10M not marked as protected by the user. Revenant causes one strike of D12 poison damage to all living entities not marked as protected by the user within 3M of it every phase. After losing 50% of its HP or being reanimated for 5 phases, the revenant becomes enraged gaining an additional ability use each phase. Reanimated entity is dispelled after 10 phases.
-- Now: Soul rift the bones and soul of a previously living entity the user took part in killing up to level 15. Reanimate it with 100% HP and base stats. Upon summoning it cause a shockwave of poisonous damage striking once with D20 to all entities within 10M not marked as protected by the user. Revenant causes one strike of D12 poison damage to all living entities not marked as protected by the user within 3M of it every phase. After losing 50% of its HP or being reanimated for 5 phases, the revenant becomes enraged gaining an additional ability use each phase. Reanimated entity is dispelled after 10 phases. The rarity multiplier counts in the first phase only.
+- Now: Soul rift the bones and soul of a previously living entity the user took part in killing up to level 14. Reanimate it with 100% HP and base stats; a Boss rises with 25% HP and takes one turn each phase. Upon summoning it cause a shockwave of poisonous damage striking once with D20 to all entities within 10M not marked as protected by the user. Revenant causes one strike of D12 poison damage to all living entities not marked as protected by the user within 3M of it every phase. After losing 50% of its HP or being reanimated for 5 phases, the revenant becomes enraged gaining an additional ability use each phase. Reanimated entity is dispelled after 10 phases. The rarity multiplier counts in the first phase only.
+
+**Summon Familiar (Base Tier 1, Common)**
+- Was: Summon a single level 1 creature. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include a wolf, giant wasp, eldren, knife bug, or dartling (see their stat blocks). Any level 1 creature the caster has firm knowledge of can be summoned.
+- Now: Summon a single level 1 Minion. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include a wolf, giant wasp, eldren, knife bug, or dartling (see their stat blocks). Any level 1 Minion the caster has firm knowledge of can be summoned.
+
+**Minor Raise Dead (Base Tier 1, Common)**
+- Was: Reanimate an entity level 2 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact.
+- Now: Reanimate a level 1 entity within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact.
+
+**Minor Soul Snare (Base Tier 1, Common)**
+- Was: Target a level 2 or lower entity with a soul. If they die within the next 2 phases, trap their soul in an appropriate vessel.
+- Now: Target a level 1 entity with a soul. If they die within the next 2 phases, trap their soul in an appropriate vessel.
+
+**Soul Explosion (Base Tier 2, Rare)**
+- Was: Target an entity with a soul level 5 or lower that died within the last 3 phases. Roll 1D6. Deal 0%-50% of targets max health to all entities within 3M radius. Percentage is determined by dice roll where a 1 = 0%, 2 = 10%, 3 = 20%, etc.
+- Now: Target an entity with a soul level 3 or lower that died within the last 3 phases. Roll 1D6. Deal 0%-50% of targets max health to all entities within 3M radius. Percentage is determined by dice roll where a 1 = 0%, 2 = 10%, 3 = 20%, etc.
+
+**Soul Trap (Base Tier 3, Rare)**
+- Was: Target a level 5 or lower entity with a soul. If they die within the next 3 phases, trap their soul in an appropriate vessel.
+- Now: Target a level 3 or lower entity with a soul. If they die within the next 3 phases, trap their soul in an appropriate vessel.
+
+**Raise Dead (Base Tier 4, Uncommon)**
+- Was: Reanimate a Minion or Standard entity level 6 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact.
+- Now: Reanimate a Minion or Standard entity level 3 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact.
+
+**Greater Familiar (Base Tier 4, Rare)**
+- Was: Summon a single level 4 or lower Minion or Standard creature. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include an ash wolf, mountain spider, or giant spider (see their stat blocks). Any level 4 or lower creature of those roles the caster has firm knowledge of can be summoned.
+- Now: Summon a single level 2 or lower Minion or Standard creature. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include an ash wolf, mountain spider, or giant spider (see their stat blocks). Any level 2 or lower creature of those roles the caster has firm knowledge of can be summoned.
+
+**Soul Barrage (Soul Caster Tier 1, Basic)**
+- Was: Expend two soul shards. Strike twice with D12 ignoring physical armor. Entities struck by soul barrage are soul trapped if they are below level 6 and die within 3 phases.
+- Now: Expend two soul shards. Strike twice with D12 ignoring physical armor. Entities struck by soul barrage are soul trapped if they are level 2 or lower and die within 3 phases.
+
+**Area of Trapping (Soul Caster Tier 3, Epic)**
+- Was: Choose a continuous zone up to 12M^2 that is soul trapped for 3 phases. Any entity level 6 or lower that dies within this zone may be soul trapped by the user.
+- Now: Choose a continuous zone up to 12M^2 that is soul trapped for 3 phases. Any entity level 5 or lower that dies within this zone may be soul trapped by the user.
+
+**Summon Grand Familiar (Summoner Tier 2, Rare)**
+- Was: Summon a single level 6 or lower creature. An Elite creature arrives at half HP. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include a bear, dire wolf, or stone boar (see their stat blocks). Any level 6 or lower creature the caster has firm knowledge of can be summoned.
+- Now: Summon a single level 5 or lower creature. An Elite creature arrives at half HP. The summoned entity emits a soft ghostly glow. The user has the capacity to freely order their summoned familiar mentally. Common choices include a bear, dire wolf, or stone boar (see their stat blocks). Any level 5 or lower creature the caster has firm knowledge of can be summoned.
+
+**Summoning Rift (Summoner Tier 4, Mythic)**
+- Was: Create a 5M rift from which either 10 level 2 or lower creatures are summoned, or one level 12 or lower creature is summoned (an Elite arrives at half HP). Creatures summoned in this way remain for 10 phases or until destroyed/dispelled. This summon is entirely separate from the users primary summon and will not dispel it.
+- Now: Create a 5M rift from which either 10 level 1 creatures are summoned, or one level 7 or lower creature that is not a Boss is summoned (an Elite arrives at half HP). Creatures summoned in this way remain for 10 phases or until destroyed/dispelled. This summon is entirely separate from the users primary summon and will not dispel it.
+
+**Grave Bolt (Necromage Tier 1, Basic)**
+- Was: Strike once with D10 ignoring physical armor against a living target within 10M. If this kills a target of level 3 or lower, it may be reanimated under the user's control with 50% HP.
+- Now: Strike once with D10 ignoring physical armor against a living target within 10M. If this kills a level 1 target, it may be reanimated under the user's control with 50% HP.
+
+**Dead Thrall (Necromage Tier 2, Epic)**
+- Was: Reanimate an entity level 8 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact; an Elite may be reanimated this way.
+- Now: Reanimate an entity level 5 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact; an Elite may be reanimated this way.
+
+**Aura of Death (Necromage Tier 4, perk)**
+- Was: Any living entity level 3 or lower that dies within 10M of user is reanimated with 50% HP for 3 phases under their control.
+- Now: Any level 1 living entity that dies within 10M of user is reanimated with 50% HP for 3 phases under their control.
 
 ### Sensory Magic
 
@@ -564,6 +677,14 @@ These change how you play, so talk to your GM first. One at most.
 - Now: User targets a single entity with knowledge. For 6 phases they take 1 strike 2D20 psychic damage each phase if they do not cast a magic ability. If the magic ability is rare or lower they still take 1 strike D20 psychic damage. If they cast a magic ability the user may redirect, dissipate, or delay its reaction for one phase if they beat the target in a knowledge roll. The rarity multiplier counts in the first phase only.
 
 ### Alteration Magic
+
+**Gravity Shift** (Alteration)
+- Was: User targets an entity and a direction. For 1 phase the target is pulled in that direction at a rate of acceleration 10M/s^2. Above average size entities proportionally have the effect halved per size above average.
+- Now: User targets an entity and a direction. Roll a Knowledge contest against the target. If the user wins, the target is pulled in that direction for 1 phase, by its size: Tiny 30M, Small 20M, Average 15M, Large 7.5M. Huge and Massive entities are not moved. A target that hits a surface takes falling damage for the distance it had left.
+
+**Punishing Gravity** (Nature Breaker)
+- Was: User can shift their gravity towards any direction they desire accelerating them at 10M/s^2 in that direction.
+- Now: User can shift their gravity towards any direction they desire, pulling them in that direction each phase by their size: Tiny 30M, Small 20M, Average 15M, Large 7.5M. If they hit a surface they take falling damage for the distance they had left.
 
 **Empower Weapon (Base Tier 2, Rare)**
 - Was: User targets a weapon within 10M. The next attack ability that utilizes the weapon gains a +6 modifier.
@@ -588,6 +709,10 @@ These change how you play, so talk to your GM first. One at most.
 **Master Scholar (Scholar Tier 4, perk)**
 - Was: Analyze also reveals the target's level and current HP. Allies within 10M gain +1 attack bonus against the analyzed target until the end of the phase.
 - Now: Analyze also reveals the target's level and current HP. Allies within 10M gain +1 temporary Damage bonus against the analyzed target until the end of the phase.
+
+**Unbreakable Will (Iron Mind Tier 4, perk)**
+- Was: Calm, Anger, and Fear stacks on the user only force a check above 75% of their level instead of 50%. Once per day the user may automatically succeed one of those checks.
+- Now: Calm, Anger, and Fear stacks on the user only force a check above 75% of their stack limit instead of 50%. Once per day the user may automatically succeed one of those checks.
 
 ### Speed
 
@@ -617,6 +742,154 @@ These change how you play, so talk to your GM first. One at most.
 
 Humanoids that fight with player skills use the same Damage bonus: damage stat + weapon tier + path tier.
 
+### Creature levels
+
+A creature's level is now its power: HP, armor and damage together, on one scale for every role. The same level means the same strength, and levels add up when building a fight. Only the Level line of a stat block changes; HP, armor, damage and XP stay exactly as printed. The old level is the party level the creature was built for.
+
+Unlisted creatures keep their level (26 of 165).
+
+| Creature | Family | Role | Level was | Level now |
+|---|---|---|---|---|
+| Ice Wolf | Wolves | Standard | 2 | 1 |
+| Ash Wolf | Wolves | Standard | 3 | 2 |
+| Shattered Wolf | Wolves | Elite | 8 | 5 |
+| Avra Hound | Avra Hounds | Standard | 3 | 2 |
+| Alpha Avra Hound | Avra Hounds | Elite | 6 | 5 |
+| Bear | Bears | Elite | 6 | 5 |
+| Frost Bear | Bears | Elite | 10 | 7 |
+| Ash Bear | Bears | Elite | 15 | 8 |
+| Shattered Bear | Bears | Elite | 20 | 10 |
+| Giant Spider | Spiders | Standard | 2 | 1 |
+| Woodland Spider | Spiders | Standard | 2 | 1 |
+| Mountain Spider | Spiders | Standard | 4 | 2 |
+| Trap-Door Spider | Spiders | Standard | 3 | 2 |
+| Acid Spider | Spiders | Standard | 4 | 2 |
+| Lava Spider | Spiders | Standard | 6 | 2 |
+| Shattered Spider | Spiders | Elite | 6 | 5 |
+| Crocodile | Crocodilians | Elite | 4 | 3 |
+| Alpha Crocodile | Crocodilians | Elite | 9 | 7 |
+| Lava Crocodile | Crocodilians | Elite | 12 | 7 |
+| Shattered Crocodile | Crocodilians | Elite | 16 | 9 |
+| Boar | Boars | Minion | 2 | 1 |
+| Snowy Tusk Boar | Boars | Standard | 3 | 2 |
+| Stone Boar | Boars | Standard | 6 | 2 |
+| Lava Roller | Insectoids | Standard | 4 | 2 |
+| Great Mantis | Insectoids | Elite | 7 | 5 |
+| Juvenile Night Claw | Night Claws | Minion | 2 | 1 |
+| Adult Night Claw | Night Claws | Elite | 6 | 5 |
+| Purple Slime | Slimes | Standard | 4 | 2 |
+| Clear Slime | Slimes | Standard | 6 | 2 |
+| Lava Slime | Slimes | Elite | 8 | 5 |
+| Wraith | Wraiths | Standard | 3 | 2 |
+| Seeking Wraith | Wraiths | Standard | 6 | 3 |
+| Eternal Wraith | Wraiths | Elite | 10 | 7 |
+| Mimic | Mimics | Standard | 3 | 2 |
+| War Mimic | Mimics | Elite | 6 | 5 |
+| Tunneling Eldren | Eldren | Minion | 2 | 1 |
+| Oglenesh | Oglenesh | Elite | 12 | 7 |
+| Gold Spike Oglenesh | Oglenesh | Elite | 16 | 9 |
+| Steel Pick | Automatons | Minion | 2 | 1 |
+| Combat Steel Pick | Automatons | Standard | 5 | 2 |
+| Forge Lord | Automatons | Boss | 18 | 17 |
+| Frost Golem | Golems | Standard | 5 | 2 |
+| Stone Golem | Golems | Elite | 13 | 7 |
+| Storm Golem | Golems | Elite | 13 | 6 |
+| Fire Golem | Golems | Elite | 13 | 6 |
+| Young Werewolf | Werewolves | Standard | 1 | 2 |
+| Werewolf | Werewolves | Standard | 4 | 2 |
+| Blooded Werewolf | Werewolves | Standard | 8 | 3 |
+| Elder Werewolf | Werewolves | Standard | 12 | 4 |
+| Alpha Werewolf | Werewolves | Standard | 16 | 5 |
+| Primal Werewolf | Werewolves | Standard | 20 | 5 |
+| Grunt | Military | Minion | 3 | 1 |
+| Soldier | Military | Standard | 5 | 2 |
+| Tactical Officer | Military | Standard | 5 | 2 |
+| Military Captain | Military | Elite | 7 | 5 |
+| Military Legate | Military | Elite | 10 | 6 |
+| Military General | Military | Elite | 16 | 8 |
+| Apprentice Mage | Mages | Standard | 3 | 2 |
+| Adept Mage | Mages | Standard | 5 | 2 |
+| Master Mage | Mages | Elite | 7 | 5 |
+| Alteration/Sensory Mage | Mages | Standard | 5 | 2 |
+| Restoration Mage | Mages | Standard | 7 | 3 |
+| Dark Guardian | Skeletons | Elite | 7 | 5 |
+| Skeleton of Judgement | Skeletons | Elite | 13 | 7 |
+| Clockwork Warrior | Automatons | Standard | 5 | 2 |
+| Clockwork Berserker | Automatons | Elite | 7 | 5 |
+| Clockwork Tank | Automatons | Elite | 13 | 7 |
+| Merchant | Citizens | Minion | 3 | 1 |
+| Blacksmith | Citizens | Standard | 5 | 2 |
+| Mage Merchant | Citizens | Standard | 5 | 2 |
+| Healer | Citizens | Standard | 5 | 2 |
+| Town Guard | Guards | Standard | 5 | 2 |
+| Captain of the Guard | Guards | Elite | 7 | 6 |
+| City Captain | Guards | Elite | 10 | 6 |
+| Merchant Guard | Guards | Standard | 5 | 2 |
+| Ship Guard | Guards | Standard | 5 | 2 |
+| Bandit Archer | Outlaws | Standard | 3 | 2 |
+| Highway Thug | Outlaws | Standard | 4 | 2 |
+| Bandit Lieutenant | Outlaws | Elite | 4 | 3 |
+| Bandit Lord | Outlaws | Boss | 6 | 12 |
+| Chaff Husk | The Dark Harvest | Minion | 2 | 1 |
+| Strawman | The Dark Harvest | Standard | 3 | 2 |
+| Withered Reaper | The Dark Harvest | Standard | 5 | 2 |
+| Scarecrow of the Dark Harvest | The Dark Harvest | Boss | 6 | 7 |
+| Talon Acolyte | Cult of the Dark Talon | Minion | 3 | 1 |
+| Gravecaller | Cult of the Dark Talon | Standard | 6 | 3 |
+| Talon Assassin | Cult of the Dark Talon | Standard | 8 | 3 |
+| Deathsworn Knight | Cult of the Dark Talon | Elite | 9 | 6 |
+| Hierophant of the Talon | Cult of the Dark Talon | Boss | 10 | 13 |
+| Deckhand | Corsairs of the Isles | Minion | 2 | 1 |
+| Corsair | Corsairs of the Isles | Standard | 4 | 2 |
+| Corsair Gunner | Corsairs of the Isles | Standard | 5 | 2 |
+| Corsair Captain | Corsairs of the Isles | Elite | 7 | 5 |
+| Corsair Admiral | Corsairs of the Isles | Boss | 9 | 15 |
+| Mesa Raptor | Mesa Beasts | Standard | 5 | 2 |
+| Dust Wyrm | Mesa Beasts | Elite | 9 | 5 |
+| Masked Agent | Falkrin's Masks | Standard | 5 | 2 |
+| Falsewalker | Falkrin's Masks | Elite | 9 | 6 |
+| The Faceless Prophet | Falkrin's Masks | Boss | 12 | 10 |
+| Crag Goat | Peak Dwellers | Minion | 4 | 1 |
+| Rock Troll | Peak Dwellers | Elite | 8 | 6 |
+| Griffin | Peak Dwellers | Elite | 10 | 6 |
+| Peak Giant | Peak Dwellers | Boss | 16 | 17 |
+| Glassback Crab | Obsidian Coast Beasts | Standard | 7 | 2 |
+| Obsidian Serpent | Obsidian Coast Beasts | Elite | 11 | 6 |
+| Ash Corsair | Ash Corsairs | Standard | 9 | 3 |
+| Ash Corsair Warlord | Ash Corsairs | Elite | 12 | 7 |
+| Dune Scorpion | Dune Beasts | Standard | 6 | 2 |
+| Great Sandworm | Dune Beasts | Boss | 15 | 14 |
+| Dune Nomad Raider | Dune Nomads | Standard | 7 | 3 |
+| Nomad Sandcaller | Dune Nomads | Elite | 10 | 6 |
+| Gilded Thrall | Eldrius's Gilded | Standard | 7 | 3 |
+| Greed Golem | Eldrius's Gilded | Elite | 11 | 6 |
+| The Gilded Sovereign | Eldrius's Gilded | Boss | 16 | 17 |
+| Frost Strider | The Great Hunts | Standard | 6 | 2 |
+| Rime Mammoth | The Great Hunts | Elite | 11 | 6 |
+| Giggling Wretch | Aubrekian's Chosen | Minion | 4 | 1 |
+| The Shifting Thing | Aubrekian's Chosen | Elite | 10 | 6 |
+| The Laughing Maw | Aubrekian's Chosen | Boss | 18 | 15 |
+| Primordial Wisp | Scarborn | Minion | 8 | 1 |
+| Rift Stalker | Scarborn | Standard | 10 | 3 |
+| Scarborn Colossus | Scarborn | Elite | 18 | 9 |
+| Heart of the Scar | Scarborn | Boss | 22 | 16 |
+| Reef Eel | The Deep | Minion | 3 | 1 |
+| Drowned Sailor | The Deep | Standard | 5 | 2 |
+| Tidecaller | The Deep | Elite | 12 | 6 |
+| Titan of the Deep | The Deep | Boss | 25 | 26 |
+| Sky Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Sky Elemental | Elementals of the Dahn | Elite | 12 | 6 |
+| Water Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Water Elemental | Elementals of the Dahn | Elite | 12 | 6 |
+| Fire Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Fire Elemental | Elementals of the Dahn | Elite | 12 | 6 |
+| Stone Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Stone Elemental | Elementals of the Dahn | Elite | 12 | 7 |
+| Wind Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Wind Elemental | Elementals of the Dahn | Elite | 12 | 6 |
+| Ice Elemental | Elementals of the Dahn | Standard | 5 | 2 |
+| Greater Ice Elemental | Elementals of the Dahn | Elite | 12 | 6 |
+
 ## Game Master's Guide
 
 Target numbers are now only here, as suggestions. New section:
@@ -630,6 +903,28 @@ Target numbers are now only here, as suggestions. New section:
 - Traps: around 6 Strength to break free of a snare. Spotting or disarming: around 6 plus the trapper's Roguery bonus.
 - Abilities outside combat (D10): around 4 for Rare, 7 for Epic, 9 for Legendary.
 - Persuasion: beating the difficulty by about 5 can move an attitude two steps; failing by about 5 moves it one step worse.
+
+### Encounter building
+
+Replaces the budgets in Standard Encounters per player.
+
+- **A creature's level is its power.** It comes from HP, armor and damage together, on one scale for every role, so a level 5 Elite is as strong as a level 5 Standard. It is not the party level the creature suits; that is listed separately ("built for party level") and sets its XP.
+- **To judge a fight, add up the enemies' levels** and compare the total with the table. A Boss fighting alone counts 1.5 times its level.
+- For other party sizes, use the total per player: multiply it by the number of players.
+
+| Party level | Standard from | Hard from | Deadly from | Per player |
+|---|---|---|---|---|
+| 1-4 | 4 | 7 | 8 | 1 / 1.75 / 2 |
+| 5-8 | 7 | 12 | 14 | 1.75 / 3 / 3.5 |
+| 9-14 | 11 | 17 | 21 | 2.75 / 4.25 / 5.25 |
+| 15-20 | 15 | 21 | 30 | 3.75 / 5.25 / 7.5 |
+| 21-24 | 17 | 24 | 31 | 4.25 / 6 / 7.75 |
+
+The three middle columns are for four players. Below Standard is Easy.
+
+- Example: four level 6 players against a Bear (level 5) and two Stone Boars (level 2 each) face 9 levels, a Standard fight. The Bandit Lord (level 12) alone counts as 18: Deadly.
+- Avoid enemies built for a party more than 3 levels above yours unless the fight is meant to be survived by escape.
+- The table and the share-of-party-HP difficulty bands are two views of the same thing; the tool shows both.
 
 Other places to change:
 

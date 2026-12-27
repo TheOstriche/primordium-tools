@@ -263,3 +263,35 @@
 - Why: The owner wanted an easy way back from any tool, and a way to clear crowded screens.
 - Alternatives considered: none recorded.
 - Resolves: none
+
+## D-034: Rulings on the night review: healing, Mythics, soul shards, phase length, Gravity Shift's direction
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: (1) A healer mending wounds between fights is intended; review item B3 is closed. (2) Mythics being hard to play without Tactics is intended, to push players toward Tactics; playing doubles burns the deck faster; B2 is closed. (3) Soul shards are not lost after a fight, but are only kept if the character has the right objects to hold them. (4) A phase is 6 to 10 seconds. (5) Gravity Shift moves a limited weight: nothing massive, and smaller things faster, while small things take much less fall damage. Its exact numbers are still open (Q-024).
+- Why: The owner's answers to `exports/night-review-2026-12-27.md`.
+- Alternatives considered: none recorded.
+- Resolves: none
+
+## D-035: Gravity Shift, Punishing Gravity, falling and phase length
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: Gravity Shift needs a won Knowledge contest against the caster, then moves the target by size: Tiny 30M, Small 20M, Average 15M, Large 7.5M, Huge and Massive not at all. Punishing Gravity moves its user by the same distances each phase, and the user takes the falling damage. Falling damage ignores armor and goes by size: Tiny none, Small 1D6 per 5M, Average 1D6, Large 1D8, Huge 1D10, Massive 1D12 per 2.5M; it stops growing at 50M. Hitting a wall counts as a fall for the distance left. A phase is about 6 to 10 seconds.
+- Why: The owner approved the numbers and chose Knowledge because it is a spell. At real acceleration one phase was a fall of 180M or more.
+- Alternatives considered: a Strength contest to resist.
+- Resolves: part of Q-024
+
+## D-036: Soul vessels, kept shards, and levels aligned to power
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: (1) An empty soul vessel costs about 100 marks and holds 15 soul shards (it was 10). (2) End combat and Full rest on the sheet never remove Soul Shards; the sheet shows how many the character has room for and warns above it, without deleting any. (3) Creature levels will be aligned to power, so Elites and Bosses rise. The owner wants to see a condensed scale before that is done (Q-025). (4) Trapping a Boss's soul takes the highest level of trap.
+- Why: The owner: level was meant as a clean number that reflects power, and soul shards follow it.
+- Alternatives considered: keeping levels and giving Bosses a multiple of the usual shards.
+- Resolves: the soul shard part of Q-024
+
+## D-037: Creature levels are power, on a condensed scale
+- Date: 2026-12-27 · Session: S-004
+- Status: active
+- Decision: A creature's level is its power (HP, armor and damage together) divided by 5 on the measured scale, giving 1 to 26, the same for every role. HP, armor, damage and XP do not change; `partyLevel` keeps the party level each creature was built for, which sets its budget and XP. A fight is judged by adding up the enemies' levels (a Boss alone counts 1.5 times) against a table by party level, which replaces the SE budgets. The stack limit is level + 3 for players and creatures, and Chilled is always 3. A trapped soul gives one shard per level. Nineteen abilities have new level limits; only Trap of Unyielding Damnation can trap a Boss, and it executes above twice the level. A Boss raised by Reanimated Revenant has 25% HP and one turn a phase. Nexriad's Wrath rounds up. The Lycan trait names the player level for each Werewolf form.
+- Why: The owner: level was meant as one clean number for power, and soul shards follow it. Condensing keeps the level limits in abilities small and loses no accuracy.
+- Alternatives considered: the same scale uncondensed (1 to 123); dividing by 3, 4 or 6; keeping levels and giving Bosses extra shards.
+- Resolves: Q-025, and the Boss part of Q-024

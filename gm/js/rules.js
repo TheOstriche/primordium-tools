@@ -62,9 +62,12 @@
       return b && b[role] ? b[role] : null;
     }
 
+    // The party level a creature was built for: sets its budget and XP. Its own level is its power (powerLevel).
+    const builtFor = npc => Number(npc.partyLevel) || Number(npc.level) || 1;
+
     // Numbers the difficulty estimate uses for one creature.
     function combatProfile(npc) {
-      const budget = budgetFor(npc.role, npc.level) || { hp: 0, damagePerTurn: 0 };
+      const budget = budgetFor(npc.role, builtFor(npc)) || { hp: 0, damagePerTurn: 0 };
       const est = estimateDamagePerTurn(npc);
       return {
         hp: typeof npc.hp === 'number' && npc.hp > 0 ? npc.hp : budget.hp,
@@ -73,6 +76,14 @@
         dmg: est != null ? est : budget.damagePerTurn,
         dmgFromBudget: est == null
       };
+    }
+
+    // A creature's level (owner, 2026-12-27): its power, from HP, armor and damage together, on one scale for
+    // every role, so levels add up. HP counts for more behind armor, by how much less a player's turn does.
+    function powerLevel(npc) {
+      const s = levelToStep(builtFor(npc)), p = combatProfile(npc);
+      const toughness = p.hp * step(s).playerDamagePerTurn / playerDptVsArmor(s, p.armor);
+      return Math.max(1, Math.round(Math.sqrt(toughness * p.dmg) / S.creatureLevel.powerPerLevel));
     }
 
     function difficultyBand(share) {
@@ -112,18 +123,20 @@
       };
     }
 
-    // Encounter budget in Standard Encounters (rules.md, Encounter building; Game Master's Guide 2.0).
-    // enemies: [{ role, level, count }]. Each counts its role value, scaled by its level against the party's.
-    // band: Easy under 1 SE per player, Standard from 1, Hard from 1.5, Deadly from 2.
-    function encounterSE(partyLevel, partySize, enemies) {
-      const B = S.encounterBudgets, scale = lv => (20 + 6 * lv) / (20 + 6 * partyLevel);
-      const total = enemies.reduce((t, e) => t + (B.seValue[e.role] || 0) * scale(e.level) * e.count, 0);
-      const perPlayer = total / Math.max(1, partySize), P = B.perPlayer;
-      const band = perPlayer >= P.Deadly ? 'Deadly' : perPlayer >= P.Hard ? 'Hard' : perPlayer >= P.Standard ? 'Standard' : 'Easy';
-      return { total, perPlayer, band };
+    // Encounter building by level (rules.md, Encounter building; owner, 2026-12-27): add up the enemies' levels
+    // (a Boss fighting alone counts 1.5 times) and compare with what this party can take.
+    // enemies: [{ role, level, count }]. from: the total levels where Standard, Hard and Deadly start.
+    function encounterLevels(partyLevel, partySize, enemies) {
+      const E = S.encounterLevels, bodies = enemies.reduce((t, e) => t + e.count, 0);
+      const lone = bodies === 1 && enemies.some(e => e.count && e.role === 'Boss');
+      const total = enemies.reduce((t, e) => t + e.level * e.count, 0) * (lone ? E.loneBoss : 1);
+      const row = E.perPlayer.filter(r => partyLevel >= r.from).pop() || E.perPlayer[0], N = Math.max(1, partySize);
+      const from = { Standard: row.Standard * N, Hard: row.Hard * N, Deadly: row.Deadly * N };
+      const band = total >= from.Deadly ? 'Deadly' : total >= from.Hard ? 'Hard' : total >= from.Standard ? 'Standard' : 'Easy';
+      return { total, lone, from, band };
     }
 
-    // Suggested stats for a new creature (scaling.md section 4 budget formulas).
+    // Suggested stats for a new creature (scaling.md section 4 budget formulas). level: the party level it is for.
     function suggestStats(role, level, armorClass, tactics) {
       const s = levelToStep(level);
       const st = step(s), r = S.roles[role], ac = S.armorClasses[armorClass || 'None'];
@@ -160,7 +173,7 @@
     return {
       RARITIES, levelToStep, xpFor, playerDptVsArmor, attackAverage,
       rarityForRoll, estimateDamagePerTurn, budgetFor, combatProfile,
-      difficultyBand, encounterDifficulty, encounterSE, stepInfo: step, suggestStats, parseAttackText
+      difficultyBand, encounterDifficulty, encounterLevels, builtFor, powerLevel, stepInfo: step, suggestStats, parseAttackText
     };
   }
 

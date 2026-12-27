@@ -4,7 +4,7 @@
 // A shop item:   { id, kind, base, tier, material, name, price, qty, notes }
 //   kind 'gear'        base is a gear name (Sword, Light armor, Arrows); tier and material set its price and Condition
 //   kind 'consumable'  base is a consumable name (Healing Potion)
-//   kind 'other'       base is another listed item (Soul shard)
+//   kind 'other'       base is another listed item (Soul shard, Soul vessel)
 //   kind 'custom'      anything else: name, price, and notes are all the GM's; category optionally makes it a weapon or armor
 (function (root) {
   const D = root.PRIMORDIUM_ITEMS;
@@ -110,7 +110,7 @@
           out.push(gear(base, tier, m, rand(random, D.stockQty[g.category])));
         }
       } else if (CONS[base]) out.push(consumable(base, rand(random, D.stockQty.consumable)));
-      else if (OTHER[base]) out.push(other(base, rand(random, D.stockQty.other)));
+      else if (OTHER[base]) out.push(other(base, rand(random, OTHER[base].stockQty || D.stockQty.other)));
     }
     return out;
   }

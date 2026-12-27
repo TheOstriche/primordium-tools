@@ -41,7 +41,7 @@
 **Alignment:** Neutral**  
 ****Size:** Average**  
 ****Role:** Standard**  
-****Level:** 2**  
+****Level:** 1**  
 ****Tactics:** Basic**  
 ****HP:** 27**  
 ****Armor:** None**  
@@ -65,7 +65,7 @@
 **Alignment:** Neutral**  
 ****Size:** Average**  
 ****Role:** Standard**  
-****Level:** 3**  
+****Level:** 2**  
 ****Tactics:** Basic**  
 ****HP:** 25**  
 ****Armor:** 2 (Light)**  
@@ -107,7 +107,7 @@
 **Alignment:** Chaotic-Neutral
 **Size:** Large
 **Role:** Elite
-**Level:** 8
+**Level:** 5
 **Tactics:** Fair
 **HP:** 105
 **Armor:** 2 (Light)
@@ -133,7 +133,7 @@
 **Alignment:** Neutral
 **Size:** Large
 **Role:** Elite
-**Level:** 6
+**Level:** 5
 **Tactics:** Fair
 **HP:** 85
 **Armor:** 2 (Light)
@@ -155,7 +155,7 @@
 **Alignment:** Chaotic-Neutral
 **Size:** Huge
 **Role:** Elite
-**Level:** 20
+**Level:** 10
 **Tactics:** Good
 **HP:** 135
 **Armor:** 5 (Medium)
@@ -183,7 +183,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Standard
-**Level:** 2
+**Level:** 1
 **Tactics:** Basic
 **HP:** 22
 **Armor:** 1 (Light)
@@ -205,7 +205,7 @@
 **Alignment:** Chaotic-Neutral
 **Size:** Large
 **Role:** Elite
-**Level:** 6
+**Level:** 5
 **Tactics:** Fair
 **HP:** 65
 **Armor:** 4 (Medium)
@@ -233,7 +233,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Elite
-**Level:** 9
+**Level:** 7
 **Tactics:** Good
 **HP:** 125
 **Armor:** 2 (Light)
@@ -263,7 +263,7 @@
 **Alignment:** Lawful-Evil
 **Size:** Average
 **Role:** Standard
-**Level:** 3
+**Level:** 2
 **Tactics:** Basic
 **HP:** 30
 **Armor:** None
@@ -285,7 +285,7 @@
 **Alignment:** Lawful-Evil
 **Size:** Large
 **Role:** Elite
-**Level:** 6
+**Level:** 5
 **Tactics:** Good
 **HP:** 85
 **Armor:** 2 (Light)
@@ -343,7 +343,7 @@
 **Alignment:** Chaotic-Neutral
 **Size:** Large
 **Role:** Standard
-**Level:** 16
+**Level:** 5
 **Tactics:** Good
 **HP:** 65
 **Armor:** 3 (Light)
@@ -377,7 +377,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Elite
-**Level:** 10
+**Level:** 7
 **Tactics:** Fair
 **HP:** 160
 **Armor:** None
@@ -491,7 +491,7 @@
 **Alignment:** Neutral
 **Size:** Large
 **Role:** Elite
-**Level:** 13
+**Level:** 6
 **Tactics:** Fair
 **HP:** 105
 **Armor:** 4 (Medium)
@@ -521,7 +521,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Standard
-**Level:** 5
+**Level:** 2
 **Tactics:** Fair
 **HP:** 27
 **Armor:** 3 (Medium)
@@ -539,7 +539,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Elite
-**Level:** 7
+**Level:** 6
 **Tactics:** Good
 **HP:** 105
 **Armor:** 3 (Light)
@@ -561,7 +561,7 @@
 **Alignment:** Neutral
 **Size:** Average
 **Role:** Elite
-**Level:** 7
+**Level:** 5
 **Tactics:** Great
 **HP:** 130
 **Armor:** None

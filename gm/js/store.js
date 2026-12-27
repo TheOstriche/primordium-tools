@@ -51,6 +51,8 @@
   function shaped(saved) {
     const blank = blankState(), out = Object.assign(blankState(), saved && typeof saved === 'object' ? saved : {});
     for (const key of ['players', 'encounters', 'customNpcs', 'shops']) if (!Array.isArray(out[key])) out[key] = [];
+    // NPC types saved before 2026-12-27: their level was the party level they were built for; a level is power now.
+    for (const n of out.customNpcs) if (n && typeof n === 'object' && !n.partyLevel) { n.partyLevel = Math.max(1, Number(n.level) || 1); n.level = Rules.powerLevel(n); }
     if (out.combat && !Array.isArray(out.combat.combatants)) out.combat = null;
     out.settings = Object.assign(blank.settings, out.settings && typeof out.settings === 'object' ? out.settings : {});
     return out;

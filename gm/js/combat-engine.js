@@ -64,7 +64,7 @@
         level: npc.level, role: npc.role, tactics: npc.tactics,
         hp: hasHp ? npc.hp : null, maxHp: hasHp ? npc.hp : null,
         armor: npc.armor || 0, stats: Object.assign({}, npc.stats), size: npc.size || 'Average',
-        turnsPerPhase: npc.turnsPerPhase || 1, xp: npc.xp != null ? npc.xp : Rules.xpFor(npc.role, npc.level)
+        turnsPerPhase: npc.turnsPerPhase || 1, xp: npc.xp != null ? npc.xp : Rules.xpFor(npc.role, Rules.builtFor(npc))
       });
     }
 
@@ -303,14 +303,14 @@
     function stackEffects(c, combat) {
       const out = [];
       const n = t => (c.stacks[t] ? c.stacks[t].n : 0);
-      const lvl = c.level || 1;
+      const limit = Core.stackLimit(c.level);
       const ended = state => combat && c.resolve && c.resolve.key === turnKey(combat) && c.resolve.state === state;
-      if (n('Frozen') > lvl) out.push(ended('Frozen solid') ? { text: 'Frozen solid, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Frozen solid: no actions', severe: true, state: 'Frozen solid' });
-      else if (n('Frozen') >= Core.chilledAt(lvl)) out.push({ text: 'Chilled: no Defensive; Quick only as Standard' });
-      if (n('Paralysis') > lvl) out.push(ended('Paralyzed') ? { text: 'Paralyzed, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Paralyzed: no actions', severe: true, state: 'Paralyzed' });
+      if (n('Frozen') > limit) out.push(ended('Frozen solid') ? { text: 'Frozen solid, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Frozen solid: no actions', severe: true, state: 'Frozen solid' });
+      else if (n('Frozen') >= Core.CHILLED_AT) out.push({ text: 'Chilled: no Defensive; Quick only as Standard' });
+      if (n('Paralysis') > limit) out.push(ended('Paralyzed') ? { text: 'Paralyzed, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Paralyzed: no actions', severe: true, state: 'Paralyzed' });
       else if (n('Paralysis')) out.push({ text: '-' + n('Paralysis') + ' Strength and Agility' });
       for (const [t, state] of [['Calm', 'calmed'], ['Anger', 'enraged'], ['Fear', 'terrified']]) {
-        if (n(t) > lvl / 2) out.push({ text: 'Knowledge check against 1D10 + ' + n(t) + ' or ' + state + ' for a phase', check: t });
+        if (n(t) > limit / 2) out.push({ text: 'Knowledge check against 1D10 + ' + n(t) + ' or ' + state + ' for a phase', check: t });
       }
       return out;
     }

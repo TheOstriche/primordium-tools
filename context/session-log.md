@@ -23,3 +23,9 @@
 - Decisions: D-032, D-033 added.
 - Questions: A-009 confirmed for now.
 - Files changed: `shared/tools-menu.js` (new), `shared/theme.css`, `sheet/`, `codex/index.html`, `codex/style.css`, `gm/index.html`, `gm/css/style.css`, `map/index.html`, `map/js/app.js`, tests and docs; `docs/guide-update-brief.md` and `tools/pack-claude-project.js` (new); context: state v8 and v9, plan v4, decisions, questions, work-products, session-log.
+
+### S-004, continued · 2026-12-27 · Night review and creature levels
+- Summary: A read-only review of the whole game and tools, then the owner's rulings on it. Applied: Gravity Shift, falling and phase length; soul vessels and kept Soul Shards; creature levels as power on a condensed scale, with nineteen new ability limits, a stack limit of level + 3, one shard per level, and encounters judged by total enemy levels. The GM tool's builder works out a level, and upgrades NPC types saved before.
+- Decisions: D-034 to D-037 added.
+- Questions: Q-024 added (one part open), Q-025 added and resolved.
+- Files changed: `shared/` (npc-data, primordium-data, guide-data, items-data, items, core), `gm/` (rules, encounter, creatures, reference, store, combat-engine, scaling, docs, tests), `sheet/js/`, `codex/js/views.js`, `tools/`, `docs/guide-changes.md`, `docs/guide-update-brief.md`; context: state v10, decisions, questions, session-log.

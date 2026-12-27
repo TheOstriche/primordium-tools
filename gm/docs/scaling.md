@@ -4,6 +4,8 @@ Source of truth: the Enemy Budget workbook. Machine-readable copy: `data/scaling
 
 ## 1. Levels to power steps
 
+"Level" in this document is a player's level, or the party level an enemy was built for (`partyLevel` in `npc-data.js`). An enemy's own level is its power (section 10).
+
 `step = min(12, ceil(level / 2))`. Step 0 = Tier 0, 1–4 = Base Tiers, 5–8 = Path Tiers, 9–12 = beyond the paths.
 
 **Built on the old damage rule.** The workbook's player numbers were computed with the damage modifier per die, which the Damage bonus replaced on 2026-12-26 (see "Damage" in `rules.md`). Checked against every damage ability, average damage per turn under the new rule stays close to the old one at every step, so these budgets still hold. Rebuild the workbook if exact numbers are ever needed.
@@ -119,4 +121,13 @@ Worked check (from the workbook): party step 3, N=4, 3 Standards (45 HP, 15 dmg,
 
 ## 9. XP
 
-`XP = role.xpMultiplier × (20 + 6 × enemyLevel)` per enemy, summed and split by the GM.
+`XP = role.xpMultiplier × (20 + 6 × partyLevel)` per enemy, summed and split by the GM. `partyLevel` is the party level the enemy was built for.
+
+## 10. Creature levels (owner, 2026-12-27)
+
+```
+s     = step(partyLevel)
+tough = hp * playerDamagePerTurn[s] / dpt(armor) at s      // section 3
+level = max(1, round(sqrt(tough * damagePerTurn) / 10.5))
+```
+HP and damage per turn come from the stat block, or from the budget when it has none (humanoids, special HP). `gm/tools/test-rules.js` checks every creature's level against this. Because power grows evenly with the square root of toughness times damage, levels add up: total enemy levels against the party (table in `rules.md`, Encounter building) matches the section 8 estimate about three times in four and is almost never more than one band off.

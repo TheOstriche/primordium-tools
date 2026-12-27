@@ -423,11 +423,11 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Enemy XP",
-     "Role multiplier × (20 + 6 × level), rounded with halves up. Minion ×0.25, Standard ×1, Elite ×3, Boss ×10. Split evenly across the party."
+     "Listed in each creature's stat block and split evenly across the party. It is set by role and by the party level the creature was built for, not by its own level: role multiplier × (20 + 6 × that party level), rounded with halves up. Minion ×0.25, Standard ×1, Elite ×3, Boss ×10."
     ],
     [
      "Outside combat",
-     "Measured in Standard Encounters (SE): the XP of one Standard enemy at the party's level, given to each player. Up to 0.5 SE for standout roleplay."
+     "Measured in Standard Encounters (SE): the XP of one Standard enemy built for the party's level, given to each player. Up to 0.5 SE for standout roleplay."
     ]
    ]
   },
@@ -438,7 +438,7 @@ window.PRIMORDIUM_GUIDE = {
    "entries": [
     [
      "Phase",
-     "One full round: everyone takes a turn, then the phase resolves. Stacks deal damage, per-phase effects resolve, durations tick."
+     "One full round, about 6 to 10 seconds: everyone takes a turn, then the phase resolves. Stacks deal damage, per-phase effects resolve, durations tick."
     ],
     [
      "Initiative",
@@ -648,12 +648,16 @@ window.PRIMORDIUM_GUIDE = {
      "Bleed, flame, poison, and acid. Each deals 1D4 at the end of the phase. Recovery removes 3 or half, whichever is more."
     ],
     [
+     "Stack limit",
+     "Level + 3, for players and creatures alike. It is how many stacks an entity can hold before Frozen or Paralysis stops it, and half of it is how much Calm, Anger, or Fear it can ignore."
+    ],
+    [
      "Frozen",
-     "At 3+ stacks, or at stacks equal to its level if that is lower, an entity is Chilled: no Defensive abilities, and Quick abilities only as Standard on its own turn. More frozen stacks than its level: frozen solid until it recovers."
+     "At 3+ stacks an entity is Chilled: no Defensive abilities, and Quick abilities only as Standard on its own turn. More frozen stacks than its stack limit: frozen solid until it recovers."
     ],
     [
      "Paralysis",
-     "Each stack is -1 Strength and Agility. More stacks than its level: paralyzed until it recovers."
+     "Each stack is -1 Strength and Agility. More stacks than its stack limit: paralyzed until it recovers."
     ],
     [
      "Static",
@@ -661,7 +665,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Calm, Anger, Fear",
-     "More of one than 50% of its level: Knowledge check against 1D10 + those stacks or be calmed, enraged, or terrified for a phase."
+     "More of one than half its stack limit: Knowledge check against 1D10 + those stacks or be calmed, enraged, or terrified for a phase."
     ],
     [
      "Recovery",
@@ -761,7 +765,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Falling",
-     "1D6 per 2.5M fallen, ignoring armor. Under 2.5M is harmless."
+     "Damage by size, ignoring armor: Tiny none, Small 1D6 per 5M, Average 1D6 per 2.5M, Large 1D8 per 2.5M, Huge 1D10 per 2.5M, Massive 1D12 per 2.5M. Under 2.5M is harmless, and damage stops growing at 50M. Hitting a wall counts as a fall for the distance that was left."
     ],
     [
      "Climbing",
@@ -832,7 +836,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Soul shards",
-     "Half the creature's level, rounded up (minimum 1). Mage merchants sell at 25 marks, buy at 12. Kept in a soul vessel (10 each)."
+     "A trapped soul gives one per level of the creature. Mage merchants sell at 25 marks, buy at 12. Kept in a soul vessel (15 each; an empty one is about 100 marks)."
     ]
    ]
   },

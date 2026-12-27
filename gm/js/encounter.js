@@ -58,21 +58,21 @@
     for (const row of enc.enemies) {
       const npc = GameData.find(row.npcName);
       if (!npc) { notes.push(row.npcName + ' is no longer in the NPC list.'); continue; }
-      xp += (npc.xp != null ? npc.xp : Rules.xpFor(npc.role, npc.level)) * row.count;
+      xp += (npc.xp != null ? npc.xp : Rules.xpFor(npc.role, Rules.builtFor(npc))) * row.count;
       const p = Rules.combatProfile(npc);
       groups.push({ name: npc.name, count: row.count, hp: p.hp, armor: p.armor, dmg: p.dmg });
-      if (p.hpFromBudget) notes.push(npc.name + ': no fixed HP, so the budget HP for its role and level is used.');
+      if (p.hpFromBudget) notes.push(npc.name + ': no fixed HP, so the budget HP for its role and party level is used.');
       if (p.dmgFromBudget) notes.push(npc.name + ': damage can not be read from its stat block, so the budget damage is used.');
     }
     if (enc.allies.length) notes.push('Allied NPCs are not counted in the difficulty, and they do not take a share of the XP.');
     const avgLevel = party.length ? party.reduce((t, p) => t + (Number(p.level) || 1), 0) / party.length : null;
     const step = avgLevel != null ? Rules.levelToStep(Math.round(avgLevel)) : null;
     const diff = step != null && groups.length ? Rules.encounterDifficulty(step, party.length, groups) : null;
-    // The Game Master's Guide budget, in Standard Encounters per player.
+    // Encounter building by level: the enemies' levels added up, against what this party can take.
     const foes = enc.enemies.map(r => ({ npc: GameData.find(r.npcName), count: r.count })).filter(r => r.npc)
       .map(r => ({ role: r.npc.role, level: r.npc.level, count: r.count }));
-    const se = avgLevel != null && foes.length ? Rules.encounterSE(Math.round(avgLevel), party.length, foes) : null;
-    return { party, xp, avgLevel, step, diff, se, notes };
+    const lv = avgLevel != null && foes.length ? Rules.encounterLevels(Math.round(avgLevel), party.length, foes) : null;
+    return { party, xp, avgLevel, step, diff, lv, notes };
   }
 
   // ---------- Drawing ----------
@@ -156,10 +156,11 @@
           sm.party.length ? h('span.sub', fmt(sm.xp / sm.party.length, 1) + ' each') : null),
         h('div.big-stat', h('span.label', 'Rounds to clear'),
           h('span.value', sm.diff ? sm.diff.roundsToClear.toFixed(1) : '—')),
-        h('div.big-stat', { title: "Game Master's Guide budget: Easy 0.5, Standard 1, Hard 1.5, Deadly 2+ SE per player" },
-          h('span.label', 'Budget'),
-          h('span.value' + (sm.se ? '.band-' + sm.se.band.toLowerCase() : ''), sm.se ? fmt(sm.se.perPlayer, 2) + ' SE' : '—'),
-          sm.se ? h('span.sub', 'per player · ' + sm.se.band) : null)),
+        h('div.big-stat', { title: 'The enemies\' levels added up, against this party. A Boss fighting alone counts 1.5 times.' },
+          h('span.label', 'Enemy levels'),
+          h('span.value' + (sm.lv ? '.band-' + sm.lv.band.toLowerCase() : ''), sm.lv ? fmt(sm.lv.total, 1) : '—'),
+          sm.lv ? h('span.sub', sm.lv.band + (sm.lv.lone ? ' · Boss alone, ×1.5' : '')) : null)),
+      sm.lv ? h('p.muted.small', 'For this party, by enemy levels: Standard from ' + fmt(sm.lv.from.Standard, 1) + ', Hard from ' + fmt(sm.lv.from.Hard, 1) + ', Deadly from ' + fmt(sm.lv.from.Deadly, 1) + '.') : null,
       sm.party.length
         ? h('p.muted.small', sm.party.length + (sm.party.length === 1 ? ' player' : ' players') + ', average level ' + fmt(sm.avgLevel, 1) +
             ' (step ' + sm.step + ', ' + stepInfo.stage + '). Estimate uses reference players at this step: ' +

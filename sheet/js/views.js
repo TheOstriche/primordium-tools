@@ -138,6 +138,10 @@ function cardsHTML() {
 }
 
 const CAT_NAMES = { stack: 'Stack', resource: 'Resource', condition: 'Condition', stat: 'Stat effect' };
+const shardLine = (c, a) => {
+  const room = shardRoom(c);
+  return n(a.count) > room ? `Room for ${room}: ${n(a.count) - room} more than you can hold` : `Room for ${room}`;
+};
 function effectsHTML(combat) {
   const counted = a => a.cat === 'stack' || a.cat === 'resource';
   const row = a => {
@@ -149,7 +153,7 @@ function effectsHTML(combat) {
         + `<button class="x" data-rmaug="${a.id}" aria-label="Remove ${esc(a.type)}">×</button>`
       : (counted(a) ? `<output>${n(a.count)}</output>` : '');
     return `<div class="rec ${a.cat === 'stack' && combat ? 'stackrec' : ''}"><div><b>${esc(a.type)}</b><small>${esc(what)}</small>
-      ${a.cat === 'stack' ? `<small class="need">${stackLine(current, a)}</small>` : ''}</div>${controls}</div>`;
+      ${a.cat === 'stack' ? `<small class="need">${stackLine(current, a)}</small>` : ''}${isShards(a) ? `<small class="need">${shardLine(current, a)}</small>` : ''}</div>${controls}</div>`;
   };
   return `<section><div class="listbar"><h2>Effects</h2>${combat ? '<button class="btn small" data-act="addaug">+ Add</button>' : ''}</div>
     ${current.aug.length ? current.aug.map(row).join('') : `<p class="note">${combat ? 'Add stacks, resources, conditions, and temporary stat effects with + Add.' : 'No active effects.'}</p>`}

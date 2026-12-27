@@ -3,7 +3,7 @@
 The full rules are in the Game Guide 2.0 and NPC Guide 2.0. This is what the GM tool needs to apply.
 
 ## Phases, turns, and initiative
-- A phase is one full round: every player and enemy takes a turn, then the phase resolves (stacks deal damage, durations tick, cooldowns count down).
+- A phase is one full round, about 6 to 10 seconds: every player and enemy takes a turn, then the phase resolves (stacks deal damage, durations tick, cooldowns count down).
 - Initiative: players roll D10 + Perception (the GM types the result in). Enemies have 5 + their Perception (no roll).
 - Ties: players act before enemies; between players, higher Perception first, then players choose.
 - Bosses take two turns each phase (each rolls on its tactics table).
@@ -55,9 +55,10 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 
 ## Stacks and recovery
 - Damaging stacks (Bleed, Flame, Poison, Acid): 1D4 each at end of phase, no modifier, ignores armor.
-- Frozen: 3+ stacks, or stacks equal to the entity's level if that is lower = Chilled (no Defensive; Quick only as Standard). More stacks than level = frozen solid (no actions).
-- Paralysis: -1 Strength and Agility per stack; more stacks than level = paralyzed (no actions).
-- Calm, Anger, Fear: more stacks than half the level forces a Knowledge check against 1D10 + stacks (calmed, enraged, or terrified for a phase).
+- Stack limit: level + 3, for players and creatures.
+- Frozen: 3+ stacks = Chilled (no Defensive; Quick only as Standard). More stacks than the stack limit = frozen solid (no actions).
+- Paralysis: -1 Strength and Agility per stack; more stacks than the stack limit = paralyzed (no actions).
+- Calm, Anger, Fear: more stacks than half the stack limit forces a Knowledge check against 1D10 + stacks (calmed, enraged, or terrified for a phase).
 - Recovery: D4 on the entity's turn. Needs 4 after a new stack, dropping by 1 each phase to a minimum of 2. A 1 never recovers. Damaging stacks lose 3 or half (whichever is more); other stacks lose half.
 
 ## Dying
@@ -79,11 +80,23 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - Boss Resolve: at the start of each of its turns, a Boss may end one condition or control effect on itself (disoriented, silenced, immobilized, frozen solid, paralyzed, or a calm, anger or fear effect). Stacks remain; only the effect ends.
 
 ## Encounter building (Game Master's Guide 2.0)
-- One Standard Encounter (SE) is one Standard enemy of the party's level. Roles count as Minion 0.25 SE, Standard 1, Elite 3, Boss 10.
-- Fight budgets per player: Easy 0.5 SE, Standard 1 SE, Hard 1.5 SE, Deadly 2 SE or more.
-- Enemies of other levels: multiply the role value by (20 + 6 x enemy level) / (20 + 6 x party level). Avoid enemies more than 3 levels above the party unless the fight is meant to be survived by escape.
-- A Boss alone is 2.5 SE per player for four players, so a Boss fight is Deadly by design.
-- These budgets and the share-of-party-HP difficulty bands are two views of the same thing; the tool may show both.
+- **A creature's level is its power.** It comes from HP, armor and damage together, on one scale for every role, so a level 5 Elite is as strong as a level 5 Standard. It is not the party level the creature suits; that is listed separately ("built for party level") and sets its XP.
+- **To judge a fight, add up the enemies' levels** and compare the total with the table. A Boss fighting alone counts 1.5 times its level.
+- For other party sizes, use the total per player: multiply it by the number of players.
+
+| Party level | Standard from | Hard from | Deadly from | Per player |
+|---|---|---|---|---|
+| 1-4 | 4 | 7 | 8 | 1 / 1.75 / 2 |
+| 5-8 | 7 | 12 | 14 | 1.75 / 3 / 3.5 |
+| 9-14 | 11 | 17 | 21 | 2.75 / 4.25 / 5.25 |
+| 15-20 | 15 | 21 | 30 | 3.75 / 5.25 / 7.5 |
+| 21-24 | 17 | 24 | 31 | 4.25 / 6 / 7.75 |
+
+The three middle columns are for four players. Below Standard is Easy.
+
+- Example: four level 6 players against a Bear (level 5) and two Stone Boars (level 2 each) face 9 levels, a Standard fight. The Bandit Lord (level 12) alone counts as 18: Deadly.
+- Avoid enemies built for a party more than 3 levels above yours unless the fight is meant to be survived by escape.
+- The table and the share-of-party-HP difficulty bands are two views of the same thing; the tool shows both.
 
 ## The adventuring day (guideline)
 - A Standard fight costs a party about a third of its total HP.
@@ -92,7 +105,9 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - A party without Restoration: keep most fights Easy or Standard and include Healing Potions in early rewards.
 
 ## Rewards
+- One Standard Encounter (SE) is the XP of one Standard enemy built for the party's level.
 - Marks: about 10 x party level marks per player for each SE of a fight.
+- Soul shards: a trapped soul gives one per level of the creature. A vessel holds 15.
 - Gear tier by party level: 1-4 Tier 0 (rarely 1); 5-8 Tier 1 (rarely 2); 9-12 Tier 2-3; 13-16 Tier 3-4; 17-20 Tier 4-5; 21+ Tier 5-7.
 
 ## GM rulings for the tool (decided by the owner, 2026-10-08)
@@ -109,8 +124,8 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - Race stat arrays are in the order Strength, Agility, Knowledge, Speed, Perception, Speech.
 - (2026-10-17) XP rounds halves up (replaces halves-to-even).
 - (2026-10-17) Boss Resolve: when a Boss's turn starts with a condition on it, the tool offers to end one (disoriented, silenced, immobilized, frozen solid, paralyzed, calmed, enraged, terrified). Stacks stay.
-- (2026-10-17) Encounter difficulty may also be shown in SE against the GM Guide budgets (Easy 0.5 / Standard 1 / Hard 1.5 / Deadly 2+ SE per player).
+- (2026-12-27) Encounter difficulty is also shown as the enemies' levels added up, against the table in Encounter building (replaces the SE budgets).
 
 ## Difficulty and XP
-- Enemy XP = role multiplier x (20 + 6 x level), rounded with halves up: Minion x0.25, Standard x1, Elite x3, Boss x10 (already computed in npc-data.js). The party splits XP evenly.
+- Enemy XP = role multiplier x (20 + 6 x the party level the creature was built for), rounded with halves up: Minion x0.25, Standard x1, Elite x3, Boss x10 (already computed in npc-data.js). The party splits XP evenly.
 - Difficulty: estimate the share of party HP an encounter takes. Easy under 15%, Standard 15-35%, Hard 35-60%, Deadly over 60%. The budget assumes player HP of 35 + 25 per 5 levels, and player damage per turn rising with level (see the Enemy Budget workbook).

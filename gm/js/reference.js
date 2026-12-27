@@ -163,7 +163,7 @@
 
   // A full stat block, used here and in the creature builder's preview.
   function statBlock(n) {
-    const budget = Rules.budgetFor(n.role, n.level);
+    const budget = Rules.budgetFor(n.role, Rules.builtFor(n));
     const est = Rules.estimateDamagePerTurn(n);
     return h('div.statblock',
       h('h1', n.name, n.custom ? h('span.tag', 'custom') : null),
@@ -172,7 +172,7 @@
         sbStat('HP', n.hp != null ? n.hp : '—'),
         sbStat('Armor', n.armor || 0),
         sbStat('Tactics', n.tactics),
-        sbStat('XP', fmt(n.xp != null ? n.xp : Rules.xpFor(n.role, n.level), 2)),
+        sbStat('XP', fmt(n.xp != null ? n.xp : Rules.xpFor(n.role, Rules.builtFor(n)), 2)),
         sbStat('Move', Math.max(2, 5 + (n.stats.SPD || 0)) + 'M'),
         sbStat('Initiative', 5 + (n.stats.PER || 0)),
         n.turnsPerPhase > 1 ? sbStat('Turns', n.turnsPerPhase + ' per phase') : null),
@@ -190,7 +190,7 @@
               a.attack ? h('span.muted.small', 'avg ' + fmt(Rules.attackAverage(a.attack), 1)) : null),
             h('p.small', a.text)))),
       n.description && n.description !== 'Standard' ? h('p.muted', n.description) : null,
-      budget ? h('p.muted.small', 'Budget for a level ' + n.level + ' ' + n.role + ': ' + budget.hp + ' HP (no armor), ' +
+      budget ? h('p.muted.small', 'Built for a party of level ' + Rules.builtFor(n) + '. Budget for that ' + n.role + ': ' + budget.hp + ' HP (no armor), ' +
         budget.damagePerTurn + ' damage per turn.' + (est != null ? ' This creature averages about ' + fmt(est, 1) + ' per turn.' : '')) : null);
   }
   const sbStat = (label, value) => h('div.sb-stat', h('span.muted.small', label), h('strong', String(value)));

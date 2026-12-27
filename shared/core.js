@@ -64,18 +64,19 @@
   /* ---------- creatures and XP ---------- */
   const ROLES = ['Minion', 'Standard', 'Elite', 'Boss'];
   const ROLE_XP = { Minion: 0.25, Standard: 1, Elite: 3, Boss: 10 };   // matches gm/data/scaling.json
-  // Enemy XP: role multiplier × (20 + 6 × level), rounded with halves up (owner, 2026-10-17: 6.5 → 7).
+  // Enemy XP: role multiplier × (20 + 6 × the party level the creature was built for, not its own level), rounded with halves up (owner, 2026-10-17: 6.5 → 7).
   const roundHalfUp = x => Math.floor(x + 0.5);
-  const xpFor = (role, level) => roundHalfUp((ROLE_XP[role] || 0) * (20 + 6 * (Number(level) || 0)));
+  const xpFor = (role, partyLevel) => roundHalfUp((ROLE_XP[role] || 0) * (20 + 6 * (Number(partyLevel) || 0)));
   const xpToNextLevel = level => 100 + 25 * (Math.max(1, Number(level) || 1) - 1);
   const SIZES = ['Tiny', 'Small', 'Average', 'Large', 'Huge', 'Massive'];
 
   /* ---------- stacks and recovery ---------- */
   const STACKS = ['Bleed', 'Flame', 'Poison', 'Acid', 'Frozen', 'Static', 'Paralysis', 'Calm', 'Anger', 'Fear'];
   const DAMAGING_STACKS = ['Bleed', 'Flame', 'Poison', 'Acid'];   // 1D4 each at the end of the phase
-  // Frozen: Chilled at 3 stacks, or at stacks equal to the entity's level if that is lower (2026-10-17);
-  // frozen solid at more stacks than its level.
-  const chilledAt = level => Math.min(3, Math.max(1, Number(level) || 1));
+  // Stack limit (owner, 2026-12-27): level + 3, for players and creatures. More Frozen or Paralysis than the
+  // limit: no actions. More Calm, Anger or Fear than half of it: a check. Chilled at 3 Frozen, whatever the level.
+  const stackLimit = level => Math.max(1, Number(level) || 1) + 3;
+  const CHILLED_AT = 3;
   const RECOVERY_START = 4, RECOVERY_FLOOR = 2;                    // D4 target after a new stack, and its lowest
   // Stacks a successful recovery removes: damaging stacks lose 3 or half (whichever is more), others half.
   // Halves round up (GM ruling).
@@ -99,7 +100,7 @@
     RARITIES, rarityIndex, rarityStep, RARITY_BONUS, isHalfBonus, abilityBonus, usesBonus, firstPhaseOnly, statTwice, bonusNote, STATS, STAT_NAMES, STAT_KEYS,
     TACTICS, TACTICS_TABLE, rarityForRoll, reachableRarities, COOLDOWNS, cooldownText,
     ROLES, ROLE_XP, xpFor, xpToNextLevel, SIZES,
-    STACKS, DAMAGING_STACKS, chilledAt, RECOVERY_START, RECOVERY_FLOOR, recoveryLoss, movement,
+    STACKS, DAMAGING_STACKS, stackLimit, CHILLED_AT, RECOVERY_START, RECOVERY_FLOOR, recoveryLoss, movement,
     esc, slug, signed, article, plural
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Core;

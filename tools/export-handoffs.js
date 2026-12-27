@@ -67,14 +67,15 @@ ${table(['Field', 'Required', 'What it holds'], [
     ['`name`', 'yes', 'Unique across all creatures. Never put numbers in a name; the GM tool numbers copies in combat ("Wolf 2").'],
     ['`family`', 'yes', 'An existing family (table below) or a new one. A new family also needs a family note (see "What to send back").'],
     ['`role`', 'yes', list(Core.ROLES)],
-    ['`level`', 'yes', 'Whole number, 1 or more.'],
+    ['`level`', 'yes', 'The creature\'s power as a whole number, 1 or more, worked out from HP, armor and damage (`powerLevel` in `gm/js/rules.js`; section 10 of `gm/docs/scaling.md`). The test fails if it does not match; it prints the right number.'],
+    ['`partyLevel`', 'yes', 'The party level it was built for, 1 or more. Sets its budget and XP.'],
     ['`tactics`', 'yes', `${list(Core.TACTICS)}: the row of the D20 tactics table that picks its ability each turn. Elites and Bosses need at least Fair.`],
     ['`hp`', 'yes', 'Whole number, or `null` for a creature with no HP (then `specialHp` is required).'],
     ['`armor`', 'yes', 'Whole number (0 for none). Subtracted from each strike against it.'],
     ['`size`', 'yes', list(Core.SIZES)],
     ['`alignment`', 'yes', `As the NPC Guide writes it. In use: ${list(uniq(NPCS.map(n => n.alignment)))}.`],
     ['`stats`', 'yes', 'All six, in this order: `{ "STR": 0, "AGI": 0, "KNO": 0, "SPD": 0, "PER": 0, "SPE": 0 }`. Whole numbers.'],
-    ['`xp`', 'yes', `Role multiplier × (20 + 6 × level), rounded to a whole number with halves rounded up (6.5 → 7, 9.5 → 10). Multipliers: ${Object.entries(Core.ROLE_XP).map(([r, m]) => r + ' ' + m).join(', ')}.`],
+    ['`xp`', 'yes', `Role multiplier × (20 + 6 × partyLevel), rounded to a whole number with halves rounded up (6.5 → 7, 9.5 → 10). Multipliers: ${Object.entries(Core.ROLE_XP).map(([r, m]) => r + ' ' + m).join(', ')}.`],
     ['`attributes`', 'yes', 'Passive traits as text, or `"None"`.'],
     ['`description`', 'yes', 'What sets it apart, or `"Standard"` for a family\'s plain version.'],
     ['`abilities`', 'unless humanoid', 'A list of abilities (below).'],
@@ -303,7 +304,7 @@ Basic to Uncommon: none. Also written in: \`gm/docs/rules.md\`. (The Codex's not
 
 ${table(['Role', 'XP multiplier'], Object.entries(Core.ROLE_XP).map(([r, m]) => [r, m]))}
 
-Enemy XP = multiplier × (20 + 6 × level), rounded with halves up (6.5 → 7). XP to the next player level: 100 at level 1, then 25 more each level. Also in: \`gm/data/scaling.json\` → \`roles.*.xpMultiplier\` (the test fails if they differ).
+Enemy XP = multiplier × (20 + 6 × the party level it was built for), rounded with halves up (6.5 → 7). XP to the next player level: 100 at level 1, then 25 more each level. Also in: \`gm/data/scaling.json\` → \`roles.*.xpMultiplier\` (the test fails if they differ).
 
 ## Sizes
 
@@ -312,7 +313,7 @@ ${list(Core.SIZES)}. Their effects are Codex text (\`rules-text.md\`, the Sizes 
 ## Stacks and recovery
 
 - Stacks: ${list(Core.STACKS)}. Damaging (1D4 each at the end of the phase): ${list(Core.DAMAGING_STACKS)}.
-- Frozen: Chilled at 3 stacks, or at stacks equal to the entity's level if that is lower (\`chilledAt\` in \`shared/core.js\`); frozen solid at more stacks than its level.
+- Stack limit: level + 3 (\`stackLimit\` in \`shared/core.js\`). More Frozen or Paralysis than that: no actions. More Calm, Anger or Fear than half of it: a check. Chilled at 3 Frozen (\`CHILLED_AT\`).
 - Recovery: a D4 against ${Core.RECOVERY_START} after a new stack, dropping by 1 (the GM tool each phase, the sheet each roll; the owner accepts both) to a lowest of ${Core.RECOVERY_FLOOR}. A 1 never recovers.
 - A success removes, for damaging stacks, 3 or half (whichever is more); for others, half. Halves round up.
 - Also written in: the Codex's "Stacks and Conditions" rules (\`rules-text.md\`) and \`gm/docs/rules.md\`.
@@ -482,7 +483,8 @@ ${table(['Key', 'What it holds'], [
     ['`armorClasses`', 'None to Heavy: armor and HP multipliers.'],
     ['`tacticsMultipliers`, `rarityMultipliers`, `areaPerTarget`', 'How tactics and rarity scale an ability\'s damage budget; area attacks deal 60% per target.'],
     ['`budgetTable`', 'HP and damage per turn for each role at each step.'],
-    ['`encounterBudgets`', 'Game Master\'s Guide budgets: each role\'s value in Standard Encounters (SE) and the SE per player for Easy, Standard, Hard, and Deadly. The Encounter tab shows a fight\'s SE per player.'],
+    ['`creatureLevel`', 'How a creature\'s level is worked out from its power.'],
+    ['`encounterLevels`', 'Total enemy levels per player where Standard, Hard, and Deadly start, by party level, and what a Boss fighting alone counts. Shown on the Encounter tab.'],
     ['`difficultyBands`', 'Share of party HP lost: Easy, Standard, Hard; above Hard is Deadly.']])}
 
 Its numbers come from the owner's Enemy Budget workbook. \`gm/tools/test-rules.js\` checks the GM tool's math against the worked examples in \`scaling.md\`; change those examples only when the workbook changes.

@@ -215,12 +215,12 @@ C.begin(br);
 const boss = br.combatants.find(c => c.role === 'Boss'), wolf = br.combatants.find(c => c.name === 'Wolf');
 while (C.activeEntry(br).cid !== boss.id) C.nextTurn(br);
 boss.conditions = ['Disoriented'];
-C.addStacks(boss, 'Frozen', boss.level + 1);
+C.addStacks(boss, 'Frozen', boss.level + 4);
 const resolveOpts = C.resolveOptions(br, boss);
 eq('Boss Resolve offers each condition and control effect on its turn', resolveOpts.map(o => o.name), ['Disoriented', 'Frozen solid']);
 eq('a non-Boss gets no Boss Resolve', C.resolveOptions(br, wolf), []);
 C.useResolve(br, boss, resolveOpts.find(o => o.name === 'Frozen solid'));
-eq('Boss Resolve: frozen solid ends this turn, the stacks stay', [C.stackEffects(boss, br).some(e => e.severe), boss.stacks.Frozen.n], [false, boss.level + 1]);
+eq('Boss Resolve: frozen solid ends this turn, the stacks stay', [C.stackEffects(boss, br).some(e => e.severe), boss.stacks.Frozen.n], [false, boss.level + 4]);
 eq('Boss Resolve is once per turn', C.resolveOptions(br, boss), []);
 C.nextTurn(br);
 while (C.activeEntry(br) && C.activeEntry(br).cid !== boss.id) C.nextTurn(br);
@@ -228,8 +228,9 @@ eq("the Boss's second turn offers it again", C.resolveOptions(br, boss).map(o =>
 C.useResolve(br, boss, { kind: 'condition', name: 'Disoriented' });
 eq('Boss Resolve on a condition removes it', boss.conditions, []);
 
-// Chilled at 3 frozen stacks, or the level if lower (2026-10-17).
-eq('a level 1 creature is Chilled at 1 frozen stack', C.stackEffects({ level: 1, stacks: { Frozen: { n: 1, target: 4 } } }).some(e => /^Chilled/.test(e.text)), true);
+// Chilled at 3 frozen stacks; frozen solid above the stack limit, level + 3 (2026-12-27).
+const frozen = k => C.stackEffects({ level: 1, stacks: { Frozen: { n: k, target: 4 } } }).map(e => e.text.split(':')[0]).join();
+eq('a level 1 creature: 2 frozen stacks nothing, 3 and 4 Chilled, 5 frozen solid', [2, 3, 4, 5].map(frozen), ['', 'Chilled', 'Chilled', 'Frozen solid']);
 
 console.log(failed ? '\n' + failed + ' check(s) failed' : '\nAll checks passed');
 process.exit(failed ? 1 : 0);

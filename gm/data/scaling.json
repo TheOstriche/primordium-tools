@@ -612,7 +612,7 @@
     }
   },
   "xp": {
-    "formula": "round(role.xpMultiplier * (20 + 6 * enemyLevel)), halves up"
+    "formula": "round(role.xpMultiplier * (20 + 6 * partyLevel)), halves up"
   },
   "difficultyBands": {
     "Easy": 0.15,
@@ -620,18 +620,19 @@
     "Hard": 0.6,
     "note": "share of total party HP lost; above Hard = Deadly"
   },
-  "encounterBudgets": {
-    "seValue": {
-      "Minion": 0.25,
-      "Standard": 1,
-      "Elite": 3,
-      "Boss": 10
-    },
-    "perPlayer": {
-      "Easy": 0.5,
-      "Standard": 1,
-      "Hard": 1.5,
-      "Deadly": 2
-    }
+  "creatureLevel": {
+    "powerPerLevel": 10.5,
+    "formula": "max(1, round(sqrt(hp * playerDamagePerTurn / playerDamagePerTurnVsItsArmor * damagePerTurn) / 10.5)), at the step of the party level it was built for"
+  },
+  "encounterLevels": {
+    "loneBoss": 1.5,
+    "perPlayer": [
+      { "from": 1, "Standard": 1, "Hard": 1.75, "Deadly": 2 },
+      { "from": 5, "Standard": 1.75, "Hard": 3, "Deadly": 3.5 },
+      { "from": 9, "Standard": 2.75, "Hard": 4.25, "Deadly": 5.25 },
+      { "from": 15, "Standard": 3.75, "Hard": 5.25, "Deadly": 7.5 },
+      { "from": 21, "Standard": 4.25, "Hard": 6, "Deadly": 7.75 }
+    ],
+    "note": "total enemy levels per player, by party level"
   }
 }

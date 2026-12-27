@@ -92,10 +92,10 @@ const ACTS = {
   addother() { current.abilities.push({ name: '', skill: '' }); rerender(); },
   endcombat() {
     FX.mood('calm');
-    current.aug = current.aug.filter(a => a.cat === 'stack');   // stacks stay until treated
+    current.aug = current.aug.filter(a => a.cat === 'stack' || isShards(a));   // stacks stay until treated
     current.death = 0;
     DK.act(deckState(current), deckBuild(current), 'combat');
-    toast(['Combat ended', 'Resources, conditions, and temporary stat effects cleared. Stacks remain until treated.', 'Once-per-combat card abilities are ready again.']);
+    toast(['Combat ended', 'Resources, conditions, and temporary stat effects cleared. Stacks remain until treated, and Soul Shards are kept.', 'Once-per-combat card abilities are ready again.']);
     rerender();
   },
   breather() {   // once per day: 25% of max HP, stacks cleared, cards back from the discard
@@ -110,9 +110,9 @@ const ACTS = {
     FX.mood('breather');
   },
   rest() {   // everything restored, deck reshuffled, back to standard mode
-    Object.assign(current, { hpCur: totals(current).maxhp, hpTemp: 0, aug: [], death: 0, breather: false, mode: 'standard' });
+    Object.assign(current, { hpCur: totals(current).maxhp, hpTemp: 0, aug: current.aug.filter(isShards), death: 0, breather: false, mode: 'standard' });
     DK.act(deckState(current), deckBuild(current), 'rest');
-    toast(['Full rest taken', 'HP restored, effects cleared, deck reshuffled, breather ready.']);
+    toast(['Full rest taken', 'HP restored, effects cleared (Soul Shards kept), deck reshuffled, breather ready.']);
     rerender();
     FX.mood('rest');
   },
