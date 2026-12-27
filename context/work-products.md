@@ -8,6 +8,7 @@
 - Notes: Players' character sheet: HP, stats, effects, gear, skills, dice, the tactical deck, and buying from GM shop links. Installable, offline.
 - History:
   - 2026-12-08 S-001: registered at import.
+  - 2026-12-26 S-002: guided character creation added (questions, suggested characters, step-by-step choices); offline version primordium-v21. Uncommitted.
 
 ## W-002: Codex
 - Type: build (phone web app)

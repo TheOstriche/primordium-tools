@@ -1,7 +1,7 @@
 // Primordium 2.0 game constants and small helpers shared by every app (and the Node tests).
 // One copy of each rule table: change a number here and the Codex, the sheet, and the GM tool all follow.
 // Pure data and functions, no screen code. Sources: Game Guide 2.0 and NPC Guide 2.0
-// (transcribed in codex/codex-data.js and gm/docs/rules.md).
+// (transcribed in guide-data.js, codex/codex-data.js, and gm/docs/rules.md).
 (function (root) {
   /* ---------- cards and rarity ---------- */
   const RARITIES = ['Basic', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];

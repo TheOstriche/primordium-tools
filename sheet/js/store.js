@@ -1,7 +1,7 @@
 // Character sheet: saving, new characters, upgrading characters saved by older versions, and what is on screen.
 // Every character on this phone lives in localStorage under primordium.characters.v1 as { id: character }.
 // The GM tool reads the same shape from an exported backup (gm/js/encounter.js).
-// Load order: store.js, rules.js, ui.js, views.js, sheets.js, shop.js, app.js.
+// Load order: creation.js, store.js, rules.js, ui.js, views.js, sheets.js, shop.js, creator.js, app.js.
 "use strict";
 
 const Core = window.PrimordiumCore;   // ../shared/core.js
@@ -54,7 +54,17 @@ const flushSave = () => { if (saveTimer) saveNow(); };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
 window.addEventListener('pagehide', flushSave);
 
+/* ---------- the character being created ---------- */
+// The guided creation's draft (js/creation.js) is kept under its own key, so an unfinished character never shows up
+// in a backup or in the GM tool.
+const DRAFT_KEY = 'primordium.draft.v1';
+function loadDraft() { try { return PrimordiumCreation.shaped(JSON.parse(localStorage.getItem(DRAFT_KEY))); } catch (e) { return null; } }
+function saveDraft() {
+  try { if (making) localStorage.setItem(DRAFT_KEY, JSON.stringify(making)); else localStorage.removeItem(DRAFT_KEY); } catch (e) { /* the draft still works until the page closes */ }
+}
+
 /* ---------- what is on screen ---------- */
+let making = null;               // the draft being created (null when not creating)
 let current = null;              // the open character (null on the list)
 let tab = 'overview';            // its open tab
 let editList = false;            // the character list shows Delete buttons

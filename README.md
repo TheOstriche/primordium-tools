@@ -20,7 +20,8 @@ Every app follows your device's light or dark setting. The round button at the t
 
 - Skills, races, and traits: `shared/primordium-data.js`. Creatures: `shared/npc-data.js`.
 - Rule tables (rarities, the D20 tactics table, cooldowns, XP, stacks, movement): `shared/core.js`.
-- Codex-only rules text and tables: `codex/codex-data.js`.
+- Guide text (rules sections, race lore, skill summaries, starting wealth): `shared/guide-data.js`. Codex-only tables and creature family notes: `codex/codex-data.js`.
+- The questions new players answer, and what each answer suggests: `sheet/creation-data.js`.
 
 Edit once and every app picks it up. Then run `node tools/stamp-offline.js`: it raises the version in `sheet/sw.js` and `codex/sw.js` where needed, so installed phones download the new files.
 

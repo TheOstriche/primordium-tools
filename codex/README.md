@@ -14,7 +14,8 @@ Live at `https://theostriche.github.io/primordium-tools/codex/`.
 | `../shared/fx.js` | Impact effects: card plays from Rare to Mythic, crits and natural 1s, tactics rolls. Settings are at the bottom of the Dice tab. |
 | `../shared/core.js` | Rarities, the D20 tactics table, cooldowns, roles and XP: shared with the other apps. |
 | `../shared/items-data.js`, `../shared/items.js` | Materials, prices, Condition, and consumables (the Tables screen). Shared with the sheet and the GM tool's Shops. |
-| `codex-data.js` | What only the Codex shows: rules sections, tables (deck, wealth, enchantments, sizes, out-of-combat XP), race lore (country, deity, appearance), skill summaries and A/S/K stat, creature family groups and descriptions. Hand-transcribed from Game Guide 2.0 and NPC Guide 2.0. |
+| `../shared/guide-data.js` | Guide text: rules sections, race lore (country, deity, appearance), skill summaries and A/S/K stat, the traits intro, starting wealth. Shared with the sheet's guided character creation. Hand-transcribed from Game Guide 2.0. |
+| `codex-data.js` | What only the Codex shows: tables (deck, enchantments, sizes, out-of-combat XP), creature family groups and descriptions. Hand-transcribed from Game Guide 2.0 and NPC Guide 2.0. |
 
 `app.js` reshapes the shared data for the Codex when the page loads. There is no build step: edit a data file, refresh, done.
 

@@ -80,6 +80,9 @@ function adjustStat(key, by) {
 }
 
 const ACTS = {
+  newchar() { if (!loadDraft() || confirm('Start a new character? The unfinished one is discarded.')) startCreating(); },
+  resumechar() { making = loadDraft(); startCreating(false); },
+  dropdraft() { if (confirm('Discard the unfinished character?')) { making = null; saveDraft(); listView(); } },
   editlist() { editList = !editList; listView(); },
   mode() { current.mode = current.mode === 'combat' ? 'standard' : 'combat'; rerender(); FX.mood(current.mode === 'combat' ? 'combat' : 'calm'); },
   addaug() { augStep(1); },
@@ -125,6 +128,7 @@ const ACTS = {
 
 /* ---------- taps: [data attribute, handler(dataset, button)]; the first match wins ---------- */
 const TAPS = [
+  ['cc', d => making && CC[d.cc](d.v)],   // guided character creation (js/creator.js)
   ['deck', (d, b) => DK.tap(deckState(current), deckBuild(current), b, rerender)],
   ['add', d => { tray.pool.push(Number(d.add)); charView(current.id); }],
   ['mod', d => { tray.mod += Number(d.mod); charView(current.id); }],
@@ -186,6 +190,7 @@ document.addEventListener('click', e => {
 const REDRAW = ['level', 'hpBase', 'hpOther', 'armorOther', 'hpCur', 'hpTemp', 'suit'];
 document.addEventListener('input', e => {
   const t = e.target, p = t.dataset.p;
+  if (t.dataset.ccf) return making ? createField(t) : undefined;
   if (!p || !current || t.closest('#sheet')) return;
   set(current, p, t.type === 'number' ? (t.value === '' ? '' : Number(t.value)) : t.value);
   if (p === 'race') { applyRace(t.value); return rerender(); }
@@ -205,7 +210,8 @@ document.addEventListener('change', e => {
   if (id === 'traitPick' && t.value) {
     const tr = D.traits.find(x => x.name === t.value);
     current.traits.push({ ...tr });
-    toast([`Trait added: ${tr.name}`, tr.effect, ...(PrimordiumCharacter.traitFx(tr).length ? ['Applied to your stats'] : [])]);
+    toast([`Trait added: ${tr.name}`, tr.effect, ...(PrimordiumCharacter.traitFx(tr).length ? ['Applied to your stats'] : []),
+      ...(PrimordiumCharacter.traitSkills(tr).length ? ['You have one more skill point for it. Spend it on the Skills tab.'] : [])]);
     return rerender();
   }
   if (id === 'shopBuyer') { shopVisit.buyer = t.value; return shopView(); }
@@ -218,7 +224,8 @@ document.addEventListener('change', e => {
 
 /* ---------- forms ---------- */
 const FORMS = {
-  newForm() { const c = blank($('#newName').value.trim()); db[c.id] = c; saveNow(); enter(); charView(c.id, 'sheet'); },
+  newForm() { const c = blank($('#newName').value.trim()); db[c.id] = c; making = null; saveDraft(); saveNow(); enter(); charView(c.id, 'sheet'); },
+  createForm: () => finishCreating(),
   itemForm() {
     const name = $('#itemName').value.trim();
     current.items.push({ id: uid(), name, desc: $('#itemDesc').value.trim(), qty: Math.max(1, n($('#itemQty').value)), equipped: false });
@@ -257,14 +264,21 @@ document.addEventListener('submit', e => {
 let inside = false;
 function enter() { if (!inside) { history.pushState({ primordium: 'character' }, ''); inside = true; } }
 function leave() { if (inside) history.back(); else listView(); }
+// While creating a character, Back goes one step back; from the first step (or the ‹ button) it leaves, keeping the draft.
+let quitting = false;
 window.addEventListener('popstate', () => {
   if (!inside) return;
+  if (making && !quitting && making.step !== 'start') {
+    history.pushState({ primordium: 'character' }, '');
+    return sheet.open ? sheet.close() : moveStep(-1);
+  }
+  quitting = false;
   inside = false;
   saveNow();
   if (sheet.open) sheet.close();
   listView();
 });
-$('#backBtn').onclick = () => { saveNow(); if (shopVisit && !current) return ACTS.leaveshop(); leave(); };
+$('#backBtn').onclick = () => { saveNow(); quitting = !!making && inside; if (shopVisit && !current) return ACTS.leaveshop(); leave(); };
 $('#shopLinkBtn').onclick = ACTS.shoplink;
 // Effects settings: markup and saving in ../shared/fx.js, the same rows as the Codex.
 $('#menuBtn').onclick = () => { $('#fxPrefs').innerHTML = FX.settingsHTML(); $('#menu').showModal(); };
@@ -303,7 +317,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 window.addEventListener('storage', e => {
   if (e.key !== KEY || saveTimer) return;
   db = load();
-  if ($('#sheet').open) return;
+  if ($('#sheet').open || making) return;
   if (current && db[current.id]) charView(current.id); else if (shopVisit) shopView(); else listView();
 });
 listView();

@@ -15,8 +15,8 @@ function tierItems(c, skill, kind, t) {
 // Everything the screens show that is worked out from the sheet: stats (st: outside combat, live: with this
 // fight's effects), HP, armor, skill points, carrying, and warnings (notes) for the overview.
 function totals(c) {
-  const { st, hpSkill, natural, worn, maxhp, race } = PrimordiumCharacter.core(c);
-  const earned = n(c.level) + 1 + Math.floor(n(c.level) / 5) + (race.freeMagicPoint ? 1 : 0);
+  const { st, hpSkill, natural, worn, maxhp } = PrimordiumCharacter.core(c);
+  const points = PrimordiumCharacter.skillPoints(c), earned = points.earned;
   const spent = Object.values(c.skills).reduce((a, s) => a + n(s.base) + n(s.ptier), 0);
   const lifter = has(c, 'Heavy Lifter');   // doubles Strength's share of the carry limit, +10
   const carryLimit = 10 + st.STR * (lifter ? 2 : 1) + (lifter ? 10 : 0);
@@ -49,7 +49,7 @@ function totals(c) {
     if (a.cat === 'condition' && a.type === 'Silenced') notes.push('Silenced: no magic abilities');
     if (a.cat === 'condition' && a.type === 'Immobilized') notes.push('Immobilized: no movement');
   }
-  return { liveCarry, st, live, maxhp, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), earned, spent, carryLimit, carried, notes };
+  return { liveCarry, st, live, maxhp, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), earned, spent, carryLimit, carried, points, notes };
 }
 
 /* ---------- stacks ---------- */

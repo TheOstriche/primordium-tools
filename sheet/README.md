@@ -13,6 +13,7 @@ This app is part of the `primordium-tools` repository and is published with it (
 
 ## Using the app
 
+- **Creating a character:** **Create a character** offers three ways to begin. *Answer some questions* asks 9 short questions and suggests three characters, with the reasons. *Choose for yourself* goes straight to the steps. Both walk through race, background traits, skills, starting wealth and gear, and a last look, explained in the guides' own words. *Start a blank sheet* is for a character already made on paper. An unfinished character is saved on the phone and waits on the list.
 - **Overview:** your character at a glance, with a dice tray (tap dice to build a roll, plus Initiative, Speed, Out of combat, and Contest rolls with your stats). In combat it also runs your tactical deck: your hand of 3, pairs, Re-Evaluate, and every mechanic your Tactics tier and path add. Take a breather, Full rest, and End combat also act on the deck. Flip the switch to **Combat** to track current HP, the death clock, temporary stat changes, and effects (stacks, resources, conditions, and stat effects added with **+ Add**). Use **End combat**, **Take a breather**, or **Full rest** to clear them.
 - **Sheet:** name, race, level, base stats and HP, card assignment (updated by Tactics; choose which cards each promotion moves), background traits, resistances, and notes.
 - **Inventory:** your pack and equipped items. Equip an item to set it as armor or a weapon, with its material, tier, Condition, and enchantments.
@@ -32,16 +33,20 @@ When you change any file here or anything it loads from `../shared/`, run `node 
 
 - `index.html`: the app shell; it loads the shared files, then the sheet's own scripts in this order:
   - `data.js`: lists only the sheet uses (resources, conditions, weapons, armor slots)
-  - `js/store.js`: saving, new characters, upgrading characters saved by older versions, and what is on screen
+  - `creation-data.js`: the questions a new player answers, and which skills, stats, and races each answer points to. Reword or rebalance them here; the test checks the names and that every set of answers still gives playable characters.
+  - `js/creation.js`: the rules of creating a character (points, traits, starting gear, suggestions), with no screen code
+  - `js/store.js`: saving, the unfinished character, new characters, upgrading characters saved by older versions, and what is on screen
   - `js/rules.js`: totals (stats, HP, armor, carrying, warnings), stacks, and the deck
   - `js/ui.js`: toasts, form fields, the dice tray log, impact effects on HP
   - `js/views.js`: the character list and the five tabs
   - `js/sheets.js`: bottom sheets (add an effect, equip or edit an item)
   - `js/shop.js`: a shop opened from the GM's link or QR code: pick who is buying, buy (marks come off, the item goes in the pack; Haggler applies itself)
+  - `js/creator.js`: the guided creation's screens
   - `js/app.js`: actions, every tap (the `TAPS` table), forms, and the ⋯ menu
 - `../shared/core.js` (shared with every app): rarities, stats, stacks and recovery, XP, movement
 - `../shared/items-data.js` and `../shared/items.js` (shared with every app): materials (the material picker), prices, and what a bought item becomes
 - `../shared/primordium-data.js` and `../shared/character-rules.js` (shared with the GM tool and the Codex): every skill, race, and trait, and how they add up
+- `../shared/guide-data.js` (shared with the Codex): race lore, skill summaries, rules text, and starting wealth, shown while creating a character
 - `../shared/tactics-deck.js` and `../shared/dice.js` (shared with the Codex): the tactical deck and dice rolls
 - `../shared/fx.js` (shared with the Codex and the GM tool): impact effects for rolls, cards, HP, combat, and rests. Turn them, sound, or vibration on and off in **⋯ → Effects**.
 - `style.css`: the sheet's layout. Colors, fonts, buttons, the dice tray, and the deck come from `../shared/theme.css`; light or dark follows the device, or the round button at the top.

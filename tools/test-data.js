@@ -4,8 +4,8 @@
 const fs = require('fs'), path = require('path');
 const { root, perksNamedInCode } = require('./lib/data-links.js');
 global.window = {};
-for (const f of ['shared/core.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'codex/codex-data.js']) eval(fs.readFileSync(path.join(root, f), 'utf8'));
-const Core = window.PrimordiumCore, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA;
+for (const f of ['shared/core.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'codex/codex-data.js']) eval(fs.readFileSync(path.join(root, f), 'utf8'));
+const Core = window.PrimordiumCore, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA, G = window.PRIMORDIUM_GUIDE;
 let fails = 0;
 const check = (ok, msg, bad) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg + (ok || !bad ? '' : ': ' + [].concat(bad).slice(0, 8).join('; '))); if (!ok) fails++; };
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
@@ -38,14 +38,16 @@ check(P.skills.some(s => s.name === 'Tactics'), 'the Tactics skill exists (the d
 const races = Object.entries(P.races);
 check(races.every(([, r]) => Number.isInteger(r.hp) && r.stats.length === 6 && r.stats.every(Number.isInteger) && Array.isArray(r.traits)),
   `${races.length} races have HP, six stats, and specials`);
-check(same(Object.keys(C.raceLore), Object.keys(P.races)), 'every race has Codex lore and every lore entry is a race');
+check(same(Object.keys(G.raceLore), Object.keys(P.races)), 'every race has guide lore and every lore entry is a race');
 check(P.races.Trin && P.races.Trin.choice, 'Trin exists with its stat choice (the sheet and character-rules.js handle it by name)');
 check(new Set(P.traits.map(t => t.name)).size === P.traits.length, `${P.traits.length} traits, all names unique`);
-check(P.traits.every(t => Object.keys(C.traitGroupNames).includes(t.category) && Number.isInteger(t.cost) && t.effect),
-  'every trait has a known category, a whole-number cost, and an effect', P.traits.filter(t => !Object.keys(C.traitGroupNames).includes(t.category)).map(t => t.name));
+check(P.traits.every(t => Object.keys(G.traitGroupNames).includes(t.category) && Number.isInteger(t.cost) && t.effect),
+  'every trait has a known category, a whole-number cost, and an effect', P.traits.filter(t => !Object.keys(G.traitGroupNames).includes(t.category)).map(t => t.name));
 
-/* ---------- Codex notes line up with the shared lists ---------- */
-check(same(Object.keys(C.skillNotes), P.skills.map(s => s.name)), 'every skill has a Codex summary and every summary is a skill');
+/* ---------- guide text and Codex notes line up with the shared lists ---------- */
+check(same(Object.keys(G.skillNotes), P.skills.map(s => s.name)), 'every skill has a guide summary and every summary is a skill');
+check(Object.values(G.skillNotes).every(s => !s.stat || 'ASK'.includes(s.stat)), 'every damage stat letter is A, S, or K');
+check(JSON.stringify(G.wealth.map(w => w.roll)) === '[1,2,3,4]' && G.wealth.every(w => Number.isInteger(w.marks) && w.condition > 0 && w.condition <= 1), 'starting wealth covers a D4, with marks and a Condition share');
 const families = new Set(NPCS.map(n => n.family));
 check(Object.keys(C.creatureFamilies).every(f => families.has(f)), 'every Codex family note names a family that has creatures',
   Object.keys(C.creatureFamilies).filter(f => !families.has(f)));

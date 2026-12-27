@@ -6,8 +6,8 @@
 const fs = require('fs'), path = require('path');
 const { root, read, perksNamedInCode } = require('./lib/data-links.js');
 global.window = {};
-for (const f of ['shared/core.js', 'shared/items-data.js', 'shared/items.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'codex/codex-data.js', 'sheet/data.js', 'shared/tactics-deck.js']) eval(read(f));
-const Core = window.PrimordiumCore, IT = window.PrimordiumItems, ITD = window.PRIMORDIUM_ITEMS, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA, LISTS = window.SHEET_LISTS, DK = window.PrimordiumDeck;
+for (const f of ['shared/core.js', 'shared/items-data.js', 'shared/items.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'codex/codex-data.js', 'sheet/data.js', 'shared/tactics-deck.js']) eval(read(f));
+const Core = window.PrimordiumCore, IT = window.PrimordiumItems, ITD = window.PRIMORDIUM_ITEMS, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, G = window.PRIMORDIUM_GUIDE, C = { ...window.CODEX_DATA, ...G, tables: { ...window.CODEX_DATA.tables, wealth: G.wealth } }, LISTS = window.SHEET_LISTS, DK = window.PrimordiumDeck;
 const S = JSON.parse(read('gm/data/scaling.json'));
 // The world map and the rules of its data (shared/map/map-model.js sets globalThis.PrimordiumMap in Node).
 eval(read('shared/map/map-model.js'));
@@ -160,7 +160,8 @@ ${code(json(NPCS))}
     uniq(named.filter(g => g.names.includes(n)).map(g => g.where.split(' (')[0])).join(', '), what[n] || '']);
   docs['skills.md'] = `${header('Primordium 2.0 skills: every tier, ability, and perk', `${P.skills.length} skills.`, [
     ['`shared/primordium-data.js` → `skills` (`window.PRIMORDIUM_DATA`)', 'Sheet: Skills tab, abilities and perks a character gains, stat and HP bonuses; GM tool: Reference tab, humanoid NPC attacks; Codex: Skills pages and search'],
-    ['`codex/codex-data.js` → `skillNotes`', 'Codex: each skill\'s one-line summary and damage stat letter in the skill list'],
+    ['`shared/guide-data.js` → `skillNotes`', 'Codex: each skill\'s one-line summary and damage stat letter in the skill list; sheet: the same in guided character creation'],
+    ['`sheet/creation-data.js`', 'Sheet: which skills each creation question points to (by name)'],
     ['`shared/tactics-deck.js`', 'The Tactics skill\'s perks change the tactical deck (sheet and Codex)']])}
 
 ## One skill
@@ -199,9 +200,9 @@ ${code(json({ skills: { add: [{ name: '…', group: '…', intro: '…', base: {
 
 Check first: every skill has all five base tiers and four tiers per path; abilities have a type and rarity; perks have neither; names the code reads are spelled exactly.
 
-${bringIn(['shared/primordium-data.js', 'codex/codex-data.js'], [
+${bringIn(['shared/primordium-data.js', 'shared/guide-data.js'], [
     'Apply each change in `shared/primordium-data.js` → `skills` (a new skill goes in its group\'s place in the list).',
-    'A new skill also needs an entry in `skillNotes` in `codex/codex-data.js` (the test checks every skill has one). A new weapon or magic skill is offered to humanoid NPCs automatically.',
+    'A new skill also needs an entry in `skillNotes` in `shared/guide-data.js` (the test checks every skill has one), and an answer in `sheet/creation-data.js` if new players should be pointed to it. A new weapon or magic skill is offered to humanoid NPCs automatically.',
     'If a name in "Names the code depends on" changed, update the code that reads it (`shared/tactics-deck.js` or `sheet/js/rules.js`).'])}
 
 ## All current skills
@@ -214,7 +215,7 @@ ${P.skills.map(s => `### ${s.name} (${s.group})\n\n${code(json({ ...s, codexNote
 {
   docs['races-and-traits.md'] = `${header('Primordium 2.0 races and background traits', `${Object.keys(P.races).length} races and ${P.traits.length} traits.`, [
     ['`shared/primordium-data.js` → `races`, `traits`', 'Sheet: race choice (starting HP and stats), traits (with automatic stat and HP changes), max HP and armor; GM tool: Reference, importing sheet characters; Codex: Races and Background traits'],
-    ['`codex/codex-data.js` → `raceLore`, `traitsIntro`, `traitGroupNames`', 'Codex: each race\'s country, deity, appearance, and description; the traits page intro and group names']])}
+    ['`shared/guide-data.js` → `raceLore`, `traitsIntro`, `traitGroupNames`', 'Codex and the sheet\'s guided character creation: each race\'s country, deity, appearance, and description; the traits page intro and group names']])}
 
 ## One race (keyed by its name)
 
@@ -243,9 +244,9 @@ ${code(json({ races: { add: { 'New Race': { hp: 35, stats: [0, 0, 0, 0, 0, 0], t
   raceLore: { 'New Race': { id: 'new-race', common: '…', roles: '…', country: '…', population: '…', deity: '…', appearance: { Skin: '…', Height: '…', Weight: '…' }, desc: '…' } },
   traits: { add: [{ name: '…', category: 'Physical', cost: 1, effect: '+1 Agility' }], change: [{ name: 'exact name', effect: '…' }], remove: ['exact name'] } }))}
 
-${bringIn(['shared/primordium-data.js', 'codex/codex-data.js'], [
+${bringIn(['shared/primordium-data.js', 'shared/guide-data.js'], [
     'Apply race and trait changes in `shared/primordium-data.js` → `races` / `traits`.',
-    'Add or update lore in `raceLore` in `codex/codex-data.js` for every new race.',
+    'Add or update lore in `raceLore` in `shared/guide-data.js` for every new race.',
     'A race with stat choices other than Trin\'s needs code in `shared/character-rules.js` and `sheet/js/views.js`.'])}
 
 ## All current races
@@ -355,7 +356,7 @@ ${bringIn(['shared/core.js', 'shared/tactics-deck.js', 'sheet/data.js', 'codex/c
 {
   const T = C.tables;
   docs['rules-text.md'] = `${header('Primordium 2.0 rules text and tables (the Codex)', `${C.rules.length} rules sections and ${Object.keys(T).length} tables, transcribed from Game Guide 2.0 and NPC Guide 2.0.`, [
-    ['`codex/codex-data.js` → `rules`', 'Codex: the Rules tab (Character, Combat, World) and search'],
+    ['`shared/guide-data.js` → `rules`, `wealth`', 'Codex: the Rules tab (Character, Combat, World), search, and starting wealth; sheet: the explanations in guided character creation'],
     ['`codex/codex-data.js` → `tables`', 'Codex: the Tables screen, the deck pips, and the Dice tab']])}
 
 ## One rules section
@@ -371,7 +372,7 @@ ${table(['Field', 'What it holds'], [
 ${table(['Table', 'Each row'], [
     ['`deck`', '`{ "rarity", "cards", "mapping", "pip" }`: the default card for each rarity (must match the deck\'s starting cards in `rule-tables.md`); `pip` is the short label on the rarity chips.'],
     ['`sizes`', '`["Size", "Space", "Effect"]`'],
-    ['`wealth`', '`{ "roll" (D4), "marks", "gear" }`: starting wealth'],
+    ['`wealth`', '`{ "roll" (D4), "marks", "gear", "condition", "maxTier" }`: starting wealth, stored as `wealth` in `shared/guide-data.js`. `condition` is the share of full Condition the text states; `maxTier` the highest tier it allows.'],
     ['`outOfCombatXP`', '`["Event", "Award", "Examples"]`'],
     ['`enchantments`', '`["Name", "Slot", "Active or Passive", "Effect"]` (an enchantments build comes later)']])}
 
@@ -382,8 +383,8 @@ Rarities, the tactics table, cooldowns, and XP are not here: they are in \`share
 ${code(json({ rules: { add: [{ id: 'new-section', title: '…', group: 'Combat', entries: [['Term', 'Text']] }], change: [{ id: 'stacks', term: 'Recovery', text: 'new text' }] },
   tables: { outOfCombatXP: { add: [['New event', '10', 'For example …']] } } }))}
 
-${bringIn(['codex/codex-data.js'], [
-    'Apply the change in `codex/codex-data.js` (keep each section\'s `id` stable; search links use it).',
+${bringIn(['shared/guide-data.js', 'codex/codex-data.js'], [
+    'Apply the change in `shared/guide-data.js` (rules, starting wealth) or `codex/codex-data.js` (the other tables) (keep each section\'s `id` stable; search links use it).',
     'If the text describes a rule the apps calculate (stacks, recovery, cooldowns, the deck), the matching value in `shared/core.js` or `shared/tactics-deck.js` must change too (`rule-tables.md`).'])}
 
 ## All current rules sections

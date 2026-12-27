@@ -8,6 +8,7 @@ const suites = [
   ['Project (scripts parse, pages load real files, offline lists and versions)', 'node', ['tools/test-project.js']],
   ['Shared core (rule tables, helpers)', 'node', ['tools/test-core.js']],
   ['Character rules (skills granted, HP, armor)', 'node', ['tools/test-character.js']],
+  ['Guided character creation (questions, suggested builds, points)', 'node', ['tools/test-creation.js']],
   ['Stored data (names, values, cross-links)', 'node', ['tools/test-data.js']],
   ['Tactical deck', 'node', ['tools/test-deck.js']],
   ['Items and shops', 'node', ['tools/test-items.js']],

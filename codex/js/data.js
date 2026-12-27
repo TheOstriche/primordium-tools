@@ -1,6 +1,7 @@
 // Codex data: the shared files reshaped the way the Codex reads them, plus the search index.
-// Skills, races (stats and specials), traits, and creatures come from ../shared/; rules, tables,
-// race lore, and creature family notes come from ../codex-data.js. Load order: this file, ui.js, views.js, app.js.
+// Skills, races (stats and specials), traits, creatures, and the guide text (rules, race lore, skill summaries, starting
+// wealth) come from ../shared/; the other tables and creature family notes come from ../codex-data.js.
+// Load order: this file, ui.js, views.js, app.js.
 "use strict";
 
 const Core = window.PrimordiumCore;   // ../shared/core.js: rarities, stats, the tactics table, text helpers
@@ -8,7 +9,7 @@ const Items = window.PrimordiumItems;   // ../shared/items.js: materials, prices
 const { RARITIES: RAR, STATS, esc, slug, signed } = Core;
 
 const DATA = (() => {
-  const P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA;
+  const P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA, G = window.PRIMORDIUM_GUIDE;
 
   // A skill's tiers ({ "0": [...], "1": [...] }) as an ordered list of { tier, entries }.
   const tiers = o => Object.keys(o).map(Number).sort((a, b) => a - b).map(t => ({
@@ -23,13 +24,13 @@ const DATA = (() => {
 
   const skillsIndex = P.skills.map(s => ({
     id: slug(s.name), name: s.name, group: s.group,
-    stat: C.skillNotes[s.name]?.stat || null,          // A, S, or K: the stat its damage uses
-    summary: C.skillNotes[s.name]?.summary || s.intro,
+    stat: G.skillNotes[s.name]?.stat || null,          // A, S, or K: the stat its damage uses
+    summary: G.skillNotes[s.name]?.summary || s.intro,
     paths: Object.keys(s.paths)
   }));
 
   const races = Object.entries(P.races).map(([name, r]) => {
-    const lore = C.raceLore[name] || {};
+    const lore = G.raceLore[name] || {};
     return {
       id: lore.id || slug(name), name,
       common: lore.common || '', roles: lore.roles || '', country: lore.country || '', population: lore.population || '',
@@ -41,9 +42,9 @@ const DATA = (() => {
 
   const categories = [...new Set(P.traits.map(t => t.category))];
   const traits = {
-    intro: C.traitsIntro,
+    intro: G.traitsIntro,
     groups: categories.map(c => ({
-      name: C.traitGroupNames[c] || c,
+      name: G.traitGroupNames[c] || c,
       traits: P.traits.filter(t => t.category === c).map(t => [t.name, t.cost, t.effect])
     }))
   };
@@ -64,7 +65,7 @@ const DATA = (() => {
     };
   });
 
-  return { races, traits, rules: C.rules, tables: C.tables, skillsIndex, skills, npcs };
+  return { races, traits, rules: G.rules, tables: { ...C.tables, wealth: G.wealth }, skillsIndex, skills, npcs };
 })();
 
 // Every skill joined with its full tiers (null if a skill had no tiers yet).

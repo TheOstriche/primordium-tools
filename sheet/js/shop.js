@@ -35,7 +35,7 @@ function askShopLink() {
 
 function shopView() {
   const { shop, buyer, bought } = shopVisit;
-  current = null;
+  current = null; making = null;
   $('#tabs').hidden = true; $('#backBtn').hidden = false; $('#title').textContent = shop.name || 'Shop';
   const chars = Object.values(db).map(upgrade).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   const c = db[buyer], haggler = c ? has(c, Items.DATA.selling.hagglerPerk) : false;

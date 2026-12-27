@@ -5,17 +5,20 @@
 
 /* ---------- the character list ---------- */
 function listView() {
-  current = null;
+  current = null; making = null;
   $('#tabs').hidden = true; $('#backBtn').hidden = true; $('#title').textContent = 'Primordium';
   const chars = Object.values(db).map(upgrade).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   const row = c => `<div class="charline">
     ${editList ? `<button class="del" data-delchar="${c.id}" aria-label="Delete ${esc(c.name)}">Delete</button>` : ''}
     <button class="charrow" data-open="${c.id}"><b>${esc(c.name || 'Unnamed')}</b><span>Level ${esc(c.level)} ${esc(c.race || '')}</span><span class="hp">${esc(c.hpCur)} / ${totals(c).maxhp} HP</span></button>
   </div>`;
+  const draft = loadDraft();
   $('#view').innerHTML = `<section class="list">
     ${chars.length ? `<div class="listbar"><h2>Characters</h2><button class="link" data-act="editlist">${editList ? 'Done' : 'Edit'}</button></div>${chars.map(row).join('')}`
       : `<p class="empty">No characters yet. Create one to start tracking HP, stacks, gear, and skills at the table.</p>`}
-    <form id="newForm" class="newchar"><input id="newName" placeholder="Character name" required><button class="btn">Create character</button></form>
+    ${draft ? `<div class="rec draft"><div><b>${esc(draft.name || (draft.race ? `Unfinished ${draft.race}` : 'Unfinished character'))}</b><small>Not finished yet. Saved on this phone.</small></div>
+      <button class="btn small" data-act="resumechar">Continue</button><button class="x" data-act="dropdraft" aria-label="Discard the unfinished character">×</button></div>` : ''}
+    <button class="btn ${draft ? 'ghost' : ''}" data-act="newchar">Create a character</button>
   </section>`;
 }
 
@@ -255,6 +258,6 @@ function skillsTab(T) {
   };
   return `
   <section class="points"><div class="row3">${stat('Points earned', T.earned)}${stat('Spent', T.spent)}<div class="calc"><span>Remaining</span><b class="${left < 0 ? 'warn' : ''}">${left}</b></div></div>
-    <p class="note">2 at level 1, +1 each level, +1 bonus at every 5th level${D.races[current.race]?.freeMagicPoint ? ', +1 Avichai magic point' : ''}.</p></section>
+    <p class="note">${T.points.start} at level 1, +1 each level, +1 bonus at every 5th level${T.points.magic ? `, +1 ${esc(current.race)} magic point` : ''}${T.points.fromTraits ? `, +${T.points.fromTraits} from background traits` : ''}.</p></section>
   ${['Physical', 'Mental', 'Attribute', 'Other'].map(group).join('')}`;
 }

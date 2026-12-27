@@ -20,11 +20,12 @@ Everything more than one app needs lives here, once. Each file sets one global (
 |---|---|---|---|
 | `core.js` (*Node*) | `PrimordiumCore` | The game's rule tables and small helpers: rarities, stats, the D20 tactics table, cooldowns, roles and XP, stacks and recovery, movement; `esc`, `slug`, `signed`, `plural`. | all |
 | `primordium-data.js` | `PRIMORDIUM_DATA` | Every skill (tiers, paths, abilities, perks), race stats and specials, background traits. Generated from the owner's working sheets. | all |
+| `guide-data.js` | `PRIMORDIUM_GUIDE` | Guide text more than one app shows: rules sections, race lore, skill summaries and damage stats, the traits intro, starting wealth. | sheet, Codex |
 | `items-data.js` | `PRIMORDIUM_ITEMS` | Items: materials, gear and its prices by tier, Condition and armor rules, consumables, selling and Haggler, which tiers shops stock by level, and the GM tool's shop defaults (shop types, quantities). | all |
 | `items.js` (*Node*) | `PrimordiumItems` | Item rules from that data: names, Condition, armor, prices, sell offers, Auto-fill, a bought item as a sheet item, and packing a shop into a link. Also the Codex's Prices and Condition rows. | all |
 | `qr.js` (*Node*) | `PrimordiumQR` | QR codes (written here, no library): the GM tool shows a shop's link as one. | GM |
 | `npc-data.js` | `PRIMORDIUM_NPCS` | Every creature from the NPC Guide (165 in 38 families). | Codex, GM |
-| `character-rules.js` | `PrimordiumCharacter` | What a character's skills grant, and their stats, max HP, and armor. The sheet shows these; the GM tool imports sheet backups with the same code, so the two always agree. | sheet, GM |
+| `character-rules.js` | `PrimordiumCharacter` | What a character's skills grant, the skill points they have, and their stats, max HP, and armor. The sheet shows these; the GM tool imports sheet backups with the same code, so the two always agree. | sheet, GM |
 | `tactics-deck.js` | `PrimordiumDeck` | The tactical deck: builds the 52 cards and jokers from a Tactics level, runs a hand with every Tactics mechanic, and draws it (its HTML is shared too). | sheet, Codex |
 | `dice.js` | `PrimordiumDice` | Rolling `2D6+3`-style expressions, and the dice tray buttons. | sheet, Codex |
 | `fx.js` | `PrimordiumFX` | Impact effects (purely for feel): card plays from Rare to Mythic, crits and natural 1s, HP, combat, rests; and the effects settings. | all |
@@ -42,7 +43,8 @@ Owner's guides and working sheets
   ├─ shared/primordium-data.js, shared/npc-data.js   (generated; edit to change game data)
   ├─ shared/core.js                                   (rule tables, hand-written)
   ├─ shared/items-data.js                             (materials, gear, prices, consumables, shop stock)
-  ├─ codex/codex-data.js                              (rules text, tables, race lore: Codex only)
+  ├─ shared/guide-data.js                             (rules text, race lore, skill summaries, starting wealth)
+  ├─ codex/codex-data.js                              (other tables, creature family notes: Codex only)
   └─ gm/docs/*.md, gm/data/scaling.json               (GM rulings, scaling workbook: GM only;
                                                         `node gm/tools/build-data.js` turns them into gm/data/*.js)
   └─ shared/map/primordium-map.json                   (the world map; the map app edits it, and its Save or
@@ -57,10 +59,10 @@ Every app follows the same shape: an `index.html` that loads the theme in `<head
 
 | | Codex (`codex/js/`) | Sheet (`sheet/js/`) | GM tool (`gm/js/`) |
 |---|---|---|---|
-| Data and saving | `data.js`: shapes the shared data, builds the search index | `store.js`: saving, new characters, upgrading old saves, what is on screen | `store.js` (IndexedDB, backups), `data.js` (creature lookup) |
-| Rules | (in the shared files) | `rules.js`: totals, stacks, the deck | `rules.js` (scaling math), `combat-engine.js`, `skills.js`: no screen code, tested |
+| Data and saving | `data.js`: shapes the shared data, builds the search index | `store.js`: saving, new characters, the unfinished character, upgrading old saves, what is on screen | `store.js` (IndexedDB, backups), `data.js` (creature lookup) |
+| Rules | (in the shared files) | `rules.js`: totals, stacks, the deck; `creation.js`: creating a character (no screen code, tested) | `rules.js` (scaling math), `combat-engine.js`, `skills.js`: no screen code, tested |
 | Helpers | `ui.js`: chips, dice in text, the roll toast | `ui.js`: toasts, fields, the dice tray log | `ui.js` (`h()` element builder), `markdown.js` |
-| Screens | `views.js`: one function per screen | `views.js` (tabs), `sheets.js` (bottom sheets), `shop.js` (a shop from the GM's link) | one file per tab: `encounter.js`, `combat-view.js`, `grid.js`, `reference.js`, `creatures.js`, `shops.js`, `save-view.js` |
+| Screens | `views.js`: one function per screen | `views.js` (tabs), `sheets.js` (bottom sheets), `shop.js` (a shop from the GM's link), `creator.js` (guided character creation) | one file per tab: `encounter.js`, `combat-view.js`, `grid.js`, `reference.js`, `creatures.js`, `shops.js`, `save-view.js` |
 | Events | `app.js`: state, navigation, a table of taps | `app.js`: actions, a table of taps, forms, the ⋯ menu | each tab file wires its own; `app.js` switches tabs |
 | Its own look | `style.css` | `style.css` | `css/style.css` |
 
@@ -75,6 +77,7 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 | Key | App | Holds |
 |---|---|---|
 | localStorage `primordium.characters.v1` | sheet | every character, `{ id: character }` (also the backup file format the GM tool imports) |
+| localStorage `primordium.draft.v1` | sheet | the character being created, until it is finished (never in backups) |
 | localStorage `codex:*` | Codex | last tab, tactics level, roll history, deck (safe to clear) |
 | IndexedDB `primordium-gm`, localStorage `gm-tab` | GM | players, encounters, custom NPC types, shops, the combat in progress, map images |
 | localStorage `primordium.map.draft.v1`, `primordium.map.prefs.v1`; IndexedDB `primordium-map` | map | unsaved map edits (cleared by Save), which layers are shown, and the remembered map folder |
@@ -101,5 +104,5 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 - **The world map:** edit it in the map app and press Save, or replace `shared/map/primordium-map.json` and run `node tools/build-map.js`. After moving settlements, rivers or ranges, `node tools/route-roads.js` lays every road and path over the ground again by the road rules in its header. `node tools/test.js` checks the map (unique ids, roads join real settlements, settlements on land, rivers reach water) and that the packaged copy matches.
 - **A new screen or button:** follow the app's pattern: a view function in `views.js`, a `data-*` attribute on the button, an entry in `TAPS` in `app.js`.
 - **New colors or components:** add tokens or components to `shared/theme.css` if more than one app could use them.
-- **Tests:** `node tools/test.js` runs every suite (the project itself: scripts parse, pages load real files, offline lists and versions; shared core, character rules, stored data, tactical deck, items and shops (including QR codes), the world map, GM game math, GM combat rules, and the Codex guide parser if Python is installed). `tools/test-data.js` checks the data files agree with each other and that every perk the code reads by name (from `tools/lib/data-links.js`) still exists.
+- **Tests:** `node tools/test.js` runs every suite (the project itself: scripts parse, pages load real files, offline lists and versions; shared core, character rules, guided character creation, stored data, tactical deck, items and shops (including QR codes), the world map, GM game math, GM combat rules, and the Codex guide parser if Python is installed). `tools/test-data.js` checks the data files agree with each other and that every perk the code reads by name (from `tools/lib/data-links.js`) still exists.
 - **Handoffs:** `node tools/export-handoffs.js` writes `exports/handoff/`, one Markdown file per kind of stored data (format, rules, current contents, how to bring a change in), for a Claude project. Run it again after any data change. Then try the apps with `node tools/serve.js` at http://localhost:8080 on a phone-sized window, in light and dark.

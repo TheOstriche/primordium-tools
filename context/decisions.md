@@ -127,3 +127,19 @@
 - Why: The owner wanted the world to feel more alive. Their places are first guesses (A-004). (source: `map/docs/map-notes.md`)
 - Alternatives considered: none recorded.
 - Resolves: none
+
+## D-017: New characters are made through a guided creation, with three ways to begin
+- Date: 2026-12-26 · Session: S-002
+- Status: active
+- Decision: The sheet's Create a character offers three routes: answer questions (9 questions, then three suggested characters), choose for yourself (the same steps, without suggestions), or a blank sheet. Both guided routes share the same steps: race, background traits, skills, wealth and gear, last look. The questionnaire only fills in suggestions; every choice can still be changed.
+- Why: The owner asked for a guided, mobile-friendly experience with a Morrowind-style questionnaire beside free browsing. One set of steps means one guide to maintain and no one is locked into a quiz result. The routes and their shape were Claude's proposal, built at the owner's request to get working; the owner has not reviewed the result yet.
+- Alternatives considered: A quiz that creates the character outright (rejected: players would not learn why, or could not adjust); separate flows for each route (rejected: two guides to keep in step).
+- Resolves: none
+
+## D-018: Guide text both phone apps show moved to shared/guide-data.js
+- Date: 2026-12-26 · Session: S-002
+- Status: active
+- Decision: Rules sections, race lore, skill summaries, the traits intro, and starting wealth moved word for word from `codex/codex-data.js` to `shared/guide-data.js`. The Codex keeps its other tables and the creature family notes.
+- Why: The guided creation explains choices in the guides' own words, and D-003 allows one copy only.
+- Alternatives considered: The sheet loading the Codex's file (rejected: one app depending on another's folder).
+- Resolves: none

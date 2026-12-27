@@ -117,3 +117,33 @@
 - Risk if wrong: low
 - Status: unverified
 - How to verify: The owner confirms. Ties go players, then allies, then enemies; allies are not counted in the difficulty estimate and act in the players' surprise phase. (source: `gm/CLAUDE.md`)
+
+### Q-014: Does "Traits can raise any one stat by at most 2" allow the +3 traits (Sonic, Perfectly Attuned, Politician)?
+- Raised: 2026-12-26 · Session: S-002
+- Priority: medium
+- Status: open
+- Notes: The traits intro and those three traits (cost 3) seem to disagree. The guided creation allows them but quotes the rule and says to check with the GM.
+
+### Q-015: What exactly is in the starting gear?
+- Raised: 2026-12-26 · Session: S-002
+- Priority: medium
+- Status: open
+- Notes: The guide says "basic Tier 0 gear" at a Condition, not which items or whether armor is included. The guided creation lets the player pick from the gear list and says to agree on it with the GM.
+
+### A-007: The Normal trait ("no skill points") gives 0 starting skill points, and later levels add points as usual
+- Raised: 2026-12-26 · Session: S-002
+- Risk if wrong: low
+- Status: unverified
+- How to verify: The owner confirms. In `skillPoints()` in `shared/character-rules.js`. What "the build of a standard villager" means for stats is not applied; the guide lists the trait under "Settle with your GM".
+
+### A-008: A trait that starts a skill at Base Tier 1 does not use up a skill point
+- Raised: 2026-12-26 · Session: S-002
+- Risk if wrong: medium
+- Status: unverified
+- How to verify: The owner confirms. Covers Healer, Conjurer, Illusionist, Alteration Mage and Mage of Destruction. The Skills tab used to show such characters as over budget; it now counts one extra point for each of these traits.
+
+### A-009: The questionnaire's questions and what each answer points to are Claude's first draft
+- Raised: 2026-12-26 · Session: S-002
+- Risk if wrong: medium
+- Status: unverified
+- How to verify: The owner reads `sheet/creation-data.js` (or answers the questions a few times) and rewords or rebalances them.

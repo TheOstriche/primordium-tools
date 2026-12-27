@@ -24,6 +24,21 @@
     const h = String(t.effect).match(/^([+-]\d+) HP$/); if (h) fx.push({maxhp: Number(h[1])}); return fx;
   }
 
+  // The skills a trait can start a character in at Base Tier 1 ("Start with Base Tier 1 in Fire, Frost, or Shock.").
+  // More than one name means the player picks one.
+  function traitSkills(t) {
+    const m = String(t.effect).match(/^Start with Base Tier 1 in (.+?)\.?$/);
+    return m ? m[1].split(/,\s*(?:or\s+)?|\s+or\s+/).map(x => SK[x] ? x : x + ' Magic').filter(x => SK[x]) : [];
+  }
+  // Skill points earned so far: 2 at level 1 (none with a trait that says so), 1 each level, 1 more at every 5th level,
+  // the race's magic point, and one for each skill tier a trait starts the character with.
+  function skillPoints(c) {
+    const traits = c.traits || [], level = n(c.level), race = D.races[c.race] || {};
+    const start = traits.some(t => /\bno skill points\b/i.test(t.effect)) ? 0 : 2;
+    const magic = race.freeMagicPoint ? 1 : 0, fromTraits = traits.filter(t => traitSkills(t).length).length;
+    return { start, magic, fromTraits, earned: start + level - 1 + Math.floor(level / 5) + magic + fromTraits };
+  }
+
   // Stats, maximum HP, and armor outside combat. Tolerates sheets saved by older versions.
   function core(c) {
     const st = {}; STATS.forEach(s => st[s] = n((c.stats || {})[s]));
@@ -40,5 +55,5 @@
     return { st, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), maxhp, race };
   }
 
-  root.PrimordiumCharacter = { SK, STATS, granted, traitFx, core };
+  root.PrimordiumCharacter = { SK, STATS, granted, traitFx, traitSkills, skillPoints, core };
 })(typeof window !== 'undefined' ? window : globalThis);
