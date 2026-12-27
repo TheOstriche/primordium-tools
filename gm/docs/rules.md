@@ -36,12 +36,17 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 ## Damage
 - Beasts and non-humanoids deal their listed damage exactly (no stats added).
 - Humanoids use player skills: their stat block lists a combat skill, skill tier, damage stat, and weapon tier instead of fixed attacks. The GM resolves their attacks from the Skill Guide; the tool should allow typing in a damage total.
-- Damage modifier (players and humanoids): +½ per D4 or D6, +1 per D8 to D12, +2 per D20 rolled. A weapon adds its tier to one strike per attack.
-- Half-modifiers (D4 and D6) are added together for the whole strike, then rounded down.
+- **Damage bonus** (players and humanoids): damage stat + weapon or magic focus tier + path tier in that skill + bonuses that always apply. It replaces the old modifier per die.
+- After rolling, the attacker hands the bonus out among the attack's strikes, all on one or split. Each strike can have its own target. A failed strike takes none. The tool puts an NPC's bonus on its best strike.
+- The ability's rarity multiplies the bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities and strikes from perks get half. Round down once, at the end.
+- An ability that strikes over several phases (or is kept up from phase to phase) gets its rarity multiplier in the first phase only; after that it uses the plain bonus.
+- Temporary bonuses (an ally's help, an elixir, a stat raised in the fight, a perk with a condition) are added once per attack after the multiplier, and are never multiplied or halved.
+- Area attacks: one roll for everyone hit, and the ability's one bonus is shared out among the targets.
+- Critical hits: the extra damage also counts the bonus given to that strike.
 - Spells hit automatically within their listed range unless the ability says otherwise; targets may still dodge or block.
 - A strike with several dice only fails if every die rolls a 1.
 - Armor is subtracted from each strike (minimum 0). AP ignores that much armor per strike. Some attacks ignore armor entirely.
-- Percentage bonuses add together and apply once, after flat modifiers. Resistances add together (cap 75%), applied after armor.
+- Percentage bonuses add together and apply once, after the Damage bonus. Resistances add together (cap 75%), applied after armor.
 - Damage types: physical and elemental are reduced by armor unless stated (shock ignores worn metal armor); psychic ignores armor; radiant ignores physical armor against undead and unholy; soul ignores physical armor; stack damage ignores armor.
 
 ## Defense
@@ -59,6 +64,16 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - At 0 HP or below a character is downed: no actions, and a 3-phase death clock starts. Each hit while downed removes a phase.
 - Stabilize: an adjacent ally's Standard action and a Knowledge check of 6+ stops the clock.
 - When the clock runs out, the character dies.
+
+## Suggested target numbers (GM only)
+**These are suggestions, not rules.** Use them as a starting point and adjust for the situation, the character's approach, and the story. They are kept out of the Codex and the character sheet on purpose: players should not know what a roll needs.
+- Checks (D10 plus a stat and bonuses), as a guide: Easy 4, Moderate 6, Hard 8, Very Hard 10, Heroic 12 or more.
+- Natural rolls: a natural 1 usually fails. A natural 10 usually succeeds, on anything you have ruled possible.
+- Climbing: around 6 for a rough surface, 9 for a sheer one.
+- Tracking: around 5 for fresh tracks, 8 for a day old, and 3 more for rain or hard ground.
+- Traps: around 6 Strength to break free of a snare. Spotting or disarming: around 6 plus the trapper's Roguery bonus.
+- Abilities outside combat (D10): around 4 for Rare, 7 for Epic, 9 for Legendary.
+- Persuasion: beating the difficulty by about 5 can move an attitude two steps; failing by about 5 moves it one step worse.
 
 ## Bosses
 - Boss Resolve: at the start of each of its turns, a Boss may end one condition or control effect on itself (disoriented, silenced, immobilized, frozen solid, paralyzed, or a calm, anger or fear effect). Stacks remain; only the effect ends.

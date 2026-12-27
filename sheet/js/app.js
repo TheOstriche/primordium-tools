@@ -187,7 +187,7 @@ document.addEventListener('click', e => {
 
 /* ---------- typing and choosing ---------- */
 // Fields whose change alters other numbers on screen (so the tab is redrawn when they are chosen or left).
-const REDRAW = ['level', 'hpBase', 'hpOther', 'armorOther', 'hpCur', 'hpTemp', 'suit'];
+const REDRAW = ['level', 'hpBase', 'hpOther', 'armorOther', 'dmgOther', 'hpCur', 'hpTemp', 'suit'];
 document.addEventListener('input', e => {
   const t = e.target, p = t.dataset.p;
   if (t.dataset.ccf) return making ? createField(t) : undefined;

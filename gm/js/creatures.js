@@ -172,8 +172,8 @@
         paths.length ? h('label.field', 'Path', h('select', { onchange: e => { s.path = e.target.value; } },
           h('option', { value: '', selected: !s.path }, 'First path'),
           paths.map(n => h('option', { value: n, selected: s.path === n }, n)))) : null,
-        num('Damage stat', 'stat', 'Adds ½ per D4 or D6, 1 per D8 to D12, 2 per D20 for each point'),
-        num('Weapon tier', 'weaponTier', 'Added to one strike per attack')));
+        num('Damage stat', 'stat', 'Part of the Damage bonus'),
+        num('Weapon tier', 'weaponTier', 'Weapon or focus tier: part of the Damage bonus')));
   }
 
   function abilitiesEditor(d, sug) {

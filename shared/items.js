@@ -73,7 +73,7 @@
       if (g.category === 'armor') parts.push(`${g.weight} armor, ${armorValue(item.base, item.tier)} armor`);
       const cond = condition(item.base, item.tier, item.material);
       if (cond != null) parts.push(`Condition ${cond}`);
-      return { line: parts.join(' · '), text: item.material && MAT[item.material] ? MAT[item.material].notes : '' };
+      return { line: parts.join(' · '), text: [g.notes, item.material && MAT[item.material] ? MAT[item.material].notes : ''].filter(Boolean).join(' ') };
     }
     if (item.kind === 'consumable') return { line: 'Consumable', text: CONS[item.base].effect };
     if (item.kind === 'other') return { line: '', text: OTHER[item.base].notes || '' };

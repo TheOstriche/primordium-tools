@@ -87,8 +87,11 @@
       const add = (list, label) => (list || []).forEach(i => {
         if (i.kind !== 'ability' || RARITIES.indexOf(i.rarity) > top) return;
         const a = { name: i.name, rarity: i.rarity, type: i.type || 'Standard', text: i.usage || i.desc || '', desc: i.desc || '', tier: label };
-        const atk = parseStrikes(a.text, setup);
-        if (atk) a.attack = atk;
+        const atk = parseStrikes(a.text);
+        if (atk) {
+          if (!/gains no Damage bonus/i.test(a.text)) atk.bonus = Core.abilityBonus(bonusOf(setup) + (Core.statTwice({ usage: a.text }) ? setup.stat || 0 : 0), a);
+          a.attack = atk;
+        }
         out.push(a);
       });
       for (let t = 0; t <= Math.min(4, setup.baseTier); t++) add(d.base[t], t === 0 ? 'Tier 0' : 'Base Tier ' + t);
@@ -101,12 +104,13 @@
       return out;
     }
 
-    // Damage modifier (rules.md): damage stat x ½ per D4 or D6, x1 per D8 to D12, x2 per D20.
-    const perDieFactor = sides => sides >= 20 ? 2 : sides >= 8 ? 1 : 0.5;
+    // The Damage bonus (rules.md): damage stat + weapon or focus tier + path tier. An ability's share of it depends on its
+    // rarity and type (Core.abilityBonus); combat-engine.js hands it to the strikes.
+    const bonusOf = setup => (setup.stat || 0) + (setup.weaponTier || 0) + (setup.pathTier || 0);
 
     // Reads "Strike twice with D6", "Strike once with 3D6 + 2", "one strike of D10",
     // "1 strike 2D20 damage with 4AP" and similar. Returns null when the text has no strike dice.
-    function parseStrikes(text, setup) {
+    function parseStrikes(text) {
       const t = String(text || '');
       let m = t.match(/\bstrikes?\b[^.]{0,60}?\b(once|twice|thrice|(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+times)\b[^.]{0,40}?\bwith\s+(\d*)\s*D(\d+)/i);
       let strikes, dice, sides, end;
@@ -125,15 +129,13 @@
       const atk = { strikes, dice, sides, flat: flat ? +flat[1] : 0 };
       if (ap) atk.ap = +ap[1];
       if (/\bignor\w*\s+(?:all\s+)?armou?r/i.test(t) && !/metal armou?r/i.test(t)) atk.ignoreArmor = true;
-      if (/\b(arc|arch|radius|cone|all entities|all targets|any entit|every entit|up to \d+ targets|within \d+M of (?:the )?(?:user|target|eye|impact|point))/i.test(t)) atk.area = true;
-      if (setup) {
-        atk.perDie = (setup.stat || 0) * perDieFactor(sides);
-        atk.bonus = setup.weaponTier || 0;
-      }
+      // Sentences about what happens after a hit (stacks applied, marks) do not make it an area attack.
+      const hits = t.split(/(?<=\.)\s+/).filter(x => !/^(?:Apply one|All entities hit are|On dealing|Upon)/i.test(x)).join(' ');
+      if (/\b(arc|arch|cone|radius|AOE|area attack)\b|\b(?:all|any|every|each|up to \d+) (?:hostile |other )?(?:entit|enem|target)|\bdamages all\b/i.test(hits)) atk.area = true;
       return atk;
     }
 
-    return { combatSkills, weapons, magic, optionsFromText, setupFor, choosePath, pathsOf, abilitiesFor, parseStrikes, perDieFactor };
+    return { combatSkills, weapons, magic, optionsFromText, setupFor, choosePath, pathsOf, abilitiesFor, parseStrikes, bonusOf };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = make;

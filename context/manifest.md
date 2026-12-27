@@ -2,16 +2,16 @@
 
 Project: Primordium Tools
 Git: on (the owner commits with GitHub Desktop; Claude never commits)
-Last session: S-002 · 2026-12-26
+Last session: S-003 · 2026-12-26
 
 Read this file first. The files listed here are the current versions. Ignore any other version of a file, and never read context/archive/ unless asked about history.
 
 | Group | File | Version | Updated | Kind |
 |---|---|---|---|---|
 | charter | charter_v1.md | 1 | 2026-12-08 | snapshot |
-| state | state_v2.md | 2 | 2026-12-26 | snapshot |
-| plan | plan_v2.md | 2 | 2026-12-26 | snapshot |
-| knowledge | knowledge_v2.md | 2 | 2026-12-26 | snapshot |
+| state | state_v7.md | 7 | 2026-12-26 | snapshot |
+| plan | plan_v3.md | 3 | 2026-12-26 | snapshot |
+| knowledge | knowledge_v3.md | 3 | 2026-12-26 | snapshot |
 | decisions | decisions.md | - | 2026-12-26 | append |
 | questions | questions.md | - | 2026-12-26 | append |
 | work-products | work-products.md | - | 2026-12-26 | append |

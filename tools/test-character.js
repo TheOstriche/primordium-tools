@@ -38,6 +38,18 @@ check(!natural || C.core(sheet({ race: natural[0] })).natural === natural[1].arm
 const granted = C.granted(sheet({ skills: Object.fromEntries(D.skills.map(s => [s.name, { base: 4 }])) })), withFx = granted.filter(i => (i.effects || []).length);
 check(withFx.length > 0 && withFx.every(i => i.effects.every(f => f.stat || f.maxhp || f.armor || f.maxhpPerStat)), `${withFx.length} base-tier perks with automatic effects are all understood`);
 
+// Damage bonus: stat + equipped item tier + path tier + what always applies; then the ability's rarity and type.
+const Core = window.PrimordiumCore, held = (wtype, tier, equipped = true) => ({ kind: 'weapon', wtype, tier, equipped });
+const fighter = sheet({ stats: { STR: 1, AGI: 4, KNO: 5, SPD: 0, PER: 0, SPE: 0 }, items: [held('Sword', 2), held('Sword', 5, false), held('Magic focus', 3), { kind: 'armor', slot: 'Shield', tier: 1, equipped: true }],
+  skills: { Sword: { base: 4, path: path0, ptier: 3 }, 'Fire Magic': { base: 1 }, Shield: { base: 1 } }, traits: [{ effect: '+1 Damage bonus with all physical weapons.' }, { effect: '+1 Damage bonus with fire spells.' }, { effect: '+1 temporary Damage bonus when fighting a single opponent.' }] });
+check(C.damageBonus(fighter, 'Sword', 'AGI').total === 4 + 2 + 3 + 1, 'Damage bonus: stat, equipped tier, path tier, and traits that always apply');
+check(C.damageBonus(fighter, 'Fire Magic', 'KNO').total === 5 + 3 + 1 && C.damageBonus(fighter, 'Frost Magic', 'KNO').total === 8, 'a magic focus counts for every magic, a trait only for its own');
+check(C.damageBonus(fighter, 'Shield', null).total === 1, 'shield strikes use the shield\'s tier');
+check(C.damageBonus(sheet({ traits: [{ effect: '+1 attack bonus with all physical weapons.' }], dmgOther: 2 }), 'Mace', 'STR').total === 1 + 1 + 2, 'older trait wording and the sheet\'s own field count');
+const ab = (rarity, type) => Core.abilityBonus(7, { rarity, type });
+check([ab('Basic'), ab('Uncommon'), ab('Rare'), ab('Epic'), ab('Legendary'), ab('Mythic')].join() === '7,7,10,14,21,28', 'rarity multiplies it: Rare x1.5 (rounded down), Epic x2, Legendary x3, Mythic x4');
+check(ab('Common', 'Quick') === 3 && ab('Rare', 'Defensive') === 5 && Core.abilityBonus(7, { kind: 'perk' }) === 3 && Core.abilityBonus(-2, { rarity: 'Epic' }) === 0, 'Quick, Defensive, and perks get half, rounded down once; never below 0');
+
 // A sheet saved by an old version, or a damaged one, still adds up.
 check(Number.isFinite(C.core({}).maxhp) && C.core({ stats: null, items: null, traits: null }).armor === 0, 'an empty or damaged sheet does not break the totals');
 

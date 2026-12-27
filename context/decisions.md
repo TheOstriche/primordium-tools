@@ -143,3 +143,107 @@
 - Why: The guided creation explains choices in the guides' own words, and D-003 allows one copy only.
 - Alternatives considered: The sheet loading the Codex's file (rejected: one app depending on another's folder).
 - Resolves: none
+
+## D-019: Background traits are limited by group
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: A character takes at most one trait for each stat (boost or flaw), one age, one previous job, and one gameplay changing trait. Other traits have no limit. Traits that start a skill are "previous jobs" and all cost 2. The +3 Speed, Perception and Speech traits (Sonic, Perfectly Attuned, Politician) are removed. Soldier is now a previous job giving Base Tier 1 in one weapon skill; Gladiator costs 2 and gives +1 with all physical weapons. Each trait's `group` in `shared/primordium-data.js` holds this.
+- Why: The owner: these were hard lines in the original design; +3 is too big a boost to start with; you can only have one extra skill point to start.
+- Alternatives considered: none recorded.
+- Resolves: Q-014
+
+## D-020: Players never see target numbers or sure results
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: The guided creation's introduction (Stats and HP, Attempting an Action, Combat, Progression) gives examples of easier and harder tasks, never the numbers to beat or that a natural roll always passes or fails.
+- Why: The owner: that leans into the GM's side.
+- Alternatives considered: Showing the guide's Difficulty and Natural rolls entries (the first version; rejected by the owner).
+- Resolves: none
+
+## D-021: Starting wealth and starting equipment are separate rolls
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: One D4 sets marks. A separate D4, rolled with the GM, sets the condition of the equipment, and the GM decides what it includes after talking with the player. The app picks nothing for the player.
+- Why: The owner: equipment needs the GM's context from talking to the player. This changes the guide's "One D4 roll sets both".
+- Alternatives considered: One roll for both (the guide's old rule).
+- Resolves: Q-015
+
+## D-022: Skills and background traits are chosen together, in either order
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: One step with both sides. The player picks which to open first and switches freely. Either may be overspent, but both must be at 0 or more to go on.
+- Why: The owner: understanding skills affects the choice of traits and the other way round.
+- Alternatives considered: Fixed order, with overspending refused (the first version).
+- Resolves: none
+
+## D-023: Background trait costs rebalanced, and at most 6 traits
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: Fire, Frost and Shock Attuned cost 1; Dualist 1; Juggernaut 2; Spell Sword 3; Shifter 2; Lycan 4; Patron 2; Chaos Cursed 1; Young 2. Executioner works under 25% health. Liar stays at +1. Disdain for Magic, Disdain for Barbarism, Night Stalker and Bound Spirit are removed (Bound Spirit to be revisited, Q-020). A character has at most 6 traits. Normal rules out every other trait and all starting skill points, so its cost does not matter.
+- Why: The owner's rulings on the proposal in Q-016. Chaos Cursed costs 1 because it can randomly make a character very powerful; Liar is a second Speech boost on top of a Speech trait; a total limit replaces a cap on points from flaws, since flaws share the group limits.
+- Alternatives considered: Chaos Cursed free, Normal giving 2 points, Liar +3, Night Stalker +4, flaws capped at 4 points (all rejected by the owner).
+- Resolves: Q-016
+
+## D-024: The Avichai skill point trains a different magic from the player's own points
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: An Avichai may take a previous job. Their race's point is chosen separately and can not go to a magic the player's own 2 points went into.
+- Why: The owner: they have the highest starting ceiling for magic, but should not start with Tier 3 of a magic by stacking.
+- Alternatives considered: No previous job for Avichai (rejected by the owner).
+- Resolves: Q-018
+
+## D-025: Target numbers are only in the GM's rules, as suggestions
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: Extends D-020 to the Codex and the sheet's Out of combat roll. Difficulty numbers, natural 1 and 10 on checks, climbing, tracking, traps, stabilizing, persuasion margins and out-of-combat ability rolls were taken out of `shared/guide-data.js`. The suggested numbers are in `gm/docs/rules.md` under "Suggested target numbers (GM only)", marked as suggestions.
+- Why: The owner: only the GM guide should have numbers that specific, and even there it must be clear they are suggestions.
+- Alternatives considered: none recorded.
+- Resolves: Q-019
+
+## D-026: One flat Damage bonus, handed out among the strikes by the player
+- Date: 2026-12-26 · Session: S-003
+- Status: active (written in under D-027)
+- Decision: Damage stat, weapon tier, and flat bonuses from traits, allies and enchantments add up to one Damage bonus. After rolling, the player hands it out among the attack's strikes, all on one or split. Armor comes off every strike. The same rule covers magic. It replaces the modifier per die.
+- Why: The owner: it can be used in many more ways. It also needs no lookup by die and no rounding, while strikes and heavy armor keep their roles.
+- Alternatives considered: the modifier per die with other rounding; one bonus and one armor subtraction per attack (rejected: heavy armor must counter many small hits, and each strike may have its own target); two numbers, full and half.
+- Resolves: Q-017 in part (the rarity multiplier and the late-game drop are open, Q-022)
+
+## D-027: How the Damage bonus is built, multiplied and shared
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: Damage bonus = damage stat + weapon or magic focus tier + path tier in the skill + bonuses that always apply. Rarity multiplies it: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick abilities, reactions and strikes from perks get half. Temporary bonuses are added once per attack afterwards and are never multiplied; ability and trait texts now say "Damage bonus" or "temporary Damage bonus". An area attack shares the bonus among its targets. A critical hit's extra damage counts the bonus on that strike. The rules are in `shared/guide-data.js` (Damage) and `gm/docs/rules.md`; the numbers in `shared/core.js` (`RARITY_BONUS`, `abilityBonus`).
+- Why: The owner's rulings on Claude's computations. The path tier keeps average damage per turn within about 7% of the old rule for weapons at every tier; without it, it fell 15 to 20% on the paths. x1.5 on Rares cut the number of clearly weakened Rares by about half.
+- Alternatives considered: x2 for Rares (Rares would outgrow Epics), x2/x2/x3 for the top rarities, the full bonus to every area target (area Mythics would roughly double).
+- Resolves: Q-022, and replaces A-001
+
+## D-028: Magic focuses are one kind of item with tiers
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: "Magic focus" is a gear item: a wand, staff, orb, instrument, or anything held that magic can flow through. Its tier counts toward the Damage bonus of every magic. No special bonuses yet; enchantments can improve it.
+- Why: The owner wanted casting items following the tiering system, kept simple to start. Casters had no item tier at all before.
+- Alternatives considered: none recorded. Claude chose the prices (the same as a Mace), the weapon Condition, the existing materials, and that Mage merchants stock it.
+- Resolves: none
+
+## D-029: The two starting skill points go into two different skills
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: Neither starting point can be stacked on the other. A skill can start at Tier 2 at most, through a previous job (or the Avichai point) on top of one point. The questionnaire's "one skill or two" question was replaced with one about evenings in camp, which helps choose the second skill (Claude's wording, A-009).
+- Why: The owner's ruling.
+- Alternatives considered: a cap at Tier 2 with both points allowed in one skill (Claude's suggestion).
+- Resolves: Q-021
+
+## D-030: The rarity multiplier counts in the first phase only, and two texts changed for the Damage bonus
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: An ability that strikes over several phases, or is kept up, uses the multiplied bonus in its first phase and the plain bonus after that. Static Bolt adds static stacks equal to the number rolled on its die. Chain Lightning jumps by the number rolled (2 less each jump) and shares the bonus among its targets. Conductive Discharge adds the bonus once per discharge.
+- Why: The owner agreed to Claude's fixes: otherwise Beam of Incineration would add up to +56 every phase without a card, Static Bolt would add about 18 stacks, and Chain Lightning would jump far more often.
+- Alternatives considered: none recorded.
+- Resolves: Q-023 in part
+
+## D-031: Nineteen abilities changed to fit the Damage bonus
+- Date: 2026-12-26 · Session: S-003
+- Status: active
+- Decision: Stronger: Legacy of War 4D20+30; Overcranked Shot 3D20; Unexpected Blade D8+3; Arc of Destruction, Sweeping Whirlwind and Fortified Siege Engine D20+5; World Cleaver's arc D20+20; Blood Reckoning D12+2; Battlefield Sweep D8+2; Aggressive Parry D20+10; Barbarian's Gambit and Stone Lance 2D20+5; Ground Pound D12; Piercing Shot D10+3; Shard Blast D12+3. Fewer bleeding stacks: Butcher Strike one per 8 damage, Leaping Chop and Cleaving Blows one per 12. Siege Wall counts the crossbow Damage bonus without path tiers.
+- Why: The owner approved the whole list. These abilities had lost more than about 15%, or applied far more stacks, under the Damage bonus. Afterwards all of them are within 8% of their old damage except Legacy of War (83% on two targets, 96% on one).
+- Alternatives considered: leaving Whistling Dagger and Blade Dash as they are (kept: they lose a point or two to the half bonus on Quick abilities).
+- Resolves: Q-023

@@ -13,7 +13,8 @@ This app is part of the `primordium-tools` repository and is published with it (
 
 ## Using the app
 
-- **Creating a character:** **Create a character** offers three ways to begin. *Answer some questions* asks 9 short questions and suggests three characters, with the reasons. *Choose for yourself* goes straight to the steps. Both walk through race, background traits, skills, starting wealth and gear, and a last look, explained in the guides' own words. *Start a blank sheet* is for a character already made on paper. An unfinished character is saved on the phone and waits on the list.
+- **Creating a character:** **Create a character** offers three ways to begin. *Answer some questions* asks 9 short questions and suggests three characters, with the reasons. *Choose for yourself* goes straight to the steps. Both walk through race, skills and background traits (in either order, switching freely), starting wealth, equipment with the GM, and a last look, explained in the guides' own words. Skills and traits may be overspent while deciding; both must be back at 0 or more to go on. *Start a blank sheet* is for a character already made on paper. An unfinished character is saved on the phone and waits on the list.
+- **Damage bonus (Overview):** one number for each weapon or magic you have trained: damage stat + equipped tier + path tier + what always applies, already multiplied for each rarity. After rolling, hand it out among your strikes. Equip a Magic focus (a wand, staff, orb, or instrument) for its tier to count toward magic.
 - **Overview:** your character at a glance, with a dice tray (tap dice to build a roll, plus Initiative, Speed, Out of combat, and Contest rolls with your stats). In combat it also runs your tactical deck: your hand of 3, pairs, Re-Evaluate, and every mechanic your Tactics tier and path add. Take a breather, Full rest, and End combat also act on the deck. Flip the switch to **Combat** to track current HP, the death clock, temporary stat changes, and effects (stacks, resources, conditions, and stat effects added with **+ Add**). Use **End combat**, **Take a breather**, or **Full rest** to clear them.
 - **Sheet:** name, race, level, base stats and HP, card assignment (updated by Tactics; choose which cards each promotion moves), background traits, resistances, and notes.
 - **Inventory:** your pack and equipped items. Equip an item to set it as armor or a weapon, with its material, tier, Condition, and enchantments.
@@ -33,7 +34,7 @@ When you change any file here or anything it loads from `../shared/`, run `node 
 
 - `index.html`: the app shell; it loads the shared files, then the sheet's own scripts in this order:
   - `data.js`: lists only the sheet uses (resources, conditions, weapons, armor slots)
-  - `creation-data.js`: the questions a new player answers, and which skills, stats, and races each answer points to. Reword or rebalance them here; the test checks the names and that every set of answers still gives playable characters.
+  - `creation-data.js`: the introduction new players read, the questions they answer, and which skills, stats, and races each answer points to. Reword or rebalance them here; the test checks the names and that every set of answers still gives playable characters.
   - `js/creation.js`: the rules of creating a character (points, traits, starting gear, suggestions), with no screen code
   - `js/store.js`: saving, the unfinished character, new characters, upgrading characters saved by older versions, and what is on screen
   - `js/rules.js`: totals (stats, HP, armor, carrying, warnings), stacks, and the deck

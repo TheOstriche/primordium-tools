@@ -8,7 +8,8 @@
 - Notes: Players' character sheet: HP, stats, effects, gear, skills, dice, the tactical deck, and buying from GM shop links. Installable, offline.
 - History:
   - 2026-12-08 S-001: registered at import.
-  - 2026-12-26 S-002: guided character creation added (questions, suggested characters, step-by-step choices); offline version primordium-v21. Uncommitted.
+  - 2026-12-26 S-002: guided character creation added (questions, suggested characters, step-by-step choices); offline version primordium-v21.
+  - 2026-12-26 S-003: reworked after the owner's review: introduction, skills and background together, trait limits, wealth and equipment apart; Damage bonus and magic focuses added; offline version primordium-v31. Uncommitted.
 
 ## W-002: Codex
 - Type: build (phone web app)
@@ -72,3 +73,12 @@
 - Notes: Paste-ready project instructions so the claude.ai Project reads this context system. Regenerate after a charter change.
 - History:
   - 2026-12-08 S-001: created at import.
+
+## W-009: List of changes for the written guides
+- Type: document
+- Location: `docs/guide-changes.md`
+- Current version: 2026-12-26
+- Status: ready (the owner brings the changes into the written guides)
+- Notes: Every game text that differs from the guides as of 2026-11-13, old beside new, in the order of the Game Guide, Skill Guide, NPC Guide and Game Master's Guide.
+- History:
+  - 2026-12-26 S-003: created from the data itself, 132 changes.

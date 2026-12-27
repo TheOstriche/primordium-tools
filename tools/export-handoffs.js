@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 const { root, read, perksNamedInCode } = require('./lib/data-links.js');
 global.window = {};
 for (const f of ['shared/core.js', 'shared/items-data.js', 'shared/items.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'codex/codex-data.js', 'sheet/data.js', 'shared/tactics-deck.js']) eval(read(f));
-const Core = window.PrimordiumCore, IT = window.PrimordiumItems, ITD = window.PRIMORDIUM_ITEMS, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, G = window.PRIMORDIUM_GUIDE, C = { ...window.CODEX_DATA, ...G, tables: { ...window.CODEX_DATA.tables, wealth: G.wealth } }, LISTS = window.SHEET_LISTS, DK = window.PrimordiumDeck;
+const Core = window.PrimordiumCore, IT = window.PrimordiumItems, ITD = window.PRIMORDIUM_ITEMS, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, G = window.PRIMORDIUM_GUIDE, C = { ...window.CODEX_DATA, ...G, tables: { ...window.CODEX_DATA.tables, wealth: G.wealth, equipment: G.equipment } }, LISTS = window.SHEET_LISTS, DK = window.PrimordiumDeck;
 const S = JSON.parse(read('gm/data/scaling.json'));
 // The world map and the rules of its data (shared/map/map-model.js sets globalThis.PrimordiumMap in Node).
 eval(read('shared/map/map-model.js'));
@@ -180,6 +180,7 @@ ${table(['Field', 'What it holds'], [
     ['`name`', 'Unique within the skill. Some names are read by the code (see below); renaming those turns their rule off.'],
     ['`desc`', 'The flavor description.'],
     ['`usage`', 'What it does, in the Skill Guide\'s wording. Dice like "2D6+3" become tappable rolls in the Codex; the GM tool reads strike dice from humanoid abilities\' usage ("Strike twice with D6").'],
+    ['Damage wording in `usage`', 'Never write the ability\'s Damage bonus or its rarity multiplier into the text: the apps add both. Say **"+N Damage bonus"** for one that always applies (it is multiplied) and **"+N temporary Damage bonus"** for one with a condition or a time limit (added once per attack, never multiplied). An ability that strikes again in later phases and is Rare or above ends with "The rarity multiplier counts in the first phase only." One that uses no bonus says "(gains no Damage bonus)". The words "attack bonus", "modifier" and "bonus damage" are not used for damage (the test checks).'],
     ['`type`', `Abilities only: ${list(['Standard', 'Quick', 'Defensive'])}.`],
     ['`rarity`', `Abilities only: ${list(Core.RARITIES)}.`],
     ['`effects`', 'Optional. Changes the sheet applies automatically when the tier is gained; the text should still say it. Each one of: `{ "stat": "STR", "add": 1 }`, `{ "maxhp": 10 }`, `{ "armor": 1 }`, `{ "maxhpPerStat": "STR", "per": 5 }` (HP per point of a stat).']])}
@@ -215,7 +216,7 @@ ${P.skills.map(s => `### ${s.name} (${s.group})\n\n${code(json({ ...s, codexNote
 {
   docs['races-and-traits.md'] = `${header('Primordium 2.0 races and background traits', `${Object.keys(P.races).length} races and ${P.traits.length} traits.`, [
     ['`shared/primordium-data.js` → `races`, `traits`', 'Sheet: race choice (starting HP and stats), traits (with automatic stat and HP changes), max HP and armor; GM tool: Reference, importing sheet characters; Codex: Races and Background traits'],
-    ['`shared/guide-data.js` → `raceLore`, `traitsIntro`, `traitGroupNames`', 'Codex and the sheet\'s guided character creation: each race\'s country, deity, appearance, and description; the traits page intro and group names']])}
+    ['`shared/guide-data.js` → `raceLore`, `traitsIntro`, `traitSections`', 'Codex and the sheet: each race\'s country, deity, appearance, and description; the traits intro, and the sections and groups traits are shown in']])}
 
 ## One race (keyed by its name)
 
@@ -234,15 +235,16 @@ Codex lore for each race, in \`raceLore\` (keyed by the same name): ${list(Objec
 
 ${table(['Field', 'What it holds'], [
     ['`name`', 'Unique.'],
-    ['`category`', `${list(Object.keys(C.traitGroupNames))} (the Codex shows them as ${Object.values(C.traitGroupNames).join(', ')}).`],
+    ['`category`', '`Physical`, `Mental`, or `Major`.'],
+    ['`group`', `${list(G.traitSections.flatMap(s => s.groups))}. **A character may take only one trait from each group, except "Other"** (no limit). A trait that only changes a stat is in that stat\'s group; one that only changes HP is "Age"; one that starts a skill is "Previous job" (all cost the same); a \`Major\` one is "Gameplay changing". No trait raises a stat by more than 2.`],
     ['`cost`', 'Whole number. Negative costs grant points. A character spends 2 at creation.'],
-    ['`effect`', 'Text. **Exactly** "+1 Strength" (any stat, any signed number) or "+10 HP" / "-10 HP" is applied to the sheet automatically; any other wording is shown but not applied.']])}
+    ['`effect`', 'Text. **Exactly** "+1 Strength" (any stat, any signed number) or "+10 HP" / "-10 HP" is applied to the sheet automatically; "Start with Base Tier 1 in <skill>." (or "in <skill>, <skill>, or <skill>.", or "in one weapon skill.") gives one skill point for it; any other wording is shown but not applied.']])}
 
 ## What to send back
 
 ${code(json({ races: { add: { 'New Race': { hp: 35, stats: [0, 0, 0, 0, 0, 0], traits: ['…'] } }, change: { Kled: { hp: 55 } } },
   raceLore: { 'New Race': { id: 'new-race', common: '…', roles: '…', country: '…', population: '…', deity: '…', appearance: { Skin: '…', Height: '…', Weight: '…' }, desc: '…' } },
-  traits: { add: [{ name: '…', category: 'Physical', cost: 1, effect: '+1 Agility' }], change: [{ name: 'exact name', effect: '…' }], remove: ['exact name'] } }))}
+  traits: { add: [{ name: '…', category: 'Physical', group: 'Agility', cost: 2, effect: '+1 Agility' }], change: [{ name: 'exact name', effect: '…' }], remove: ['exact name'] } }))}
 
 ${bringIn(['shared/primordium-data.js', 'shared/guide-data.js'], [
     'Apply race and trait changes in `shared/primordium-data.js` → `races` / `traits`.',
@@ -288,6 +290,10 @@ ${table(['Tactics', ...Core.RARITIES], Core.TACTICS.map(t => [t, ...Core.RARITIE
 Every row must cover 1–20 with no gaps (the test checks). Also written in: \`gm/docs/rules.md\` ("Enemy ability selection"), shown in the GM tool's Reference tab.
 
 ## Cooldowns
+
+${table(['Rarity', 'Damage bonus'], Core.RARITIES.map(r => [r, 'x' + Core.RARITY_BONUS[r]]))}
+
+The Damage bonus multiplier (\`RARITY_BONUS\` in \`shared/core.js\`; half for Quick and Defensive abilities and perks, \`abilityBonus()\`). Also written in: \`shared/guide-data.js\` (Damage) and \`gm/docs/rules.md\` (Damage).
 
 ${table(['Rarity', 'Cooldown after use'], Object.entries(Core.COOLDOWNS).map(([r, c]) => [r, Core.cooldownText(c)]))}
 
@@ -356,7 +362,7 @@ ${bringIn(['shared/core.js', 'shared/tactics-deck.js', 'sheet/data.js', 'codex/c
 {
   const T = C.tables;
   docs['rules-text.md'] = `${header('Primordium 2.0 rules text and tables (the Codex)', `${C.rules.length} rules sections and ${Object.keys(T).length} tables, transcribed from Game Guide 2.0 and NPC Guide 2.0.`, [
-    ['`shared/guide-data.js` → `rules`, `wealth`', 'Codex: the Rules tab (Character, Combat, World), search, and starting wealth; sheet: the explanations in guided character creation'],
+    ['`shared/guide-data.js` → `rules`, `wealth`, `equipment`', 'Codex: the Rules tab (Character, Combat, World), search, and starting wealth; sheet: the explanations in guided character creation'],
     ['`codex/codex-data.js` → `tables`', 'Codex: the Tables screen, the deck pips, and the Dice tab']])}
 
 ## One rules section
@@ -372,7 +378,7 @@ ${table(['Field', 'What it holds'], [
 ${table(['Table', 'Each row'], [
     ['`deck`', '`{ "rarity", "cards", "mapping", "pip" }`: the default card for each rarity (must match the deck\'s starting cards in `rule-tables.md`); `pip` is the short label on the rarity chips.'],
     ['`sizes`', '`["Size", "Space", "Effect"]`'],
-    ['`wealth`', '`{ "roll" (D4), "marks", "gear", "condition", "maxTier" }`: starting wealth, stored as `wealth` in `shared/guide-data.js`. `condition` is the share of full Condition the text states; `maxTier` the highest tier it allows.'],
+    ['`wealth`', '`{ "roll" (D4), "marks" }`: starting wealth, stored as `wealth` in `shared/guide-data.js`. A separate D4 roll, made with the GM, sets equipment: `equipment` in the same file, `{ "roll", "gear", "condition", "maxTier" }` (`condition` is the share of full Condition the text states; `maxTier` the highest tier it allows).'],
     ['`outOfCombatXP`', '`["Event", "Award", "Examples"]`'],
     ['`enchantments`', '`["Name", "Slot", "Active or Passive", "Effect"]` (an enchantments build comes later)']])}
 

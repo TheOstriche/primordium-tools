@@ -32,7 +32,11 @@ function select(label, path, opts, blankLabel) {
 const stat = (label, val, sub = '', boosted = false) => `<div class="calc ${boosted ? 'boosted' : ''}"><span>${label}</span><b>${esc(val)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
 // An ability or perk that opens to show its text.
 const detail = i => `<details class="item"><summary><b>${esc(i.name)}</b><span>${i.kind === 'ability' ? esc(i.type + ' · ' + i.rarity) : esc(i.tierLabel || 'Perk')}</span></summary>
-  <p><i>${esc(i.desc)}</i></p><p>${esc(i.usage)}</p></details>`;
+  <p><i>${esc(i.desc)}</i></p><p>${esc(i.usage)}</p>${bonusLine(i)}</details>`;
+function bonusLine(i) {
+  const b = strikeBonus(current, i);
+  return b === null ? '' : `<p class="dmgline">Damage bonus for this: <b>+${b.first}</b>${b.later === null ? '' : `, then <b>+${b.later}</b> in later phases`}</p>`;
+}
 
 /* ---------- impact effects (../shared/fx.js); an effect starts where the last tap landed ---------- */
 const FX = window.PrimordiumFX, DICE = window.PrimordiumDice;
@@ -62,7 +66,6 @@ function quickRoll(kind, statKey) {
   if (kind === 'speed') { const r = D10(L.SPD); return logRoll('Speed roll', r, `move ${Math.max(2, r.total)}M`); }
   if (kind === 'stat') return logRoll(`${STATN[statKey]} contest`, D10(L[statKey]));
   if (kind === 'ooc') {
-    const r = DICE.roll('D10'), best = r.total >= 9 ? 'Legendary' : r.total >= 7 ? 'Epic' : r.total >= 4 ? 'Rare' : '';
-    return logRoll('Out of combat', r, best ? 'succeeds up to ' + best : 'Rare and above fail');
+    return logRoll('Out of combat', DICE.roll('D10'), 'your GM says whether it works');
   }
 }

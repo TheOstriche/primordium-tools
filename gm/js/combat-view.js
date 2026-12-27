@@ -586,9 +586,9 @@
       paths.length ? h('select.small', { 'aria-label': 'Path', onchange: e => change(() => { s.path = e.target.value; }) },
         paths.map(n => h('option', { value: n, selected: s.path === n }, n))) : null,
       h('span.muted.small', s.pathTier ? 'Path Tier ' + s.pathTier : 'Base Tier ' + s.baseTier),
-      h('label.inline.small', { title: 'Damage stat: adds ½ per D4 or D6, 1 per D8 to D12, 2 per D20 for each point' }, 'Stat',
+      h('label.inline.small', { title: 'Damage stat: part of the Damage bonus' }, 'Stat',
         h('input.tiny-num', { type: 'number', min: 0, value: s.stat, onchange: e => change(() => { s.stat = Math.max(0, parseInt(e.target.value, 10) || 0); }) })),
-      h('label.inline.small', { title: 'Weapon tier: added to one strike per attack' }, 'Weapon',
+      h('label.inline.small', { title: 'Weapon or focus tier: part of the Damage bonus' }, 'Weapon',
         h('input.tiny-num', { type: 'number', min: 0, value: s.weaponTier, onchange: e => change(() => { s.weaponTier = Math.max(0, parseInt(e.target.value, 10) || 0); }) })));
   }
 
@@ -707,12 +707,14 @@
         p.roll.strikes.map(s => h('span.strike' + (s.failed ? '.miss' : ''), { title: 'Dice: ' + s.dice.join(' + ') + (s.flat ? ' + ' + s.flat : '') },
           String(s.value))),
         h('span.muted.small', p.roll.ignoreArmor ? 'ignores armor' : p.roll.ap ? p.roll.ap + ' AP' : ''),
+        p.roll.bonus ? h('span.muted.small', { title: 'Damage bonus: goes on the best strike, and is shared when there are several targets' }, '+' + p.roll.bonus + ' bonus' + (chosen.length > 1 ? ', shared' : '')) : null,
         h('button.ghost.small', { onclick: () => { p.roll = Combat.rollAttack(p.ability.attack); refresh(); strikeFx(p); } }, 'Reroll')));
     }
 
-    // Each target's defense and the damage it takes.
+    // Each target's defense and the damage it takes. An attack's Damage bonus is shared among the targets.
+    const shares = manual ? [] : Combat.shareBonus(p.roll.bonus, chosen.length);
     const opts = t => ({
-      strikes: strikesNow(), ap: manual ? p.ap : p.roll.ap, ignoreArmor: !manual && p.roll.ignoreArmor,
+      strikes: strikesNow(), bonus: shares[chosen.indexOf(t)] || 0, ap: manual ? p.ap : p.roll.ap, ignoreArmor: !manual && p.roll.ignoreArmor,
       failedDodge: p.targets[t.id].def === 'failed', block: p.targets[t.id].def === 'block' ? p.targets[t.id].block : 0
     });
     const result = t => p.targets[t.id].def === 'dodged' ? 0 : Combat.computeDamage(t, opts(t)).total;

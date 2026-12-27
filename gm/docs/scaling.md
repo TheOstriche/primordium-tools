@@ -6,6 +6,8 @@ Source of truth: the Enemy Budget workbook. Machine-readable copy: `data/scaling
 
 `step = min(12, ceil(level / 2))`. Step 0 = Tier 0, 1–4 = Base Tiers, 5–8 = Path Tiers, 9–12 = beyond the paths.
 
+**Built on the old damage rule.** The workbook's player numbers were computed with the damage modifier per die, which the Damage bonus replaced on 2026-12-26 (see "Damage" in `rules.md`). Checked against every damage ability, average damage per turn under the new rule stays close to the old one at every step, so these budgets still hold. Rebuild the workbook if exact numbers are ever needed.
+
 ## 2. Reference player (focused fighter)
 
 - Damage stat = 2 + floor(step / 2)

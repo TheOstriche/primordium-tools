@@ -52,6 +52,22 @@ function totals(c) {
   return { liveCarry, st, live, maxhp, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), earned, spent, carryLimit, carried, points, notes };
 }
 
+/* ---------- the Damage bonus (../shared/character-rules.js, core.js) ---------- */
+const damageStat = skill => ({ A: 'AGI', S: 'STR', K: 'KNO' })[(PRIMORDIUM_GUIDE.skillNotes[skill] || {}).stat] || null;
+// The trained skills that strike, with their bonus by parts, and temp: how far a stat is raised or lowered right now.
+function damageRows(c, T) {
+  return D.skills.filter(s => (s.group === 'Physical' || s.group === 'Mental') && n((c.skills[s.name] || {}).base) > 0 && granted(c).some(i => i.skill === s.name && Core.usesBonus(i))).map(s => {
+    const stat = damageStat(s.name);
+    return { skill: s.name, statKey: stat, ...PrimordiumCharacter.damageBonus(c, s.name, stat), temp: stat ? T.live[stat] - T.st[stat] : 0 };
+  });
+}
+// An ability's or perk's own share of it (null when it does not strike with one).
+function strikeBonus(c, i) {
+  if (!i.skill || !SK[i.skill] || !['Physical', 'Mental'].includes(SK[i.skill].group) || !Core.usesBonus(i)) return null;
+  const b = PrimordiumCharacter.damageBonus(c, i.skill, damageStat(i.skill)), total = b.total + (Core.statTwice(i) ? b.stat : 0);
+  return { first: Core.abilityBonus(total, i), later: Core.firstPhaseOnly(i) ? Core.abilityBonus(total, {}) : null };
+}
+
 /* ---------- stacks ---------- */
 // The D4 a stack needs to recover right after it is added (Trained Resilience lowers it).
 const startNeed = c => has(c, 'Trained Resilience') ? Core.RECOVERY_START - 1 : Core.RECOVERY_START;

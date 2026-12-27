@@ -24,18 +24,40 @@
     const h = String(t.effect).match(/^([+-]\d+) HP$/); if (h) fx.push({maxhp: Number(h[1])}); return fx;
   }
 
+  // Trait limits: at most TRAIT_MAX in all, and one from each group (a stat, Age, Previous job, Gameplay changing) except
+  // "Other". A trait that leaves no skill points (Normal) also rules out every other trait.
+  // A character's own copy of a trait may be older than the groups, so the group is looked up by name.
+  const TRAIT_MAX = 6;
+  const locksAll = t => /\bno skill points\b/i.test(t.effect);
+  const GROUP = Object.fromEntries(D.traits.map(t => [t.name, t.group]));
+  const traitGroup = t => GROUP[t.name] || t.group || 'Other';
+  // Groups with more than one trait taken: { group: [names] }.
+  function traitConflicts(traits) {
+    const by = {};
+    for (const t of traits || []) { const g = traitGroup(t); if (g !== 'Other') (by[g] ??= []).push(t.name); }
+    return Object.fromEntries(Object.entries(by).filter(([, names]) => names.length > 1));
+  }
+  // Every trait limit a sheet breaks, as sentences.
+  function traitProblems(traits) {
+    const list = traits || [], lock = list.find(locksAll);
+    return [...Object.entries(traitConflicts(list)).map(([g, names]) => `Only one ${g} trait is allowed: ${names.join(', ')}.`),
+      ...(list.length > TRAIT_MAX ? [`At most ${TRAIT_MAX} traits are allowed, and this character has ${list.length}.`] : []),
+      ...(lock && list.length > 1 ? [`${lock.name} rules out every other trait.`] : [])];
+  }
+
   // The skills a trait can start a character in at Base Tier 1 ("Start with Base Tier 1 in Fire, Frost, or Shock.").
-  // More than one name means the player picks one.
+  // More than one name means the player picks one. "One weapon skill" is any physical skill but Shield, which is not a weapon.
+  const WEAPONS = D.skills.filter(s => s.group === 'Physical' && s.name !== 'Shield').map(s => s.name);
   function traitSkills(t) {
     const m = String(t.effect).match(/^Start with Base Tier 1 in (.+?)\.?$/);
+    if (m && m[1] === 'one weapon skill') return [...WEAPONS];
     return m ? m[1].split(/,\s*(?:or\s+)?|\s+or\s+/).map(x => SK[x] ? x : x + ' Magic').filter(x => SK[x]) : [];
   }
-  // Skill points earned so far: 2 at level 1 (none with a trait that says so), 1 each level, 1 more at every 5th level,
-  // the race's magic point, and one for each skill tier a trait starts the character with.
+  // Skill points earned so far: 2 at level 1, 1 each level, 1 more at every 5th level, the race's magic point, and one
+  // for each skill tier a trait starts the character with. Normal starts with none at all, not even the race's.
   function skillPoints(c) {
-    const traits = c.traits || [], level = n(c.level), race = D.races[c.race] || {};
-    const start = traits.some(t => /\bno skill points\b/i.test(t.effect)) ? 0 : 2;
-    const magic = race.freeMagicPoint ? 1 : 0, fromTraits = traits.filter(t => traitSkills(t).length).length;
+    const traits = c.traits || [], level = n(c.level), race = D.races[c.race] || {}, none = traits.some(locksAll);
+    const start = none ? 0 : 2, magic = !none && race.freeMagicPoint ? 1 : 0, fromTraits = none ? 0 : traits.filter(t => traitSkills(t).length).length;
     return { start, magic, fromTraits, earned: start + level - 1 + Math.floor(level / 5) + magic + fromTraits };
   }
 
@@ -55,5 +77,27 @@
     return { st, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), maxhp, race };
   }
 
-  root.PrimordiumCharacter = { SK, STATS, granted, traitFx, traitSkills, skillPoints, core };
+  // The Damage bonus with a skill, by its parts: { stat, tier, path, always, total }. statKey: the skill's damage stat
+  // (null for Shield). Counts equipped items, the traits and perks that always apply, and the sheet's own "other" field.
+  // Bonuses with a condition are temporary (../shared/core.js), so they are left to the player.
+  const ALWAYS = /^\+(\d+) (?:Damage|attack) bonus with (all physical weapons|fire spells|frost spells|shock spells)/i;
+  function damageBonus(c, skill, statKey) {
+    const d = SK[skill], s = (c.skills || {})[skill] || {}, st = core(c).st, magic = d.group === 'Mental';
+    const worn = (c.items || []).filter(i => i.equipped), names = new Set(granted(c).filter(i => i.kind === 'perk').map(i => i.name));
+    const best = list => list.reduce((a, i) => Math.max(a, n(i.tier)), 0);
+    const held = worn.filter(i => skill === 'Shield' ? i.slot === 'Shield' : i.kind === 'weapon' && i.wtype === (magic ? 'Magic focus' : skill));
+    const tier = best(held) + (skill === 'Crossbow' && held.length && names.has('Augmented Crossbow') ? 2 : 0);
+    let always = n(c.dmgOther);
+    for (const t of c.traits || []) {
+      const m = String(t.effect).match(ALWAYS); if (!m) continue;
+      if (/physical/i.test(m[2]) ? !magic && skill !== 'Shield' : skill.toLowerCase().startsWith(m[2].split(' ')[0].toLowerCase())) always += Number(m[1]);
+    }
+    if (!magic && names.has('Chosen Weapon')) always += 1;
+    if (skill === 'Crossbow' && names.has('Heavy Weapon Expert')) always += Math.floor(Math.max(0, st.STR) / 2);
+    if (skill === 'Crossbow' && names.has('Armored Artillery')) always += Math.floor(best(worn.filter(i => i.kind === 'armor' && i.slot !== 'Shield')) / 2);
+    const stat = statKey ? st[statKey] : 0, path = n(s.ptier);
+    return { stat, tier, path, always, total: stat + tier + path + always, held: held.length > 0 };
+  }
+
+  root.PrimordiumCharacter = { SK, STATS, granted, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, damageBonus };
 })(typeof window !== 'undefined' ? window : globalThis);

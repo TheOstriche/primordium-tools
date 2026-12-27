@@ -18,14 +18,14 @@ Everything more than one app needs lives here, once. Each file sets one global (
 
 | File | Global | What it holds | Used by |
 |---|---|---|---|
-| `core.js` (*Node*) | `PrimordiumCore` | The game's rule tables and small helpers: rarities, stats, the D20 tactics table, cooldowns, roles and XP, stacks and recovery, movement; `esc`, `slug`, `signed`, `plural`. | all |
+| `core.js` (*Node*) | `PrimordiumCore` | The game's rule tables and small helpers: rarities what they multiply the Damage bonus by and which abilities use it, stats, the D20 tactics table, cooldowns, roles and XP, stacks and recovery, movement; `esc`, `slug`, `signed`, `plural`. | all |
 | `primordium-data.js` | `PRIMORDIUM_DATA` | Every skill (tiers, paths, abilities, perks), race stats and specials, background traits. Generated from the owner's working sheets. | all |
-| `guide-data.js` | `PRIMORDIUM_GUIDE` | Guide text more than one app shows: rules sections, race lore, skill summaries and damage stats, the traits intro, starting wealth. | sheet, Codex |
+| `guide-data.js` | `PRIMORDIUM_GUIDE` | Guide text more than one app shows: rules sections, race lore, skill summaries and damage stats, the traits intro and sections, starting wealth and equipment. | sheet, Codex |
 | `items-data.js` | `PRIMORDIUM_ITEMS` | Items: materials, gear and its prices by tier, Condition and armor rules, consumables, selling and Haggler, which tiers shops stock by level, and the GM tool's shop defaults (shop types, quantities). | all |
 | `items.js` (*Node*) | `PrimordiumItems` | Item rules from that data: names, Condition, armor, prices, sell offers, Auto-fill, a bought item as a sheet item, and packing a shop into a link. Also the Codex's Prices and Condition rows. | all |
 | `qr.js` (*Node*) | `PrimordiumQR` | QR codes (written here, no library): the GM tool shows a shop's link as one. | GM |
 | `npc-data.js` | `PRIMORDIUM_NPCS` | Every creature from the NPC Guide (165 in 38 families). | Codex, GM |
-| `character-rules.js` | `PrimordiumCharacter` | What a character's skills grant, the skill points they have, and their stats, max HP, and armor. The sheet shows these; the GM tool imports sheet backups with the same code, so the two always agree. | sheet, GM |
+| `character-rules.js` | `PrimordiumCharacter` | What a character's skills grant, the skill points they have, which background traits clash, the Damage bonus with each skill, and their stats, max HP, and armor. The sheet shows these; the GM tool imports sheet backups with the same code, so the two always agree. | sheet, GM |
 | `tactics-deck.js` | `PrimordiumDeck` | The tactical deck: builds the 52 cards and jokers from a Tactics level, runs a hand with every Tactics mechanic, and draws it (its HTML is shared too). | sheet, Codex |
 | `dice.js` | `PrimordiumDice` | Rolling `2D6+3`-style expressions, and the dice tray buttons. | sheet, Codex |
 | `fx.js` | `PrimordiumFX` | Impact effects (purely for feel): card plays from Rare to Mythic, crits and natural 1s, HP, combat, rests; and the effects settings. | all |
@@ -43,7 +43,7 @@ Owner's guides and working sheets
   ├─ shared/primordium-data.js, shared/npc-data.js   (generated; edit to change game data)
   ├─ shared/core.js                                   (rule tables, hand-written)
   ├─ shared/items-data.js                             (materials, gear, prices, consumables, shop stock)
-  ├─ shared/guide-data.js                             (rules text, race lore, skill summaries, starting wealth)
+  ├─ shared/guide-data.js                             (rules text, race lore, skill summaries, trait sections, starting wealth and equipment)
   ├─ codex/codex-data.js                              (other tables, creature family notes: Codex only)
   └─ gm/docs/*.md, gm/data/scaling.json               (GM rulings, scaling workbook: GM only;
                                                         `node gm/tools/build-data.js` turns them into gm/data/*.js)

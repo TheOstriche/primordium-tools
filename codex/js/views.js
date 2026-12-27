@@ -25,7 +25,7 @@ V.search = () => {
 V.home = () => {
   const fullCount = SKILLS.filter(s => s.full).length;
   const tRow = store.get('tacRow', 'Good');
-  const traitCount = DATA.traits.groups.reduce((a, g) => a + g.traits.length, 0);
+  const traitCount = DATA.traits.groups.reduce((a, g) => a + g.parts.reduce((b, p) => b + p.traits.length, 0), 0);
   return `
   <section class="home-hero">
     <p class="eyebrow">The GM's pocket grimoire</p>
@@ -85,11 +85,13 @@ V.skills = () => {
 // One ability or perk. ctx names its dice rolls; hl: the entry to highlight (from a search);
 // note: an optional small line under it (where it comes from).
 function entryHTML(e, ctx, hl, note) {
+  const bonus = e.strikes ? Core.bonusNote(e) : '';   // how the Damage bonus applies to it
   const badges = e.kind === 'perk' ? `<span class="tag gilt">Perk</span>` : `<span class="tag">${esc(e.type || '')}</span>${chip(e.rarity)}`;
   return `<div class="entry" data-ctx="${esc(ctx + ' · ' + e.name)}" ${hl === e.name ? 'id="hl"' : ''}>
     <div class="entry-head"><span class="entry-name">${esc(e.name)}</span><span class="badges">${badges}</span></div>
     ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ''}
     <p class="use">${linkDice(e.usage || '')}</p>
+    ${bonus ? `<p class="note" style="margin:4px 0 0">${esc(bonus)}</p>` : ''}
     ${note ? `<p class="note" style="margin:4px 0 0">${esc(note)}</p>` : ''}
   </div>`;
 }
@@ -186,8 +188,9 @@ V.traits = p => {
   return `${backBtn()}<p class="eyebrow">2 points at creation · never change</p><h2 class="leaf-title">Background traits</h2>
   <p class="flavor">${esc(DATA.traits.intro)}</p>
   <div class="seg" role="group">${DATA.traits.groups.map((x, i) => `<button aria-pressed="${i === gi}" data-tg="${i}">${esc(x.name)}</button>`).join('')}</div>
+  <p class="note">${esc(g.note)}</p>
   <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>Trait</th><th>Cost</th><th>Effect</th></tr></thead><tbody>
-  ${g.traits.map(([n, c, e]) => `<tr ${p.hl === n ? 'id="hl"' : ''}><td><b>${esc(n)}</b></td><td class="n">${cost(c)}</td><td data-ctx="${esc(n)}">${linkDice(e)}</td></tr>`).join('')}
+  ${g.parts.map(part => (g.parts.length > 1 ? `<tr><th colspan="3">${esc(part.name)}</th></tr>` : '') + part.traits.map(([n, c, e]) => `<tr ${p.hl === n ? 'id="hl"' : ''}><td><b>${esc(n)}</b></td><td class="n">${cost(c)}</td><td data-ctx="${esc(n)}">${linkDice(e)}</td></tr>`).join('')).join('')}
   </tbody></table></div>`;
 };
 
@@ -223,6 +226,10 @@ function tablesHTML(T) {
       return `<tr><td><b>${row}</b></td>${RAR.map(r => `<td class="n">${m[r] ? (rangeText(m, r) === '1–20' ? 'Always' : rangeText(m, r)) : ''}</td>`).join('')}</tr>`; }))}
   <p class="note">Cooldowns: ${cooldowns}.</p>
 
+  ${sec('Damage bonus by rarity')}
+  ${table(['Rarity', 'Standard', 'Quick, Defensive, or perk'], Object.entries(Core.RARITY_BONUS).map(([r, m]) => `<tr><td><b class="r-${r}" style="color:var(--rc)">${r}</b></td><td class="n">×${m}</td><td class="n">×${m / 2}</td></tr>`))}
+  <p class="note">Round down once. In later phases of the same ability: ×1. Temporary bonuses are added after, once per attack.</p>
+
   ${sec('Enemy XP')}
   <div class="panel" style="margin-top:0">
     <div class="btns" style="align-items:center">
@@ -237,8 +244,10 @@ function tablesHTML(T) {
   ${table(['Event', 'Award', 'For example'], T.outOfCombatXP.map(([e, xp, ex]) => `<tr><td><b>${esc(e)}</b></td><td class="n">${esc(xp)}</td><td>${esc(ex)}</td></tr>`))}
 
   ${sec('Starting wealth')}
-  <div data-ctx="Starting wealth">${table(['<button class="die" data-roll="D4">D4</button>', 'Marks', 'Equipment'],
-    T.wealth.map(w => `<tr><td class="n">${w.roll}</td><td class="n">${w.marks}</td><td>${esc(w.gear)}</td></tr>`))}</div>
+  <div data-ctx="Starting wealth">${table(['<button class="die" data-roll="D4">D4</button>', 'Marks'], T.wealth.map(w => `<tr><td class="n">${w.roll}</td><td class="n">${w.marks}</td></tr>`))}</div>
+
+  ${sec('Starting equipment')}
+  <div data-ctx="Starting equipment">${table(['<button class="die" data-roll="D4">D4</button>', 'Equipment'], T.equipment.map(w => `<tr><td class="n">${w.roll}</td><td>${esc(w.gear)}</td></tr>`))}</div>
 
   ${sec('Materials')}
   ${table(['Tier', 'Material', 'Notes'], Items.DATA.materials.map(m => `<tr><td class="n">${m.tier}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.notes)}</td></tr>`))}
@@ -281,7 +290,7 @@ V.dice = () => {
     <button class="quick" data-quick="contest"><b>Contest</b><span>D10 + stat, ties to defender</span></button>
     <button class="quick" data-quick="rec"><b>Recovery</b><span>D4 · 1 never recovers</span></button>
     <button class="quick" data-quick="speed"><b>Speed roll</b><span>D10 + Speed, min 2M</span></button>
-    <button class="quick" data-quick="ood"><b>Out of combat</b><span>D10 · Rare 4 · Epic 7 · Leg 9</span></button>
+    <button class="quick" data-quick="ood"><b>Out of combat</b><span>D10 for Rare and above</span></button>
   </div>
   <label class="inline" style="margin-top:10px" for="qmod">Modifier for table rolls <input id="qmod" type="number" value="${store.get('qmod', 0)}" style="width:70px"></label>
 

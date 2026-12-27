@@ -12,14 +12,14 @@ const DATA = (() => {
   const P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA, G = window.PRIMORDIUM_GUIDE;
 
   // A skill's tiers ({ "0": [...], "1": [...] }) as an ordered list of { tier, entries }.
-  const tiers = o => Object.keys(o).map(Number).sort((a, b) => a - b).map(t => ({
+  const tiers = (o, strikes) => Object.keys(o).map(Number).sort((a, b) => a - b).map(t => ({
     tier: t,
-    entries: o[t].map(e => ({ kind: e.kind, name: e.name, type: e.type, rarity: e.rarity, description: e.desc, usage: e.usage }))
+    entries: o[t].map(e => ({ kind: e.kind, name: e.name, type: e.type, rarity: e.rarity, description: e.desc, usage: e.usage, strikes }))
   }));
 
   const skills = P.skills.map(s => ({
     id: slug(s.name), name: s.name, group: s.group, flavor: s.intro,
-    base: tiers(s.base), paths: Object.entries(s.paths).map(([name, o]) => ({ name, tiers: tiers(o) }))
+    base: tiers(s.base, s.group === 'Physical' || s.group === 'Mental'), paths: Object.entries(s.paths).map(([name, o]) => ({ name, tiers: tiers(o, s.group === 'Physical' || s.group === 'Mental') }))
   }));
 
   const skillsIndex = P.skills.map(s => ({
@@ -40,12 +40,12 @@ const DATA = (() => {
     };
   });
 
-  const categories = [...new Set(P.traits.map(t => t.category))];
   const traits = {
     intro: G.traitsIntro,
-    groups: categories.map(c => ({
-      name: G.traitGroupNames[c] || c,
-      traits: P.traits.filter(t => t.category === c).map(t => [t.name, t.cost, t.effect])
+    // Sections of the trait tables; each holds the groups that allow only one trait ("Other" has no limit).
+    groups: G.traitSections.map(s => ({
+      name: s.title, note: s.note,
+      parts: s.groups.map(g => ({ name: g, traits: P.traits.filter(t => t.group === g).map(t => [t.name, t.cost, t.effect]) }))
     }))
   };
 
@@ -65,7 +65,7 @@ const DATA = (() => {
     };
   });
 
-  return { races, traits, rules: G.rules, tables: { ...C.tables, wealth: G.wealth }, skillsIndex, skills, npcs };
+  return { races, traits, rules: G.rules, tables: { ...C.tables, wealth: G.wealth, equipment: G.equipment }, skillsIndex, skills, npcs };
 })();
 
 // Every skill joined with its full tiers (null if a skill had no tiers yet).
@@ -89,8 +89,8 @@ SKILLS.forEach(s => {
 DATA.npcs.forEach(n => INDEX.push({ kind: 'Creature', title: n.name, sub: `Level ${n.level} ${n.role} · ${n.family}`,
   text: n.abilities.map(a => a.name + ' ' + a.text).join(' ') + ' ' + n.attributes, page: { type: 'npc', id: n.id } }));
 DATA.races.forEach(r => INDEX.push({ kind: 'Race', title: r.name, sub: r.common, text: r.special.join(' ') + ' ' + r.desc, page: { type: 'race', id: r.id } }));
-DATA.traits.groups.forEach((g, gi) => g.traits.forEach(([n, c, e]) => INDEX.push({ kind: 'Trait', title: n, sub: `${g.name} trait · cost ${c}`, text: e,
-  page: { type: 'traits', g: gi, hl: n } })));
+DATA.traits.groups.forEach((g, gi) => g.parts.forEach(part => part.traits.forEach(([n, c, e]) => INDEX.push({ kind: 'Trait', title: n, sub: `${part.name} trait · cost ${c}`, text: e,
+  page: { type: 'traits', g: gi, hl: n } }))));
 DATA.rules.forEach(sec => sec.entries.forEach(([k, v]) => INDEX.push({ kind: 'Rule', title: k, sub: sec.title, text: v, page: { type: 'rule', id: sec.id, hl: k } })));
 
 // Lower-case copies made once, so each keystroke only compares text.

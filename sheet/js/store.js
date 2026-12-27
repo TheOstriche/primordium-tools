@@ -77,7 +77,7 @@ const tray = { pool: [], mod: 0, rolls: [] };   // the dice tray (kept until the
 function blank(name) {
   const c = {
     id: Date.now().toString(36), name, race: '', level: 1, xp: 0, marks: 0, stats: {},
-    hpBase: 40, hpOther: 0, hpCur: 40, hpTemp: 0, armorOther: 0, trin: { dmg: '', a: '', b: '' },
+    hpBase: 40, hpOther: 0, hpCur: 40, hpTemp: 0, armorOther: 0, dmgOther: 0, trin: { dmg: '', a: '', b: '' },
     mode: 'standard', aug: [], death: 0, breather: false, suit: '',
     items: [], abilities: [], traits: [], resist: '', notes: '', skills: {}
   };
@@ -92,6 +92,7 @@ function upgrade(c) {
   if (c.aug && !Array.isArray(c.aug)) c.aug = [];
   c.trin ??= { dmg: '', a: '', b: '' };
   c.armorOther ??= n(c.armor);
+  c.dmgOther ??= 0;
   c.skills ??= {};
   c.traits ??= [];
   c.abilities ??= [];
@@ -110,6 +111,7 @@ function upgrade(c) {
     for (const [k, v] of Object.entries(c.resources || {})) if (n(v)) c.aug.push({ id: uid(), cat: 'resource', type: k, count: n(v) });
     for (const [k, v] of Object.entries(c.conditions || {})) if (v) c.aug.push({ id: uid(), cat: 'condition', type: k, count: 1 });
   }
+  c.items.forEach(i => { if (i && i.wtype === 'Staff or Focus') i.wtype = 'Magic focus'; });   // renamed 2026-12
   for (const k of Object.keys(c.skills)) if (!SK[k]) delete c.skills[k];   // a skill that no longer exists
   return c;
 }

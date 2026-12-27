@@ -1,11 +1,52 @@
 // Guided character creation: the questions a new player can answer, and what each answer points to.
-// Only these questions are written for the app; every rule and description shown comes from the guides (../shared/).
+// Only the questions and the player's introduction (basics) are written for the app; every other rule and description shown
+// comes from the guides (../shared/).
 // The scoring is in js/creation.js. Skill, race, and trait names must match ../shared/primordium-data.js
 // (tools/test-creation.js checks them, and that every combination of answers gives playable builds).
 //
 // A question: { id, ask, note, when, options }. when: only asked if an earlier answer is one of these ({ magic: ['all'] }).
 // An option:  { id, label, skills, stats, hp, races }: points toward skills, stats, more HP; races narrows the race.
 window.SHEET_CREATION = {
+  // The introduction before choosing: what a player needs, never what only the GM should know. No target numbers, and
+  // nothing about rolls that always pass or fail (owner, 2026-12-27). An entry is ['Term', 'Text'], or { rule: [section, term] }
+  // to show that entry of the guide's rules (../shared/guide-data.js).
+  basics: [
+    {
+      title: 'Stats and HP',
+      entries: ['HP', 'Strength', 'Agility', 'Knowledge', 'Speed', 'Perception', 'Speech'].map(term => ({ rule: ['stats', term] }))
+    },
+    {
+      title: 'Attempting an Action',
+      entries: [
+        ['Say what you try', 'Describe what your character does. The GM names the stat that fits. You roll a D10 and add that stat, plus any bonuses from skills, perks, traits, or items.'],
+        ['Harder tasks need more', 'The harder something is, the higher you need to roll. The GM decides how hard it is.'],
+        ['For example, easier', 'Following fresh tracks, or climbing a rough wall with plenty to hold on to.'],
+        ['For example, harder', 'Following day-old tracks after rain, or climbing a sheer cliff.'],
+        { rule: ['checks', 'Helping'] }, { rule: ['checks', 'Trying again'] }
+      ]
+    },
+    {
+      title: 'Combat',
+      entries: [
+        ['Phases', 'Combat is played in phases. Everyone takes a turn in each phase, in order of initiative: a D10 plus your Perception.'],
+        ['Your abilities', 'Your skills give you abilities, and each is one of three kinds.'],
+        { rule: ['actions', 'Standard'] }, { rule: ['actions', 'Quick'] }, { rule: ['actions', 'Defensive'] },
+        ['Your cards', 'You play abilities with cards from your own deck. Stronger abilities need rarer cards.'],
+        { rule: ['damage', 'Damage bonus'] }, { rule: ['damage', 'Using your bonus'] },
+        { rule: ['cards', 'Hand'] }, { rule: ['cards', 'Pairs'] }, { rule: ['death', 'Downed'] }
+      ]
+    },
+    {
+      title: 'Progression',
+      entries: [
+        ['Levels', 'You start at level 1 and earn XP as you play. Each level needs a little more than the last.'],
+        { rule: ['leveling', 'Every level'] }, { rule: ['leveling', 'Every 5th level'] },
+        ['Skills and paths', 'Each skill point trains one tier. Past a skill\'s fourth base tier, you choose one of its paths to specialize in.'],
+        ['Your background', 'Background traits are the one thing that never changes later, so take your time with them.']
+      ]
+    }
+  ],
+
   questions: [
     {
       id: 'role', ask: 'A fight breaks out. Where do your companions look for you?',
@@ -83,10 +124,14 @@ window.SHEET_CREATION = {
       ]
     },
     {
-      id: 'focus', ask: 'How would you rather begin?', when: { magic: ['all', 'none'] },
+      id: 'camp', ask: 'Camp is made and the day is done. What are you doing?', when: { magic: ['all', 'none'] },
       options: [
-        { id: 'deep', label: 'Good at one skill' },
-        { id: 'two', label: 'Started in two skills' }
+        { id: 'mend', label: 'Mending and making things', skills: { 'Crafting': 4 }, stats: { KNO: 1 } },
+        { id: 'plan', label: 'Going over tomorrow\'s plan', skills: { 'Tactics': 4 } },
+        { id: 'train', label: 'Training until dark', skills: { 'Endurance': 3, 'Strength': 2, 'Agility': 2, 'Speed': 2 }, hp: 1 },
+        { id: 'watch', label: 'Walking the edge of camp', skills: { 'Perception': 3, 'Roguery': 2 }, stats: { PER: 1 } },
+        { id: 'talk', label: 'Trading stories by the fire', skills: { 'Speech': 4 }, stats: { SPE: 1 } },
+        { id: 'read', label: 'Reading by the last of the light', skills: { 'Knowledge': 4 }, stats: { KNO: 1 } }
       ]
     },
     {
@@ -117,10 +162,10 @@ window.SHEET_CREATION = {
 
   // "Something particular to my skill": traits to suggest for a build's main skill, in order, while points last.
   traitsFor: {
-    'Sword': ['Soldier'], 'Dagger': ['Assassin'], 'One Handed Axe': ['Executioner', 'Rage of Revenge'], 'Mace': ['Soldier'], 'Spear': ['Soldier'],
-    'Greatsword': ['Disdain for Magic'], 'Battle Axe': ['Executioner', 'Rage of Revenge'], 'Warhammer': ['Wall of Steel', 'Executioner'],
+    'Sword': ['Soldier', 'Gladiator'], 'Dagger': ['Assassin'], 'One Handed Axe': ['Executioner', 'Rage of Revenge'], 'Mace': ['Soldier', 'Gladiator'], 'Spear': ['Soldier', 'Gladiator'],
+    'Greatsword': ['Soldier', 'Gladiator'], 'Battle Axe': ['Executioner', 'Rage of Revenge'], 'Warhammer': ['Wall of Steel', 'Executioner'],
     'Bow': ['Marksman'], 'Crossbow': ['Marksman'],
-    'Fire Magic': ['Fire Attuned'], 'Frost Magic': ['Frost Attuned'], 'Shock Magic': ['Shock Attuned'],
+    'Fire Magic': ['Mage of Destruction', 'Fire Attuned', 'Dark Magic'], 'Frost Magic': ['Mage of Destruction', 'Frost Attuned', 'Dark Magic'], 'Shock Magic': ['Mage of Destruction', 'Shock Attuned', 'Dark Magic'],
     'Soul Rifting Magic': ['Conjurer', 'Dark Magic'], 'Sensory Magic': ['Illusionist', 'Smooth Talker'],
     'Alteration Magic': ['Alteration Mage', 'Team Oriented'], 'Restoration Magic': ['Healer', 'Team Oriented']
   },

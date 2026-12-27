@@ -42,6 +42,7 @@ const views = {
   overview(T) {
     const combat = current.mode === 'combat';
     const parts = [modeBar(combat), heroHTML(T, combat), statsHTML(T, combat), notesHTML(T), diceHTML(T)];
+    parts.push(damageHTML(T));
     if (combat) parts.push(cardsHTML());
     parts.push(effectsHTML(combat));
     if (combat) parts.push(abilitiesHTML(), perksHTML(), restActionsHTML());
@@ -91,6 +92,19 @@ function statsHTML(T, combat) {
 }
 
 const notesHTML = T => T.notes.length ? `<section class="alerts">${T.notes.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : '';
+
+// The Damage bonus for each weapon or magic this character has trained, ready to hand out after a roll.
+function damageHTML(T) {
+  const rows = damageRows(current, T);
+  if (!rows.length) return '';
+  const by = Object.entries(Core.RARITY_BONUS).filter(([, m]) => m !== 1);
+  const row = r => `<div class="dmg"><div class="dmghead"><b>${esc(r.skill)}</b><strong>+${Core.abilityBonus(r.total, {})}</strong></div>
+    <small>${[r.statKey ? `${STATN[r.statKey]} ${r.stat}` : '', `${r.held ? '' : 'nothing equipped, '}Tier ${r.tier}`, r.path ? `path ${r.path}` : '', r.always ? `other ${r.always}` : ''].filter(Boolean).join(' + ')}</small>
+    <div class="dmgrar">${by.map(([k]) => `<span class="r-${k}">${k} <b>+${Core.abilityBonus(r.total, { rarity: k })}</b></span>`).join('')}<span>Quick or perk <b>+${Core.abilityBonus(r.total, { kind: 'perk' })}</b></span></div>
+    ${r.temp ? `<small class="need">Right now: ${Core.signed(r.temp)} temporary, added once after the rest.</small>` : ''}</div>`;
+  return `<section><h2>Damage bonus</h2>${rows.map(row).join('')}
+    <p class="note">Roll your strikes, then hand the bonus out among them: all on one, or split. Armor comes off each strike. Add temporary bonuses once.</p></section>`;
+}
 
 // The dice tray (same buttons as the Codex: ../shared/dice.js) and the quick rolls with this character's stats.
 function diceHTML(T) {
@@ -144,7 +158,7 @@ function abilitiesHTML() {
     return l.length ? `<optgroup label="${r}">${l.map(a => `<option value="${esc(a.skill + '|' + a.name)}" ${sel === a ? 'selected' : ''}>${esc(a.name)} · ${esc(a.rarity)}</option>`).join('')}</optgroup>` : ''; }).join('');
   return `<section><h2>Abilities</h2>
     <label class="field"><span>Choose an ability</span><select id="abilityPick"><option value="">Select to see its details</option>${groups}</select></label>
-    ${sel ? `<div class="card"><b>${esc(sel.name)}</b><small>${esc(sel.skill)} · ${esc(sel.type)} · ${esc(sel.rarity)}</small><p><i>${esc(sel.desc)}</i></p><p>${esc(sel.usage)}</p></div>` : ''}
+    ${sel ? `<div class="card"><b>${esc(sel.name)}</b><small>${esc(sel.skill)} · ${esc(sel.type)} · ${esc(sel.rarity)}</small><p><i>${esc(sel.desc)}</i></p><p>${esc(sel.usage)}</p>${bonusLine(sel)}</div>` : ''}
   </section>`;
 }
 function perksHTML() {
@@ -167,6 +181,7 @@ function equippedList() {
 }
 
 /* ---------- Sheet tab ---------- */
+const GUIDE_TRAITS = window.PRIMORDIUM_GUIDE.traitSections;   // ../shared/guide-data.js
 function sheetTab(T) {
   const race = D.races[current.race], b = deckBuild(current);
   const traitCost = current.traits.reduce((a, t) => a + n(t.cost), 0);
@@ -182,10 +197,11 @@ function sheetTab(T) {
     ${current.race === 'Trin' ? `<div class="row3">${select('+1 to', 'trin.dmg', [['STR', 'Strength'], ['AGI', 'Agility'], ['KNO', 'Knowledge']], 'Choose')}${select('+1 to', 'trin.a', trinBonus, 'Choose')}${select('+1 to', 'trin.b', trinBonus, 'Choose')}</div>` : ''}
   </section>
   <section><h2>Base stats</h2><div class="statgrid">${STATS.map(baseStat).join('')}</div>
-    <p class="note">Large numbers include race choices, traits, and skills. Damage modifier per die: +½ per D4 or D6, +1 per D8 to D12, +2 per D20.</p></section>
+    <p class="note">Large numbers include race choices, traits, and skills. Your Damage bonus is on the Overview tab.</p></section>
   <section><h2>Health and armor</h2>
     <div class="row3">${field('Base HP (race)', 'hpBase', { num: 1 })}${stat('Skills and traits', '+' + T.hpSkill)}${field('Other HP', 'hpOther', { num: 1 })}</div>
-    <div class="row3">${stat('Max HP', T.maxhp, 'adds 25 every 5th level')}${stat('Natural armor', T.natural)}${field('Other armor', 'armorOther', { num: 1 })}</div></section>
+    <div class="row3">${stat('Max HP', T.maxhp, 'adds 25 every 5th level')}${stat('Natural armor', T.natural)}${field('Other armor', 'armorOther', { num: 1 })}</div>
+    ${field('Other Damage bonus (always on, such as an enchantment)', 'dmgOther', { num: 1 })}</section>
   <section><h2>Card assignment</h2><p class="note">Tactics ${esc(DK.levelLabel(tacLevel(current)))}. Counts include your Tactics promotions.</p>
     ${RAR.filter(r => b.counts[r]).map(r => `<div class="maprow r-${r}"><b>${b.counts[r]}</b><span>${r}</span><small>${esc(b.mapping[r])}</small></div>`).join('')}
     ${b.f.wild ? `<p class="note">Jokers are wild: each counts as any rarity up to ${b.f.wildCap}.</p>` : ''}
@@ -194,8 +210,9 @@ function sheetTab(T) {
     <p class="note">Suit riders: ${esc(ridersText(current, b))}</p></section>
   <section><h2>Background traits</h2><p class="note">Chosen at creation and never changed. Total cost: <b class="${traitCost > 2 ? 'warn' : ''}">${traitCost}</b> of 2.</p>
     ${current.traits.map((t, i) => `<div class="rec"><div><b>${esc(t.name)}</b><small>Cost ${esc(t.cost)} · ${esc(t.effect)}</small></div><button class="x" data-del="traits.${i}" aria-label="Remove ${esc(t.name)}">×</button></div>`).join('')}
+    ${PrimordiumCharacter.traitProblems(current.traits).map(x => `<p class="note warn">${esc(x)}</p>`).join('')}
     <label class="field"><span>Add a trait</span><select id="traitPick"><option value="">Choose a trait</option>
-      ${['Physical', 'Mental', 'Major'].map(c => `<optgroup label="${c}">${D.traits.filter(t => t.category === c).map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${t.cost})</option>`).join('')}</optgroup>`).join('')}
+      ${GUIDE_TRAITS.flatMap(s => s.groups).map(g => `<optgroup label="${g}">${D.traits.filter(t => t.group === g).map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${t.cost})</option>`).join('')}</optgroup>`).join('')}
     </select></label></section>
   <section><h2>Resistances</h2>${(race?.resist || []).map(r => `<p class="note">${esc(r)} (racial)</p>`).join('')}<textarea data-p="resist" rows="2">${esc(current.resist)}</textarea></section>
   <section><h2>Notes</h2><textarea data-p="notes" rows="6">${esc(current.notes)}</textarea></section>

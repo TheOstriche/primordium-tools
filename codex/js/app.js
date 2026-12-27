@@ -122,8 +122,8 @@ function quickRoll(kind) {
   if (kind === 'speed') { const r = rollExpr(D10); showRoll('Speed roll', r, `move ${Math.max(2, r.total)}M`); }
   if (kind === 'rec') { const r = rollExpr('D4'); showRoll('Recovery', r, r.total === 1 ? 'never recovers' : 'recovers if it meets the target (4, then 3, then 2)'); }
   if (kind === 'ood') {
-    const r = rollExpr('D10'), best = r.total >= 9 ? 'Legendary' : r.total >= 7 ? 'Epic' : r.total >= 4 ? 'Rare' : '';
-    showRoll('Out-of-combat ability', r, best ? 'succeeds up to ' + best : 'Rare and above fail');
+    const r = rollExpr('D10');
+    showRoll('Out-of-combat ability', r, 'your GM says whether it works');
   }
 }
 

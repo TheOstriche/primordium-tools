@@ -250,10 +250,13 @@
 
     // Damage per strike after armor and AP, then a failed dodge (x1.5, round down),
     // resistance (capped at 75%), and a block.
-    // opts: { strikes:[numbers], ap, ignoreArmor, failedDodge, resist, block }
+    // opts: { strikes:[numbers], bonus, ap, ignoreArmor, failedDodge, resist, block }
+    // bonus: Damage bonus given to this target. It goes on the best strike, before armor; a failed strike (0) takes none.
     function computeDamage(target, opts) {
       const armor = opts.ignoreArmor ? 0 : Math.max(0, (target.armor || 0) - (opts.ap || 0));
-      const perStrike = (opts.strikes || []).map(s => Math.max(0, s - armor));
+      const strikes = [...(opts.strikes || [])], best = Math.max(0, ...strikes);
+      if (opts.bonus && best > 0) strikes[strikes.indexOf(best)] += opts.bonus;
+      const perStrike = strikes.map(s => Math.max(0, s - armor));
       let total = sum(perStrike);
       if (opts.failedDodge) total = Math.floor(total * 1.5);
       const resist = Math.min(75, Math.max(0, opts.resist || 0));
@@ -390,18 +393,19 @@
     }
 
     // Roll an attack object. A strike only fails if every die rolls a 1.
-    // Skill attacks (humanoids) also carry perDie (damage stat modifier per die, rounded down
-    // per strike) and bonus (weapon tier, added to the first strike).
+    // Skill attacks (humanoids) also carry a Damage bonus, handed out once the targets are known (shareBonus).
     function rollAttack(atk) {
       const strikes = [];
       for (let i = 0; i < atk.strikes; i++) {
         const dice = roll(atk.dice, atk.sides);
         const failed = dice.every(v => v === 1);
-        const flat = Math.floor((atk.flat || 0) + (atk.perDie || 0) * dice.length) + (i === 0 ? (atk.bonus || 0) : 0);
+        const flat = atk.flat || 0;
         strikes.push({ dice, flat, failed, value: failed ? 0 : sum(dice) + flat });
       }
-      return { strikes, ap: atk.ap || 0, ignoreArmor: !!atk.ignoreArmor, area: !!atk.area };
+      return { strikes, bonus: atk.bonus || 0, ap: atk.ap || 0, ignoreArmor: !!atk.ignoreArmor, area: !!atk.area };
     }
+    // One attack's Damage bonus shared among its targets as evenly as it goes, the first ones getting what is left over.
+    const shareBonus = (bonus, targets) => Array.from({ length: targets }, (_, i) => Math.floor(bonus / targets) + (i < bonus % targets ? 1 : 0));
 
     // ---------- Ending combat ----------
 
@@ -425,7 +429,7 @@
       die, roll, fromEncounter, npcCombatant, addNpc, addEnemy: addNpc, get, side, initiativeOf, buildOrder, begin, inSurprise, canAct,
       nextTurn, activeEntry, moveEntry, endPhase, isDowned, hurt, heal, stabilize,
       computeDamage, applyAttack, addStacks, recover, stackEffects, resolveOptions, useResolve, movement, footprint, distance,
-      cooldownOf, isReady, markUsed, chooseAbility, rollAttack, xpSummary, log
+      cooldownOf, isReady, markUsed, chooseAbility, rollAttack, shareBonus, xpSummary, log
     };
   }
 

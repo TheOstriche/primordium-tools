@@ -4328,7 +4328,7 @@ window.PRIMORDIUM_NPCS = [
    "SPE": 2
   },
   "xp": 560,
-  "attributes": "Rally the Band: Quick, once per combat. Every allied outlaw within 10M may immediately move up to 3M and gains +1 attack bonus until the end of the phase. Call for Ransom: When a player character is downed within its sight, the Bandit Lord may order them taken alive. Its allies stop attacking that character, and the GM may let the party bargain for them after the fight. Boss: takes two turns each phase (each rolls on its tactics table). Usually fights with a Bandit Lieutenant and a band of Bandits nearby.",
+  "attributes": "Rally the Band: Quick, once per combat. Every allied outlaw within 10M may immediately move up to 3M and gains +1 temporary Damage bonus until the end of the phase. Call for Ransom: When a player character is downed within its sight, the Bandit Lord may order them taken alive. Its allies stop attacking that character, and the GM may let the party bargain for them after the fight. Boss: takes two turns each phase (each rolls on its tactics table). Usually fights with a Bandit Lieutenant and a band of Bandits nearby.",
   "description": "The one name every outlaw on the road fears. A Bandit Lord rules from a fortified camp, takes a cut of every robbery, and keeps a ransom ledger.",
   "turnsPerPhase": 2,
   "humanoid": true,
@@ -5516,7 +5516,7 @@ window.PRIMORDIUM_NPCS = [
    "SPE": -1
   },
   "xp": 276,
-  "attributes": "War Horn: Quick, once per combat. Every allied Ash Corsair within 10M gains +2 attack bonus until the end of the phase. 50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.",
+  "attributes": "War Horn: Quick, once per combat. Every allied Ash Corsair within 10M gains +2 temporary Damage bonus until the end of the phase. 50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.",
   "description": "The chosen champion of a raiding fleet, wrapped in heavy obsidian plate.",
   "humanoid": true,
   "combatSkill": "Combat skill: Battle Axe (Barbarian's Path). Skill tier: Path Tier 1. Damage stat: 5 (Strength). Weapon tier: 3. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."

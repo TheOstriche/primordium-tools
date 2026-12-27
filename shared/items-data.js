@@ -251,6 +251,22 @@ window.PRIMORDIUM_ITEMS = {
    ]
   },
   {
+   "name": "Magic focus",
+   "category": "weapon",
+   "wood": true,
+   "prices": [
+    50,
+    100,
+    200,
+    420,
+    850,
+    1750,
+    3600,
+    7250
+   ],
+   "notes": "Anything held that magic can flow through: a wand, staff, orb, or instrument."
+  },
+  {
    "name": "Shield",
    "category": "shield",
    "wood": true,
@@ -587,7 +603,8 @@ window.PRIMORDIUM_ITEMS = {
   },
   "Mage merchant": {
    "stock": [
-    "Soul shard"
+    "Soul shard",
+    "Magic focus"
    ]
   }
  },

@@ -9,6 +9,30 @@
   // One or more rarities higher (or lower with a negative step), kept within Basic..Mythic.
   const rarityStep = (r, by) => RARITIES[Math.max(0, Math.min(RARITIES.length - 1, rarityIndex(r) + by))];
 
+  /* ---------- damage ---------- */
+  // The Damage bonus (stat + item tier + path tier + bonuses that always apply) is multiplied by an ability's rarity.
+  // Quick and Defensive abilities and strikes from perks get half. Rounded down once, at the end. Never below 0.
+  // Temporary bonuses are not part of it: they are added once per attack, afterwards.
+  const RARITY_BONUS = { Basic: 1, Common: 1, Uncommon: 1, Rare: 1.5, Epic: 2, Legendary: 3, Mythic: 4 };
+  const isHalfBonus = a => a.kind === 'perk' || a.type === 'Quick' || a.type === 'Defensive';
+  const abilityBonus = (bonus, a) => Math.max(0, Math.floor((Number(bonus) || 0) * (RARITY_BONUS[a.rarity] || 1) * (isHalfBonus(a) ? 0.5 : 1)));
+  // Whether an ability or perk of a weapon or magic skill strikes with the Damage bonus. A perk does only when it grants a
+  // strike of its own, not when it improves another attack.
+  function usesBonus(i) {
+    const t = i.usage || '';
+    if (/gains no Damage bonus/i.test(t)) return false;
+    return i.kind === 'perk' ? /\bstrike\b[^.]*\b(?:once|twice)\b[^.]*(?:\b|\d)D\d/i.test(t) && !/^The user's Basic/.test(t) : /\bstrikes?\b[^.]*(?:\b|\d)D\d|(?:\b|\d)D\d+\b[^.]*\bstrike/i.test(t);
+  }
+  // Read from the ability's own text: it strikes again in later phases, or counts its stat twice.
+  const firstPhaseOnly = i => /multiplier counts in the first phase only/i.test(i.usage || '');
+  const statTwice = i => /counts twice in the Damage bonus/i.test(i.usage || '');
+  // The rule for one ability in a few words, e.g. "Damage bonus ×2" ('' when it uses none).
+  function bonusNote(i) {
+    if (!usesBonus(i)) return '';
+    const m = (RARITY_BONUS[i.rarity] || 1) * (isHalfBonus(i) ? 0.5 : 1);
+    return `Damage bonus ${m === 0.5 ? 'halved' : '×' + m}${firstPhaseOnly(i) ? ' in the first phase, then ×1' : ''}`;
+  }
+
   /* ---------- stats ---------- */
   const STATS = ['STR', 'AGI', 'KNO', 'SPD', 'PER', 'SPE'];   // also the order of race stat arrays
   const STAT_NAMES = { STR: 'Strength', AGI: 'Agility', KNO: 'Knowledge', SPD: 'Speed', PER: 'Perception', SPE: 'Speech' };
@@ -72,7 +96,7 @@
   const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
   const Core = {
-    RARITIES, rarityIndex, rarityStep, STATS, STAT_NAMES, STAT_KEYS,
+    RARITIES, rarityIndex, rarityStep, RARITY_BONUS, isHalfBonus, abilityBonus, usesBonus, firstPhaseOnly, statTwice, bonusNote, STATS, STAT_NAMES, STAT_KEYS,
     TACTICS, TACTICS_TABLE, rarityForRoll, reachableRarities, COOLDOWNS, cooldownText,
     ROLES, ROLE_XP, xpFor, xpToNextLevel, SIZES,
     STACKS, DAMAGING_STACKS, chilledAt, RECOVERY_START, RECOVERY_FLOOR, recoveryLoss, movement,

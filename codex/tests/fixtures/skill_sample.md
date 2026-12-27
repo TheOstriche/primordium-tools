@@ -161,7 +161,7 @@
 *Perk***  
 ****Name:** Shoulder to Shoulder**  
 ****Description:** Fighting alongside allies to hold the line.**  
-****Usage:** If within 2M of a friendly entity, the user and that entity gain +1 attack bonus and +2 armor. Only one ally may benefit at a time.
+****Usage:** If within 2M of a friendly entity, the user and that entity gain +1 temporary Damage bonus and +2 armor. Only one ally may benefit at a time.
 
 ### **Soldier's Path Tier 2:**
 
@@ -252,7 +252,7 @@
 **Type:** Defensive
 **Rarity:** Uncommon
 **Description:** Precise powerful block with shield.
-**Usage:** Block 1D20 from a single attack. Upon blocking 20+ damage, reduce attackers attack bonus by 3 for the next phase. Fails on rolls of 1.
+**Usage:** Block 1D20 from a single attack. Upon blocking 20+ damage, reduce the attacker's Damage bonus by 3 for the next phase. Fails on rolls of 1.
 
 ### Base Tier 4:
 
@@ -261,7 +261,7 @@
 **Type:** Defensive
 **Rarity:** Epic
 **Description:** Precisely block every attack.
-**Usage:** Block 1D20 from every attack against the user for one phase. Upon blocking 20+ damage, reduce attackers attack bonus by 3 for the next phase. Fails on rolls of 1.
+**Usage:** Block 1D20 from every attack against the user for one phase. Upon blocking 20+ damage, reduce the attacker's Damage bonus by 3 for the next phase. Fails on rolls of 1.
 
 *Perk*
 **Name:** Shield Master's Blessing
@@ -324,7 +324,7 @@
 *Perk*
 **Name:** Weighted Rim
 **Description:** A heavier shield hits harder.
-**Usage:** Shield strikes add the shield's tier to one strike, as a weapon would.
+**Usage:** Shield strikes add the shield's tier to the Damage bonus, as a weapon would.
 
 ### Shieldbreaker's Path Tier 2:
 
@@ -524,7 +524,7 @@
 *Perk*
 **Name:** Scorching Executioner
 **Description:** Your flames char to the core dealing extra damage to weakened enemies.
-**Usage:** Gain a +4 damage modifier to targets below 30% HP.
+**Usage:** Gain a +4 temporary Damage bonus to targets below 30% HP.
 
 ### Incineration Mage's Path Tier 3:
 
@@ -542,7 +542,7 @@
 **Type:** Standard
 **Rarity:** Mythic
 **Description:** Project a continual beam of focused incinerating heat as long as you can remain channeling it.
-**Usage:** Strike once with 3D10. 25M range. Rolls of 20-27 are increased by 50%. Rolls of 28+ are increased by 100%. As long as the user is not incapacitated and does not move, they may continue to cast every phase without using another card.
+**Usage:** Strike once with 3D10. 25M range. Rolls of 20-27 are increased by 50%. Rolls of 28+ are increased by 100%. As long as the user is not incapacitated and does not move, they may continue to cast every phase without using another card. The rarity multiplier counts in the first phase only.
 
 *Perk*
 **Name:** Kinetic Flames

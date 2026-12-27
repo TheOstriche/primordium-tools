@@ -199,14 +199,14 @@
   // ---------- Races and traits ----------
 
   function drawRaces() {
-    const cats = [...new Set(Object.values(DATA.traits).map(t => t.category))];
+    const cats = [...new Set(Object.values(DATA.traits).map(t => t.group))];
     fill(els.list,
       h('div.list-group', 'Races'),
       Object.keys(DATA.races).map(name => h('div.list-item', { onclick: () => scrollTo('race-' + name) }, name)),
       h('div.list-group', 'Traits'),
       h('div.list-item' + (!state.traitCategory ? '.on' : ''), { onclick: () => { state.traitCategory = ''; drawRaces(); } }, 'All traits'),
       cats.map(c => h('div.list-item' + (state.traitCategory === c ? '.on' : ''), { onclick: () => { state.traitCategory = c; drawRaces(); scrollTo('traits'); } }, c)));
-    const traits = Object.values(DATA.traits).filter(t => !state.traitCategory || t.category === state.traitCategory);
+    const traits = Object.values(DATA.traits).filter(t => !state.traitCategory || t.group === state.traitCategory);
     fill(els.detail,
       h('h1', 'Races'),
       Object.entries(DATA.races).map(([name, r]) => h('div.entry.race', { id: 'race-' + name },
@@ -216,8 +216,8 @@
         r.resist ? h('p.small.muted', 'Resistances: ' + [].concat(r.resist).join(', ')) : null)),
       h('h1', { id: 'traits' }, 'Background traits'),
       h('div.table-wrap', h('table',
-        h('thead', h('tr', h('th', 'Trait'), h('th', 'Category'), h('th', 'Cost'), h('th', 'Effect'))),
-        h('tbody', traits.map(t => h('tr', h('td', h('strong', t.name)), h('td', t.category), h('td', String(t.cost)), h('td', t.effect)))))));
+        h('thead', h('tr', h('th', 'Trait'), h('th', 'Group (one of each, except Other)'), h('th', 'Cost'), h('th', 'Effect'))),
+        h('tbody', traits.map(t => h('tr', h('td', h('strong', t.name)), h('td', t.group), h('td', String(t.cost)), h('td', t.effect)))))));
   }
 
   function scrollTo(id) {

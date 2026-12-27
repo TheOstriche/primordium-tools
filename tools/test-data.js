@@ -41,17 +41,37 @@ check(races.every(([, r]) => Number.isInteger(r.hp) && r.stats.length === 6 && r
 check(same(Object.keys(G.raceLore), Object.keys(P.races)), 'every race has guide lore and every lore entry is a race');
 check(P.races.Trin && P.races.Trin.choice, 'Trin exists with its stat choice (the sheet and character-rules.js handle it by name)');
 check(new Set(P.traits.map(t => t.name)).size === P.traits.length, `${P.traits.length} traits, all names unique`);
-check(P.traits.every(t => Object.keys(G.traitGroupNames).includes(t.category) && Number.isInteger(t.cost) && t.effect),
-  'every trait has a known category, a whole-number cost, and an effect', P.traits.filter(t => !Object.keys(G.traitGroupNames).includes(t.category)).map(t => t.name));
+const traitGroups = G.traitSections.flatMap(s => s.groups);
+check(P.traits.every(t => ['Physical', 'Mental', 'Major'].includes(t.category) && Number.isInteger(t.cost) && t.effect),
+  'every trait has a known category, a whole-number cost, and an effect', P.traits.filter(t => !['Physical', 'Mental', 'Major'].includes(t.category)).map(t => t.name));
+// The group sets what may be taken together, so it must agree with what the trait does (owner, 2026-12-27).
+const groupOf = t => { const m = t.effect.match(/^[+-]\d+ (\w+)$/); return t.category === 'Major' ? 'Gameplay changing' : m ? (m[1] === 'HP' ? 'Age' : m[1]) : /^Start with Base Tier/.test(t.effect) ? 'Previous job' : 'Other'; };
+check(P.traits.every(t => t.group === groupOf(t)), 'every trait is in the group its effect belongs to', P.traits.filter(t => t.group !== groupOf(t)).map(t => t.name));
+check(same(new Set(P.traits.map(t => t.group)), traitGroups) && new Set(traitGroups).size === traitGroups.length, 'the trait sections list every group once');
+check(P.traits.every(t => !/^\+[3-9] (Speed|Perception|Speech|Strength|Agility|Knowledge)$/.test(t.effect)), 'no trait raises a stat by more than 2');
+check(new Set(P.traits.filter(t => t.group === 'Previous job').map(t => t.cost)).size === 1, 'every previous job costs the same');
 
 /* ---------- guide text and Codex notes line up with the shared lists ---------- */
 check(same(Object.keys(G.skillNotes), P.skills.map(s => s.name)), 'every skill has a guide summary and every summary is a skill');
 check(Object.values(G.skillNotes).every(s => !s.stat || 'ASK'.includes(s.stat)), 'every damage stat letter is A, S, or K');
-check(JSON.stringify(G.wealth.map(w => w.roll)) === '[1,2,3,4]' && G.wealth.every(w => Number.isInteger(w.marks) && w.condition > 0 && w.condition <= 1), 'starting wealth covers a D4, with marks and a Condition share');
+check(JSON.stringify(G.wealth.map(w => w.roll)) === '[1,2,3,4]' && G.wealth.every(w => Number.isInteger(w.marks)) && JSON.stringify(G.equipment.map(w => w.roll)) === '[1,2,3,4]' && G.equipment.every(w => w.gear && w.condition > 0 && w.condition <= 1), 'starting wealth and starting equipment each cover a D4');
 const families = new Set(NPCS.map(n => n.family));
 check(Object.keys(C.creatureFamilies).every(f => families.has(f)), 'every Codex family note names a family that has creatures',
   Object.keys(C.creatureFamilies).filter(f => !families.has(f)));
 check(same(C.tables.deck.map(d => d.rarity), Core.RARITIES), 'the Codex deck table lists every rarity in order');
+
+// Target numbers and sure results are for the GM only (owner, 2026-12-26): they live in gm/docs/rules.md, as suggestions.
+const told = G.rules.filter(s => ['checks', 'cards', 'death', 'exploration'].includes(s.id)).flatMap(s => s.entries.map(([k, v]) => [s.id + ' / ' + k, v]));
+check(told.every(([, v]) => !/\b\d+\+(?!\d)|\babout \d|always (?:fails|succeeds)|Easy \d/i.test(v)), 'the guide text players read gives no target numbers', told.filter(([, v]) => /\b\d+\+(?!\d)|\babout \d|always (?:fails|succeeds)|Easy \d/i.test(v)).map(([k]) => k));
+check(/## Suggested target numbers \(GM only\)\s+\*\*These are suggestions/.test(fs.readFileSync(path.join(root, 'gm/docs/rules.md'), 'utf8')), 'the GM\'s rules hold the suggested target numbers, marked as suggestions');
+
+// One name for flat damage bonuses, so it is always clear whether one is multiplied (owner, 2026-12-26).
+const oldWords = [...entries.map(e => [e.where + ' / ' + e.name, e.usage]), ...P.traits.map(t => ['trait ' + t.name, t.effect]), ...NPCS.flatMap(n => (n.abilities || []).map(a => [n.name + ' / ' + a.name, a.text]))]
+  .filter(([, t]) => /(?<!sneak )attack bonus|damage modifier|\+\d+ modifier|bonus damage|(?:other|after|knowledge) modifiers/i.test(t)).map(([w]) => w);
+// A strike ability above Uncommon that keeps striking must say its multiplier is for the first phase.
+const lasting = entries.filter(e => Core.RARITY_BONUS[e.rarity] > 1 && Core.usesBonus(e) && /\bfor \d+ phases\b[^.]*\b(?:strike|take)|phases continuously|\bcast every phase\b|\bstrike\b[^.]*\bevery phase\b/i.test(e.usage));
+check(lasting.length >= 6 && lasting.every(Core.firstPhaseOnly), `${lasting.length} lasting abilities say their multiplier counts in the first phase only`, lasting.filter(e => !Core.firstPhaseOnly(e)).map(e => e.name));
+check(!oldWords.length, 'flat bonuses are called a Damage bonus, or a temporary Damage bonus', oldWords);
 
 /* ---------- creatures ---------- */
 check(new Set(NPCS.map(n => n.name)).size === NPCS.length, `${NPCS.length} creatures, all names unique`);

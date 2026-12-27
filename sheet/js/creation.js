@@ -4,9 +4,10 @@
 (function (root) {
   "use strict";
   const D = root.PRIMORDIUM_DATA, G = root.PRIMORDIUM_GUIDE, Q = root.SHEET_CREATION, Items = root.PrimordiumItems;
-  const { STATS, STAT_NAMES } = root.PrimordiumCore, { SK, traitFx, traitSkills, skillPoints } = root.PrimordiumCharacter;
+  const { STATS, STAT_NAMES } = root.PrimordiumCore, { SK, traitGroup, traitSkills, skillPoints, TRAIT_MAX, locksAll } = root.PrimordiumCharacter;
   const TRAIT = Object.fromEntries(D.traits.map(t => [t.name, t]));
   const TRAIT_POINTS = 2;   // Game Guide, Character Creation
+  const OWN_MAX = 1;        // of the player's own starting points in one skill: they go into different skills (owner, 2026-12-26)
   const isMagic = skill => SK[skill] && SK[skill].group === 'Mental';
   // The stat a skill's damage uses (null for skills that deal none).
   const damageStat = skill => ({ A: 'AGI', S: 'STR', K: 'KNO' })[(G.skillNotes[skill] || {}).stat] || null;
@@ -14,10 +15,11 @@
 
   /* ---------- the draft ---------- */
   // skills holds only the tiers bought with points; tiers a trait gives are added on top (freeSkills).
-  // traitPick: { trait name: skill } for a trait that starts one of several skills.
+  // traitPick: { trait name: skill } for a trait that starts one of several skills. side: which half of the "kit" step is
+  // open, 'skills' or 'traits' ('' until the player picks where to begin). magicPick: the magic a race's own point trains. wealth and gearRoll are the two D4 rolls.
   const blankDraft = () => ({
     v: 1, step: 'start', route: 'browse', q: 0, answers: {}, build: null, race: '', trin: { dmg: '', a: '', b: '' },
-    traits: [], traitPick: {}, skills: {}, wealth: 0, gear: [], tier: 0, name: ''
+    side: '', traits: [], traitPick: {}, skills: {}, magicPick: '', wealth: 0, gearRoll: 0, gear: [], tier: 0, name: ''
   });
   // A saved draft, read back safely: anything this version does not know is dropped.
   function shaped(raw) {
@@ -32,19 +34,25 @@
     const t = obj(raw.trin);
     if (['STR', 'AGI', 'KNO'].includes(t.dmg)) d.trin.dmg = t.dmg;
     for (const k of ['a', 'b']) if (['SPD', 'PER', 'SPE', 'HP'].includes(t[k])) d.trin[k] = t[k];
-    if (Array.isArray(raw.traits)) d.traits = [...new Set(raw.traits)].filter(x => typeof x === 'string' && own(TRAIT, x));
+    if (['skills', 'traits'].includes(raw.side)) d.side = raw.side;
+    // One trait per group: takeTrait() keeps the last of any that clash.
+    if (Array.isArray(raw.traits)) raw.traits.filter(x => typeof x === 'string' && own(TRAIT, x) && !d.traits.includes(x)).forEach(x => takeTrait(d, x));
     for (const x of d.traits) { const s = obj(raw.traitPick)[x]; if (traitSkills(TRAIT[x]).includes(s)) d.traitPick[x] = s; }
-    for (const [k, v] of Object.entries(obj(raw.skills))) if (own(SK, k) && Number.isInteger(v) && v > 0) d.skills[k] = Math.min(4, v);
+    for (const [k, v] of Object.entries(obj(raw.skills))) if (own(SK, k) && Number.isInteger(v) && v > 0) d.skills[k] = Math.min(OWN_MAX, v);
+    if (typeof raw.magicPick === 'string' && own(SK, raw.magicPick) && isMagic(raw.magicPick)) d.magicPick = raw.magicPick;
     if ([1, 2, 3, 4].includes(raw.wealth)) d.wealth = raw.wealth;
-    if (Array.isArray(raw.gear)) d.gear = [...new Set(raw.gear)].filter(x => typeof x === 'string' && own(Items.GEAR, x));
+    if ([1, 2, 3, 4].includes(raw.gearRoll)) d.gearRoll = raw.gearRoll;
+    if (d.gearRoll && Array.isArray(raw.gear)) d.gear = [...new Set(raw.gear)].filter(x => typeof x === 'string' && own(Items.GEAR, x));
     d.tier = raw.tier === 1 && maxTier(d) >= 1 ? 1 : 0;
     d.name = typeof raw.name === 'string' ? raw.name.slice(0, 60) : '';
-    d.step = steps(d).includes(raw.step) ? raw.step : 'start';
+    const at = ['traits', 'skills'].includes(raw.step) ? 'kit' : raw.step;   // two steps in drafts saved before they were joined
+    d.step = steps(d).includes(at) ? at : 'start';
     return d;
   }
 
   /* ---------- the steps ---------- */
-  const MAIN = ['race', 'traits', 'skills', 'gear', 'finish'];
+  // kit: skills and background traits together, in either order.
+  const MAIN = ['race', 'kit', 'wealth', 'gear', 'finish'];
   const steps = d => ['start', 'basics', ...(d.route === 'quiz' ? ['quiz', 'builds'] : []), ...MAIN];
   // The questions that apply, given the answers so far.
   const questions = d => Q.questions.filter(q => !q.when || Object.entries(q.when).every(([id, ok]) => ok.includes(d.answers[id])));
@@ -57,11 +65,16 @@
       if (D.races[d.race].choice && !(d.trin.dmg && d.trin.a && d.trin.b)) return `Choose all three ${d.race} bonuses.`;
       if (D.races[d.race].choice && d.trin.a === d.trin.b && d.trin.a !== 'HP') return 'Choose two different stats.';
     }
-    if (step === 'traits') {
-      if (traitCost(d) > TRAIT_POINTS) return `Your traits cost ${traitCost(d)} points and you have ${TRAIT_POINTS}. Remove one, or add a trait that gives points.`;
+    if (step === 'kit') {
+      // Either side may be overspent while deciding; both must be back at 0 or more to go on.
+      const over = [['Skills', budget(d).left], ['Background', traitsLeft(d)]].filter(([, left]) => left < 0);
+      if (over.length) return over.map(([side, left]) => `${side}: ${-left} over.`).join(' ') + ' Bring it back to 0 to go on.';
       if (openPicks(d).length) return `Choose the skill ${openPicks(d)[0]} starts you with.`;
+      if (hasRacePoint(d)) {
+        if (!d.magicPick) return `Choose the magic your ${d.race} skill point trains.`;
+        if (d.skills[d.magicPick]) return `Your ${d.race} point must go to a different magic from your own points. ${d.magicPick} has both.`;
+      }
     }
-    if (step === 'skills' && budget(d).left < 0) return `You have spent ${-budget(d).left} too many. Lower a skill.`;
     if (step === 'finish' && !d.name.trim()) return 'Give your character a name.';
     return '';
   }
@@ -72,34 +85,43 @@
   const traitsOf = d => d.traits.map(x => TRAIT[x]);
   const traitCost = d => sum(traitsOf(d).map(t => t.cost));
   const openPicks = d => d.traits.filter(x => traitSkills(TRAIT[x]).length > 1 && !d.traitPick[x]);
-  // How much the chosen traits raise each stat (the guide caps this at 2).
-  function traitRaises(d) {
-    const by = {};
-    for (const t of traitsOf(d)) for (const f of traitFx(t)) if (f.stat) by[f.stat] = (by[f.stat] || 0) + f.add;
-    return Object.fromEntries(Object.entries(by).filter(([, v]) => v > 2));
+  const traitsLeft = d => TRAIT_POINTS - traitCost(d);   // below 0 when overspent
+  const lockedBy = d => d.traits.find(x => locksAll(TRAIT[x])) || '';   // Normal: no other traits, and no skills
+  // Take a trait, giving up any other from its group (one per stat, one age, one previous job, one gameplay changing).
+  // Returns { old: the ones it replaced } or { no: why it can not be taken }.
+  function takeTrait(d, name) {
+    if (lockedBy(d)) return { no: `${lockedBy(d)} rules out every other choice. Remove it first.` };
+    if (locksAll(TRAIT[name])) { const old = d.traits; d.traits = [name]; d.traitPick = {}; return { old }; }
+    const g = traitGroup(TRAIT[name]), old = g === 'Other' ? [] : d.traits.filter(x => traitGroup(TRAIT[x]) === g);
+    if (!old.length && d.traits.length >= TRAIT_MAX) return { no: `You can have ${TRAIT_MAX} traits at most. Remove one first.` };
+    old.forEach(x => dropTrait(d, x));
+    d.traits.push(name);
+    return { old };
   }
-  // Tiers the chosen traits give: { skill: tiers }.
+  function dropTrait(d, name) { d.traits = d.traits.filter(x => x !== name); delete d.traitPick[name]; }
+  // A race's own skill point (Avichai) trains one magic, and never one the player's own points went into (owner, 2026-12-26).
+  // So a skill can start at Tier 2 at most: a point, or the race's, on top of a previous job.
+  const hasRacePoint = d => !!(D.races[d.race] || {}).freeMagicPoint && !lockedBy(d);
+  const raceSkill = d => hasRacePoint(d) ? d.magicPick : '';
+  // Tiers the chosen traits and race give: { skill: tiers }.
   function freeSkills(d) {
     const out = {};
     for (const x of d.traits) {
       const list = traitSkills(TRAIT[x]), s = list.length > 1 ? d.traitPick[x] : list[0];
-      if (s) out[s] = 1;   // "Start with Base Tier 1": two such traits for one skill still give one tier
+      if (s) out[s] = 1;
     }
+    if (raceSkill(d)) out[raceSkill(d)] = (out[raceSkill(d)] || 0) + 1;
     return out;
   }
-  const tierOf = (d, skill) => Math.min(4, (d.skills[skill] || 0) + (freeSkills(d)[skill] || 0));
+  const tierOf = (d, skill) => lockedBy(d) ? 0 : Math.min(4, (d.skills[skill] || 0) + (freeSkills(d)[skill] || 0));
   const trained = d => Object.keys(SK).filter(s => tierOf(d, s) > 0);
-  // Points: general ones buy any skill; a race's magic point only buys magic.
+  // The player's own points (what a trait or race gives is not part of them).
   function budget(d) {
-    const p = skillPoints({ level: 1, race: d.race, traits: traitsOf(d) });
-    const bought = Object.entries(d.skills), magic = sum(bought.filter(([s]) => isMagic(s)).map(([, v]) => v)), all = sum(bought.map(([, v]) => v));
-    const magicUsed = Math.min(p.magic, magic);
-    return { general: p.start, magic: p.magic, used: all - magicUsed, left: p.start - (all - magicUsed), magicLeft: p.magic - magicUsed };
+    const points = skillPoints({ level: 1, race: d.race, traits: traitsOf(d) }).start, used = lockedBy(d) ? 0 : sum(Object.values(d.skills));
+    return { points, used, left: points - used };
   }
-  function canRaise(d, skill) {
-    const b = budget(d);
-    return tierOf(d, skill) < 4 && (b.left > 0 || (isMagic(skill) && b.magicLeft > 0));
-  }
+  // Points may be overspent while deciding (blocker() holds the player on the step until it is settled).
+  const canRaise = (d, skill) => !lockedBy(d) && (d.skills[skill] || 0) < OWN_MAX && skill !== raceSkill(d);
   function step(d, skill, by) {
     if (by > 0 && !canRaise(d, skill)) return false;
     const v = (d.skills[skill] || 0) + by;
@@ -117,17 +139,18 @@
     return out;
   }
 
-  /* ---------- starting wealth and gear ---------- */
+  /* ---------- starting wealth, and equipment (two separate rolls) ---------- */
   const wealthRow = d => G.wealth.find(w => w.roll === d.wealth) || null;
-  const maxTier = d => (wealthRow(d) || {}).maxTier || 0;
+  const gearRow = d => G.equipment.find(w => w.roll === d.gearRoll) || null;
+  const maxTier = d => (gearRow(d) || {}).maxTier || 0;
   const AMMO = { Bow: 'Arrows', Crossbow: 'Bolts' };
   // Gear that goes with the trained skills.
-  const suggestedGear = d => trained(d).filter(s => Items.GEAR[s]).flatMap(s => AMMO[s] ? [s, AMMO[s]] : [s]);
+  const suggestedGear = d => [...new Set(trained(d).map(s => isMagic(s) ? 'Magic focus' : s).filter(s => Items.GEAR[s]).flatMap(s => AMMO[s] ? [s, AMMO[s]] : [s]))];
   // A piece of starting gear as a sheet item: a plain material of the tier (wood for bows), at the rolled Condition.
   function gearItem(d, base, uid) {
     const g = Items.GEAR[base], tier = Math.min(d.tier, maxTier(d)), mats = Items.materialsFor(base, tier);
     const mat = g.category === 'ammo' ? '' : ((base === 'Bow' && mats.find(m => m.kind === 'wood')) || mats.find(m => m.name === ['Iron', 'Steel'][tier]) || mats[0]).name;
-    const it = Items.toSheetItem(Items.gear(base, tier, mat), uid), row = wealthRow(d);
+    const it = Items.toSheetItem(Items.gear(base, tier, mat), uid), row = gearRow(d);
     if (it.cond !== '' && it.cond != null) {
       const full = it.cond;
       it.cond = Math.floor(full * (row ? row.condition : 1));
@@ -156,7 +179,7 @@
     return c;
   }
   // Traits the sheet can not apply on its own, so the player and GM settle them.
-  const settle = d => traitsOf(d).filter(t => t.category === 'Major' || /\bchosen\b|\bstat point\b/i.test(t.effect));
+  const settle = d => traitsOf(d).filter(t => traitGroup(t) === 'Gameplay changing' || /\bchosen\b|\bstat point\b/i.test(t.effect));
 
   /* ---------- suggestions from the questionnaire ---------- */
   function score(d) {
@@ -212,16 +235,12 @@
     const used = new Set(), builds = [];
     for (const primary of primaries) {
       const main = damageStat(primary);
-      let secondary = '';
-      if (a.magic === 'some') secondary = rank(magics, val)[0];
-      else if (wantsShield) secondary = 'Shield';
-      else if (a.focus !== 'deep') {
-        const fits = D.skills.map(x => x.name).filter(x => x !== primary && !weapons.includes(x) && (a.magic === 'all' || !isMagic(x)) && !(x === 'Shield' && Q.twoHanded.includes(primary)));
-        // The attribute that feeds the main skill wins ties, and is the answer when nothing else stood out.
-        secondary = rank(fits, x => val(x) + (ATTRIBUTE[x] === main ? 1 : ATTRIBUTE[x] ? 0 : .5))[0];
-      }
-      const skills = secondary ? { [primary]: 1, [secondary]: 1 } : { [primary]: 2 };
-      const also = secondary && (ATTRIBUTE[secondary] || damageStat(secondary) || null);
+      // What else could go beside it, best first. The attribute that feeds the main skill wins ties.
+      const fits = rank(D.skills.map(x => x.name).filter(x => x !== primary && !weapons.includes(x) && (a.magic === 'all' || !isMagic(x)) && !(x === 'Shield' && Q.twoHanded.includes(primary))),
+        x => val(x) + (ATTRIBUTE[x] === main ? 1 : ATTRIBUTE[x] ? 0 : .5));
+      const secondary = a.magic === 'some' ? rank(magics, val)[0] : wantsShield ? 'Shield' : fits[0];
+      let skills = { [primary]: 1, [secondary]: 1 };
+      const also = ATTRIBUTE[secondary] || damageStat(secondary) || null;
       const fit = r => {
         const trin = trinPicks(main, s), R = D.races[r];
         let v = 2 * raceStat(r, trin, main) + (also && also !== main ? raceStat(r, trin, also) : 0) + (R.hp - 35) * (.02 + .02 * s.hp) + (R.armor || 0) * .5;
@@ -232,8 +251,15 @@
       };
       const race = rank(s.races || Object.keys(D.races), fit)[0], R = D.races[race];
       used.add(race);
-      if (R.freeMagicPoint) { const m = [primary, secondary].find(isMagic) || rank(magics, val)[0]; skills[m] = (skills[m] || 0) + 1; }
-      builds.push({ race, trin: R.choice ? trinPicks(main, s) : { dmg: '', a: '', b: '' }, traits: suggestTraits(a.past, main, primary, s), skills, main, primary, secondary, why: why(d, race, main, primary, secondary) });
+      // The race's point covers the magic beside a weapon, freeing one of the player's own; otherwise it adds another magic.
+      let magicPick = '';
+      if (R.freeMagicPoint) {
+        if (a.magic === 'some') { magicPick = secondary; skills = { [primary]: 1, [fits[0]]: 1 }; }
+        else magicPick = rank(magics.filter(m => !skills[m]), val)[0];
+      }
+      const traits = suggestTraits(a.past, main, primary, s);
+      const traitPick = Object.fromEntries(traits.filter(x => traitSkills(TRAIT[x]).length > 1).map(x => [x, primary]));
+      builds.push({ race, trin: R.choice ? trinPicks(main, s) : { dmg: '', a: '', b: '' }, traits, traitPick, magicPick, skills, main, primary, secondary, why: why(d, race, main, primary, secondary) });
     }
     return builds;
   }
@@ -249,13 +275,13 @@
   function applyBuild(d, i) {
     const b = suggest(d)[i];
     if (!b) return false;
-    Object.assign(d, { build: i, race: b.race, trin: { ...b.trin }, traits: [...b.traits], traitPick: {}, skills: { ...b.skills } });
+    Object.assign(d, { build: i, race: b.race, trin: { ...b.trin }, traits: [...b.traits], traitPick: { ...b.traitPick }, magicPick: b.magicPick, skills: { ...b.skills } });
     return true;
   }
 
   root.PrimordiumCreation = {
     QUESTIONS: Q.questions, QUESTION_COUNT, TRAIT, TRAIT_POINTS, MAIN, blankDraft, shaped, steps, questions, blocker, unready, isMagic, damageStat,
-    traitsOf, traitCost, traitRaises, openPicks, freeSkills, tierOf, trained, budget, canRaise, step, skillNotes,
-    wealthRow, maxTier, suggestedGear, gearItem, build, settle, suggest, applyBuild
+    traitsOf, traitCost, traitsLeft, takeTrait, dropTrait, lockedBy, hasRacePoint, raceSkill, openPicks, freeSkills, tierOf, trained, budget, canRaise, step, skillNotes,
+    wealthRow, gearRow, maxTier, suggestedGear, gearItem, build, settle, suggest, applyBuild
   };
 })(typeof window !== 'undefined' ? window : globalThis);

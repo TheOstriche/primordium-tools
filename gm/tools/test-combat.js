@@ -181,19 +181,31 @@ soldier.skill = 'Sword';
 const swordList = K.abilitiesFor(soldier, 'Fair');
 eq('Fair tactics: nothing above Uncommon', swordList.every(a => ['Basic', 'Common', 'Uncommon'].includes(a.rarity)), true);
 const basicSword = swordList.find(a => a.name === 'Basic Sword Attack');
-eq('stat 3: +1.5 per D6, weapon tier 1', [basicSword.attack.perDie, basicSword.attack.bonus], [1.5, 1]);
-dice(6, 4, 4);
-eq('skill strike: die + stat modifier (rounded down) + weapon tier on the first strike',
-  C.rollAttack(basicSword.attack).strikes.map(s => s.value), [4 + 1 + 1, 4 + 1]);
+eq('Damage bonus: stat 3 + weapon tier 1', basicSword.attack.bonus, 4);
+dice(6, 4, 3);
+const swing = C.rollAttack(basicSword.attack);
+eq('strikes roll bare; the bonus waits to be handed out', [swing.strikes.map(s => s.value), swing.bonus], [[4, 3], 4]);
+eq('the bonus goes on the best strike, and armor still comes off every strike', C.computeDamage({ armor: 3 }, { strikes: [4, 3], bonus: 4 }).perStrike, [5, 0]);
+eq('armor over the best roll still counts against the bonus', C.computeDamage({ armor: 6 }, { strikes: [4, 3], bonus: 4 }).total, 2);
+eq('failed strikes take no bonus', C.computeDamage({ armor: 0 }, { strikes: [0, 0], bonus: 9 }).total, 0);
+eq('an area attack shares its bonus among the targets', C.shareBonus(10, 3), [4, 3, 3]);
+eq('Quick abilities get half', swordList.find(a => a.name === 'Sword Off Hand Attack').attack.bonus, 2);
 dice(6, 1, 5);
 eq('a failed skill strike deals 0', C.rollAttack(basicSword.attack).strikes[0].value, 0);
-eq('average includes the modifier', Rules.attackAverage(basicSword.attack), 2 * (3.5 + 1.5) + 1);
-// Reference player check (scaling.md): Tier 0, damage stat 2, sword: (5/6) x (4 + 1) x 2 = 8.33 per turn.
+eq('average includes the modifier', Rules.attackAverage(basicSword.attack), 2 * 3.5 + 4);
 const legate = K.setupFor(find('Military Legate'));
 legate.skill = 'Sword'; K.choosePath(legate);
 const legateList = K.abilitiesFor(legate, 'Great');
 eq('path tier: the path is chosen', legate.path, 'Duelist');
 eq('path tier: path basic attack replaces Tier 0', [legateList.some(a => a.name === "Duelist's Strike"), legateList.some(a => a.name === 'Basic Sword Attack')], [true, false]);
+// Legate: stat 4, weapon tier 2, path tier 1 = 7. Rare x1.5 rounds down to 10; Epic x2 = 14.
+eq('path tiers and rarity', [legateList.find(a => a.name === "Duelist's Strike").attack.bonus, legateList.find(a => a.name === 'Wind Strike').attack.bonus], [7, 10]);
+const swordAll = K.parseStrikes(pdWindow.PRIMORDIUM_DATA.skills.find(s => s.name === 'Sword').paths.Soldier['1'].find(i => i.name === "Soldier's Strike").usage);
+eq('strikes that may each pick a target are not an area attack', !!swordAll.area, false);
+const usageOf = n => pdWindow.PRIMORDIUM_DATA.skills.flatMap(s => [...Object.values(s.base), ...Object.values(s.paths).flatMap(Object.values)].flat()).find(i => i.name === n).usage;
+eq('stacks applied around the target do not make an area attack', ['Conduit Bolt', 'Sanguine Roar', 'Echo of Weakness'].map(n => !!K.parseStrikes(usageOf(n)).area), [false, false, false]);
+eq('real area attacks still are', ['Legacy of War', 'Blood Petals', 'Hammer of the Chosen', 'Chain Lightning', 'Fireball'].map(n => !!K.parseStrikes(usageOf(n)).area), [true, true, true, true, true]);
+eq('new dice are read with their flat part', [K.parseStrikes(usageOf('Legacy of War')).flat, K.parseStrikes(usageOf('Barbarian’s Gambit')).flat, K.parseStrikes(usageOf('Overcranked Shot')).dice], [30, 5, 3]);
 const pick = C.chooseAbility(c4, c4.combatants[1], find('Military Legate'), 1, legateList);
 eq('tactics roll picks from the skill list', pick.ability && pick.ability.name, "Duelist's Strike");
 

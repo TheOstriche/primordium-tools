@@ -11,3 +11,9 @@
 - Decisions: D-017, D-018 added.
 - Questions: Q-014, Q-015, A-007, A-008, A-009 added.
 - Files changed: `sheet/` (new `creation-data.js`, `js/creation.js`, `js/creator.js`), `shared/guide-data.js` (new), `shared/character-rules.js`, `codex/codex-data.js`, `codex/js/data.js`, `tools/` (new `test-creation.js`), docs; context: state v2, plan v2, knowledge v2, decisions, questions, work-products, session-log.
+
+## S-003 · 2026-12-26 · Guided creation, first review
+- Summary: Applied the owner's review of the guided creation: a player-side introduction, skills and background in either order with overspending allowed until Next, one trait per group, previous jobs at cost 2, the +3 traits removed, and wealth and equipment as separate rolls. The Codex and GM tool show the new trait groups. A cost rebalance was proposed. Second round: applied the owner's rulings on costs, removed four traits, limited traits to 6, kept the Avichai point apart from the player's own, and moved target numbers out of the Codex and the sheet into the GM's rules. Then the damage system: brainstormed, computed against every ability, and replaced the modifier per die with one Damage bonus; added magic focuses; changed nineteen abilities, brought every text to one wording, and wrote `docs/guide-changes.md`.
+- Decisions: D-019 to D-031 added.
+- Questions: Q-014, Q-015, Q-016, Q-018, Q-019 resolved, A-007, A-008 confirmed; Q-017, Q-021, Q-022 and Q-023 resolved; Q-020, A-010 and A-011 open.
+- Files changed: `sheet/`, `shared/primordium-data.js`, `shared/guide-data.js`, `shared/character-rules.js`, `codex/js/`, `gm/js/reference.js`, `tools/`, docs; context: state v3 to v7, plan v3, knowledge v3, decisions, questions, work-products, session-log.

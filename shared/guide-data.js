@@ -1,6 +1,6 @@
 // Primordium 2.0 guide text more than one app shows, hand-transcribed from Game Guide 2.0: race lore, skill summaries (stat: the
-// damage stat, A, S, or K), the background traits intro, the rules sections, and starting wealth (condition: the share of full
-// Condition its gear starts at; maxTier: the highest tier it allows). Read by the Codex and by the character sheet's guided
+// damage stat, A, S, or K), the background traits intro and sections, the rules sections, starting wealth,
+// and starting equipment (condition: the share of full Condition its gear starts at; maxTier: the highest tier it allows). Read by the Codex and by the character sheet's guided
 // character creation. Edit game text here only to match the guides.
 window.PRIMORDIUM_GUIDE = {
  "raceLore": {
@@ -159,12 +159,54 @@ window.PRIMORDIUM_GUIDE = {
    "desc": "A winged eagle-like race living in tree-top towns of the Vidriun Forest. Their flight is powerful but unsustainable, and their society is very secretive. Fragile, with wings as a weak spot."
   }
  },
- "traitsIntro": "Every character begins with 2 Background Trait points. Traits never change once selected. Some have negative costs, which grant points. Traits can raise any one stat by at most 2.",
- "traitGroupNames": {
-  "Physical": "Physical",
-  "Mental": "Mental",
-  "Major": "Gameplay Changing"
- },
+ "traitsIntro": "Every character begins with 2 Background Trait points and can have up to 6 traits. Traits never change once selected. Some have negative costs, which grant points. You can take one trait for each stat, one for age, one previous job, and one gameplay changing trait.",
+ "traitSections": [
+  {
+   "id": "stats",
+   "title": "Stats",
+   "groups": [
+    "Strength",
+    "Agility",
+    "Knowledge",
+    "Speed",
+    "Perception",
+    "Speech"
+   ],
+   "note": "One trait for each stat, whether it raises or lowers it."
+  },
+  {
+   "id": "age",
+   "title": "Age",
+   "groups": [
+    "Age"
+   ],
+   "note": "One at most."
+  },
+  {
+   "id": "job",
+   "title": "Previous job",
+   "groups": [
+    "Previous job"
+   ],
+   "note": "What you did before. It starts you in a skill. One at most."
+  },
+  {
+   "id": "other",
+   "title": "Other",
+   "groups": [
+    "Other"
+   ],
+   "note": "As many as your points allow."
+  },
+  {
+   "id": "major",
+   "title": "Gameplay changing",
+   "groups": [
+    "Gameplay changing"
+   ],
+   "note": "These change how you play, so talk to your GM first. One at most."
+  }
+ ],
  "skillNotes": {
   "Sword": {
    "stat": "A",
@@ -280,15 +322,15 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Strength",
-     "Physical power. Damage modifier for the One Handed Axe, Mace, Battle Axe, and Warhammer."
+     "Physical power. Damage stat for the One Handed Axe, Mace, Battle Axe, and Warhammer."
     ],
     [
      "Agility",
-     "Precision movement, dodging, catching. Damage modifier for the Dagger, Sword, Spear, Greatsword, Bow, and Crossbow."
+     "Precision movement, dodging, catching. Damage stat for the Dagger, Sword, Spear, Greatsword, Bow, and Crossbow."
     ],
     [
      "Knowledge",
-     "Critical thinking and understanding. Damage modifier for magic."
+     "Critical thinking and understanding. Damage stat for magic."
     ],
     [
      "Speed",
@@ -315,11 +357,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Difficulty",
-     "Easy 4, Moderate 6, Hard 8, Very Hard 10, Heroic 12+."
-    ],
-    [
-     "Natural rolls",
-     "A natural 1 always fails. A natural 10 always succeeds on anything the GM has ruled possible."
+     "The harder the task, the higher you need to roll. The GM decides how hard it is: fresh tracks are easier to follow than day-old ones, and a rough wall is easier to climb than a sheer one."
     ],
     [
      "Helping",
@@ -350,11 +388,15 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Skills",
-     "2 skill points to spend in any skills."
+     "2 skill points, each in a different skill."
     ],
     [
      "Starting wealth",
-     "One D4 roll sets both starting marks and equipment condition."
+     "Roll a D4 for your starting marks."
+    ],
+    [
+     "Starting equipment",
+     "A separate D4 roll, made with your GM, sets the condition of your equipment. Your GM decides what it includes once they know your character."
     ]
    ]
   },
@@ -482,7 +524,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Outside combat",
-     "No cards. Basic to Uncommon usually need no roll. Rare and above need a D10: about 4 for Rare, 7 for Epic, 9 for Legendary. On a failure, wait an encounter and try again."
+     "No cards. Basic to Uncommon usually need no roll. Rare and above need a D10 roll, and the rarer the ability, the higher it must be. On a failure, wait an encounter and try again."
     ]
    ]
   },
@@ -492,12 +534,28 @@ window.PRIMORDIUM_GUIDE = {
    "group": "Combat",
    "entries": [
     [
-     "Damage modifier",
-     "Strength, Agility, or Knowledge added to every die: +½ per D4 or D6, +1 per D8 to D12, +2 per D20. Add the half-modifiers for every D4 and D6 in a strike together, then round down. An attack bonus is a damage modifier: there is no roll to hit in melee, and an attack bonus adds damage."
+     "Damage bonus",
+     "One number for each weapon or magic you use: your damage stat, plus the tier of the weapon or magic focus in your hand, plus your path tier in that skill, plus bonuses that always apply. Shield strikes use the shield's tier. There is no roll to hit in melee."
     ],
     [
-     "Weapon tier",
-     "A weapon adds its tier to one strike per attack. Shield strikes add the shield's tier the same way."
+     "Using your bonus",
+     "After you roll an attack, hand your Damage bonus out among its strikes: all on one, or split however you like. Each strike can have its own target. Then armor comes off every strike. A failed strike can not be given any."
+    ],
+    [
+     "Bonus by rarity",
+     "The rarity of the ability multiplies your Damage bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities, and strikes from perks, get half. Work it out once and round down at the end. When an ability strikes over several phases, the multiplier counts in the first phase only; after that it uses your bonus as it is."
+    ],
+    [
+     "Temporary bonuses",
+     "A temporary Damage bonus comes and goes: help from an ally, an elixir, a stat raised during the fight, or a perk with a condition. Add it once per attack, after the multiplier. It is never multiplied or halved."
+    ],
+    [
+     "Area attacks",
+     "Roll once for everyone in the area. You have one Damage bonus for the whole ability, shared out among everyone it hits as you choose, not given in full to each."
+    ],
+    [
+     "Critical hits",
+     "The extra damage of a critical hit also counts the Damage bonus given to that strike."
     ],
     [
      "Natural 1s",
@@ -513,7 +571,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Percentages",
-     "Percentage bonuses add together and apply once, after all flat modifiers."
+     "Percentage bonuses add together and apply once, after the Damage bonus."
     ],
     [
      "Physical",
@@ -537,7 +595,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Stack damage",
-     "Bleed, flame, poison, and acid. Ignores armor and takes no damage modifier."
+     "Bleed, flame, poison, and acid. Ignores armor and gets no Damage bonus."
     ]
    ]
   },
@@ -642,7 +700,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Sneak attack",
-     "An attack against an unaware target. It can not be dodged or blocked, and it reveals the attacker. Bonus damage comes only from perks."
+     "An attack against an unaware target. It can not be dodged or blocked, and it reveals the attacker. Extra damage comes only from perks."
     ]
    ]
   },
@@ -661,7 +719,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Stabilize",
-     "Adjacent ally, Standard action, Knowledge check of 6+. Stops the clock; stays downed at 0 HP until healed outside combat or rested."
+     "Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed at 0 HP until healed outside combat or rested."
     ],
     [
      "Healing back",
@@ -707,7 +765,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Climbing",
-     "Half speed. Agility or Strength check of 6+ (rough) or 9+ (sheer); failure means a fall."
+     "Half speed. Agility or Strength check, harder on a sheer surface than a rough one; failure means a fall."
     ],
     [
      "Difficult terrain",
@@ -719,15 +777,15 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Traps",
-     "Snare: Agility contest or be held until Strength 6+. Spike: D10 ignoring armor. Spot or disarm: Perception or Agility 6 + the trapper's Roguery bonus."
+     "Snare: Agility contest or be held until a Strength check frees you. Spike: D10 ignoring armor. Spot or disarm: Perception or Agility check, harder the better the trapper is at Roguery."
     ],
     [
      "Tracking",
-     "Perception 5+ for fresh tracks, 8+ for a day old, +3 for rain or hard ground."
+     "Perception check. Fresh tracks are easiest to follow; age, rain, and hard ground make it harder."
     ],
     [
      "NPC attitudes",
-     "Hostile, Unfriendly, Neutral, Friendly, Allied. A successful persuasion moves one step (two if it beats the difficulty by 5); failing by 5+ moves one step worse."
+     "Hostile, Unfriendly, Neutral, Friendly, Allied. A successful persuasion moves one step, and a great one can move two; a bad failure moves one step worse."
     ],
     [
      "Languages",
@@ -805,28 +863,42 @@ window.PRIMORDIUM_GUIDE = {
  "wealth": [
   {
    "roll": 1,
-   "marks": 0,
+   "marks": 0
+  },
+  {
+   "roll": 2,
+   "marks": 35
+  },
+  {
+   "roll": 3,
+   "marks": 70
+  },
+  {
+   "roll": 4,
+   "marks": 100
+  }
+ ],
+ "equipment": [
+  {
+   "roll": 1,
    "gear": "Damaged: basic Tier 0 gear at half Condition.",
    "condition": 0.5,
    "maxTier": 0
   },
   {
    "roll": 2,
-   "marks": 35,
    "gear": "Worn: basic Tier 0 gear at three quarters Condition.",
    "condition": 0.75,
    "maxTier": 0
   },
   {
    "roll": 3,
-   "marks": 70,
    "gear": "Functional: basic Tier 0 gear in good condition.",
    "condition": 1,
    "maxTier": 0
   },
   {
    "roll": 4,
-   "marks": 100,
    "gear": "Functional low-level gear (Tier 0 to 1) that supports the character's build.",
    "condition": 1,
    "maxTier": 1

@@ -26,4 +26,6 @@ This project is facilitated with the **project-facilitator** skill. Use that ski
 
 - This project is where rules and lore are worked out. Game text comes from the owner's guides (Game Guide 2.0, Skill Guide 2.0, NPC Guide 2.0): don't invent or reword rules, and never invent names or lore for the map; when something is unclear, ask.
 - The handoff files (`npcs.md`, `skills.md`, `races-and-traits.md`, `rule-tables.md`, `rules-text.md`, `items.md`, `map.md`, `gm-rules-and-scaling.md`) hold the current data and its exact format. To change data, answer in the "What to send back" format of the matching file; the owner pastes that answer into Claude Code, which applies it.
+- The apps' data is newer than the written guides for damage, background traits, starting equipment and target numbers. `guide-changes.md` (in the repository's `docs/`) lists every difference, old beside new. Until a guide is updated, follow the handoff files and that list.
+- Damage uses one **Damage bonus**: damage stat + weapon or magic focus tier + path tier + bonuses that always apply, multiplied by the ability's rarity, handed out among its strikes. New abilities follow the wording rules in `skills.md`.
 - Open world decisions for the map are listed in `map.md` and in `questions.md` (Q-001 to Q-009). Answering one is a decision: log it.
