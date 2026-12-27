@@ -1,5 +1,32 @@
 # Primordium Tools
 
+Give Primordium 2.0, the owner's original tabletop RPG, a set of free web tools: a player sheet, a rules Codex, a GM tool and a world map. They share one copy of the game's rules and data, so playing, running and building the world is fast, and the tools always match the owner's guides.
+
+## Context system
+
+This project is facilitated with the **project-facilitator** skill. Use that skill for all context work in this project. The project's memory lives in `context/`, not in chat history.
+
+**At the start of every session:**
+1. Read `context/manifest.md` first. It lists the current version of every context file.
+2. Read the current State file, then the Charter. Read the others as needed.
+3. Give a short brief: where things stand, the next actions, blockers.
+
+**Versioning: the highest version listed in the manifest is always the one that counts.**
+- Never read or rely on a file version the manifest doesn't list, and never read `context/archive/` unless asked about history.
+- Snapshot files (charter, state, plan, knowledge, modules) are never edited in place. Write the next version (`state_v1.md` → `state_v2.md`) and promote it with the skill's `context_tool.py`.
+- Append files (decisions, questions, work-products, session-log) are only ever added to. Use permanent IDs (D-, Q-, A-, W-, S-) and never renumber.
+- Context files point to the repository's sources (rules, data, map notes) rather than copying them; the sources win if they disagree.
+
+**During work:**
+- Log decisions in `context/decisions.md` as soon as they're made, with the reasoning.
+- Log new questions and assumptions in `context/questions.md`.
+- Register anything created in `context/work-products.md`.
+- If work drifts outside the charter's scope, say so and ask whether it's a detour or a charter change. The charter changes only with the owner's explicit approval.
+
+**Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Never commit: leave `context/` and `CLAUDE.md` changes for the owner to commit with GitHub Desktop.
+
+## Existing project instructions
+
 One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) holding four static web apps for **Primordium 2.0**, the owner's original tabletop RPG. Read `ARCHITECTURE.md` first: it maps every folder, shared file, saved-data key, and the reasons behind the layout.
 
 - `sheet/`: the player character sheet (phone, installable, offline). Notes in `sheet/README.md`, brief in `sheet/CLAUDE.md`.
