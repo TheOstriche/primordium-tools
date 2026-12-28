@@ -84,7 +84,7 @@
 - Raised: 2026-12-27 · Session: S-004
 - Priority: high
 - Status: open
-- Notes: One item is left: skills reach their last tier by level 6 or 7 while the enemy budget expects level 15 or 16 (B1); the owner will revisit it. When it changes, the encounter table and the creature levels must be worked out again, because both use the budget's reference players. The rest is settled: Bosses and levels (D-037), Gravity Shift and falling (D-035), soul shards (D-036).
+- Notes: The big item left: skills reach their last tier by level 6 or 7 while the enemy budget expects level 15 or 16 (B1); the owner will revisit it. When it changes, the encounter table and the creature levels must be worked out again, because both use the budget's reference players. Settled: Bosses and levels (D-037), Gravity Shift and falling (D-035), soul shards (D-036). The status of every other item is at the top of `docs/night-review-2026-12-27.md`.
 
 ### Q-025: Which condensed level scale, and which new limits for the abilities that name a level?
 - Raised: 2026-12-27 · Session: S-004
@@ -219,3 +219,63 @@
 - Risk if wrong: low
 - Status: unverified
 - How to verify: Claude on claude.ai asks the owner before updating the guides (`docs/guide-update-brief.md`), or the owner reads the "Now" lines in `docs/guide-changes.md`. Claude's readings: damage from speed rolls (Charging Impalement, Piercing Lance, Heaven's Fall), Momentum, Ambusher and Executioner's Chop are temporary Damage bonuses, so they are never multiplied; Sundering Hammerfall's doubled Strength counts twice inside the Damage bonus, so it is multiplied by rarity; Soul Tear gains no Damage bonus, as its old text said; "Rolls of 18+ are doubled" and similar lines (Superheated Firebolt, Beam of Incineration) mean the dice only.
+
+### Q-026: How should changes reach the repository from the web project?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: resolved (D-038)
+- Notes: D-006 and the charter say Claude never commits and the owner commits with GitHub Desktop. In the web project Claude works on its own copy, so uncommitted changes never reach the owner's computer. Claude recommends a branch and a pull request for each change, which the owner reviews and merges; nothing goes live before the merge. Answering this changes a charter constraint.
+
+### Q-027: Where are rules and lore worked out from now on?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: resolved (D-039)
+- Notes: The charter keeps lore and rules in a separate claude.ai Project, in step through handoff files. The owner said the project is moving into the web project. If rules and lore move too, the handoff round trip (`exports/handoff/`, `tools/pack-claude-project.js`) is no longer needed for daily work, and the charter changes.
+
+### Q-028: What should Mocking Strikes and Dread Presence compare, now that creature levels are power?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: open
+- Notes: Mocking Strikes (Sword Base Tier 3) works on "targets below the user's level", and Dread Presence (Speech, Intimidator Tier 4) on "enemies of a lower level than the user". D-037 lowered most creature levels but not player levels, and neither text is in `docs/guide-changes.md`. For a player at the party level a creature was built for, they used to affect none of the 165 creatures; they now affect 13 of 26 Minions, 61 of 65 Standards, 52 of 57 Elites and 5 of 17 Bosses. One possible fix is to compare with the party level the creature was built for. Nothing is applied. The owner is unsure and wants to come back to it once the context is set up (2026-12-28).
+
+### Q-029: What does an empty soul vessel cost, and should the apps have the other kits?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: medium
+- Status: resolved (D-040; the other kits moved to Q-032)
+- Notes: D-036 says about 100 marks. On 2026-12-28 the Game Guide's soul shard text said 100, but its Kits and Workshops table still said 50. The same table lists a Field Crafting Kit, Trap Kit, Lockpicks, Forge and Enchanting Circle, which are not in `shared/items-data.js`, so shops can not sell them.
+
+### Q-030: Which NPC Guide is the main one?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: medium
+- Status: resolved (D-041)
+- Notes: The owner's Drive has "Primordium_NPC_Guide_2_0" with 97 creatures and "Primordium_NPC_Guide_2_0 (with 68 expansion creatures)" with all 165 the apps use. The 68 are the 17 families from Outlaws to Elementals of the Dahn.
+
+### Q-031: Which of the older lore documents are canon?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: resolved (D-044)
+- Notes: The apps and guides hold little lore: race descriptions, creature family notes and map names. They name gods, artifacts and places (Avranahn's dagger, Eldrius's Greed Stone, a Dark Harvest) whose full descriptions are only in the owner's older Google Docs: "Nahn and Dahn" (several versions, the latest a GM version of 2022-09), "Lands of Primordium" (2022), "Primordium Races" (player and GM versions, 2022) and "Primordium Lore" (2021). None was in the handoff. Until the owner says which count, treat them as background, not canon.
+
+### Q-032: Should the apps sell the other kits and workshops?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: low
+- Status: open
+- Notes: The Game Guide's Kits and Workshops table lists a Field Crafting Kit (30 marks), Trap Kit (25), Lockpicks (10), Forge (10 per day, 1,500 to own) and Enchanting Circle (25 per day, 3,000 to own). The Codex table and adding the three kits to a shop by hand are in pull request 2. Still open: which shop types should stock them automatically.
+
+### Q-033: Where should lore that only the GM may know be kept?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: resolved (D-043)
+- Notes: This repository is public and its files are published with the site, so players can read anything in it, `context/` included. Until the owner decides, no GM-only lore is written into the repository; it stays in the owner's private Google Docs.
+
+### A-012: The guide updates of 2026-12-28 are finished
+- Raised: 2026-12-28 · Session: S-005
+- Risk if wrong: low
+- Status: confirmed (the owner, 2026-12-28)
+- How to verify: The owner confirms. The four guides were edited by another session until about 17:22 UTC and were unchanged at 17:37 UTC.
+
+### Q-034: Which version is right where the older lore disagrees with the 2.0 guides?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: medium
+- Status: open
+- Notes: Until decided, the guides win (D-044). (1) The realm: "Lands of Primordium" and the map say Aurau Imperian, the race documents and guides say The Imperial Expanse (Q-007). (2) Drune: the lore has rolling hills with small forests, the map has dry scrub inland (D-014). (3) The metal of Drune: Druinian in the lore, Druiniun in the guides. (4) The Scar's resources: Primordian Steel and Glass in the lore, PriSteel and PriGlass in the guides. (5) The Ashlands' resource is Magnion Glass in the lore; the guides have Pitch from the Ashlands, and the lore has Pitch from the Obsidian Coast. (6) Commetriun is "his" in the Kled text and "her" in the Nahn text. (7) Half-races are not in the 2.0 rules: are they still wanted? (8) The 2021 "Primordium Lore" note calls the Nahn of Madness Aushbreak and the Nahn of Art Sesaeteus; the later names Aubrekian and Sensaete are used here.

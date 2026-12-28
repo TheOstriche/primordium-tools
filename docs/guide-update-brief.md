@@ -1,5 +1,7 @@
 # Brief: bring the written guides up to date
 
+> This update was carried out on 2026-12-28. Rules are now worked out in the Primordium project in Claude Code, not a separate claude.ai Project (D-039). Kept as a pattern for the next guide update.
+
 For Claude in the owner's claude.ai Project. The job: update the four written guides so they are complete documents that match the current rules.
 
 | Guide | What changes |

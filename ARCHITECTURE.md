@@ -12,6 +12,8 @@ Four static web apps for the Primordium 2.0 tabletop RPG, published together wit
 | `map/` | the GM (worldbuilding) | laptop, opens from a double-clicked file | The world map: a detailed, zoomable drawing of the map data, and the editor for building it out. |
 | `index.html` | | | The front page linking all four. |
 
+Beside the apps: `lore/` holds the world's lore in the owner's words, `docs/` the guide changes and the night review, and `context/` the project's memory (start with `context/manifest.md`). No app loads any of them.
+
 ## Shared code (`shared/`)
 
 Everything more than one app needs lives here, once. Each file sets one global (no modules, so the GM tool can open from `file://`). Files marked *Node* also load in the tests.
@@ -107,4 +109,4 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 - **A new screen or button:** follow the app's pattern: a view function in `views.js`, a `data-*` attribute on the button, an entry in `TAPS` in `app.js`.
 - **New colors or components:** add tokens or components to `shared/theme.css` if more than one app could use them.
 - **Tests:** `node tools/test.js` runs every suite (the project itself: scripts parse, pages load real files, offline lists and versions; shared core, character rules, guided character creation, stored data, tactical deck, items and shops (including QR codes), the world map, GM game math, GM combat rules, and the Codex guide parser if Python is installed). `tools/test-data.js` checks the data files agree with each other and that every perk the code reads by name (from `tools/lib/data-links.js`) still exists.
-- **Handoffs:** `node tools/export-handoffs.js` writes `exports/handoff/`, one Markdown file per kind of stored data (format, rules, current contents, how to bring a change in), for a Claude project. Run it again after any data change. Then try the apps with `node tools/serve.js` at http://localhost:8080 on a phone-sized window, in light and dark.
+- **Handoffs:** `node tools/export-handoffs.js` writes `exports/handoff/`, one Markdown file per kind of stored data (format, rules, current contents, how to bring a change in). It is the format reference; it is not in git, so run it when you need it. Then try the apps with `node tools/serve.js` at http://localhost:8080 on a phone-sized window, in light and dark.

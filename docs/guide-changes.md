@@ -1,5 +1,7 @@
 # Changes to bring into the written guides
 
+> Done: on 2026-12-28 all four guides held everything on this page. It is kept as a record of what changed.
+
 The apps and the project's data hold the new rules. The written Game Guide, Skill Guide, NPC Guide and Game Master's Guide still hold the old text. This page lists every difference, old beside new, in each guide's order. The "Now" lines are exactly what the apps show. Once a guide is updated, its section here is done.
 
 Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the reasons, see decisions D-019 to D-037 in `context/decisions.md`.

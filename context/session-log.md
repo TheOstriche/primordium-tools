@@ -29,3 +29,9 @@
 - Decisions: D-034 to D-037 added.
 - Questions: Q-024 added (one part open), Q-025 added and resolved.
 - Files changed: `shared/` (npc-data, primordium-data, guide-data, items-data, items, core), `gm/` (rules, encounter, creatures, reference, store, combat-engine, scaling, docs, tests), `sheet/js/`, `codex/js/views.js`, `tools/`, `docs/guide-changes.md`, `docs/guide-update-brief.md`; context: state v10, decisions, questions, session-log.
+
+## S-005 · 2026-12-28 · Move to the web project
+- Summary: The owner moved the project into Claude Code on the web and handed over the context files and data exports. Checked them against the repository (identical to commit 799da79; tests pass) and against the owner's four written guides in Google Drive, which another session finished updating the same day. Then set the context up for one project that holds the apps, the rules and the lore. The lore documents and the night review were added. Guide text the apps lacked went into its own pull request (2). No rule or guide was changed.
+- Decisions: D-038 to D-044 added (pull requests; rules and lore worked out here; soul vessel 100 marks; the 165-creature NPC Guide; style-voice module; GM-only lore in the repository; lore from Drive). D-006 superseded.
+- Questions: Q-026 to Q-034 and A-012 added; Q-026, Q-027, Q-029, Q-030, Q-031 and Q-033 resolved, A-012 confirmed.
+- Files changed: `CLAUDE.md`, `ARCHITECTURE.md`, `map/CLAUDE.md`, `tools/pack-claude-project.js` (removed); `lore/` (new), `docs/night-review-2026-12-27.md` (new); context: charter v2 to v4, plan v5 to v7, knowledge v4 and v5, state v11 and v12, modules/style-voice v1 (new) and v2, decisions, questions, work-products, session-log, manifest; `claude-ai-instructions.md` archived.

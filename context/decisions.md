@@ -34,7 +34,7 @@
 
 ## D-005: Game text and lore come only from the owner
 - Date: before 2026-10-08 (imported) · Session: S-001
-- Status: active
+- Status: active (where rules and lore are settled: superseded by D-039)
 - Decision: Don't invent or reword rules; when a rule is unclear, ask. Never invent names or lore for the map. Rules and lore are settled in the Claude project and arrive as handoff answers.
 - Why: The owner is the game's designer; the guides are the source of truth. (source: root `CLAUDE.md`, `map/CLAUDE.md`, `exports/handoff/README.md`)
 - Alternatives considered: none recorded.
@@ -42,7 +42,7 @@
 
 ## D-006: The owner commits; Claude never does
 - Date: before 2026-11-11 (imported) · Session: S-001
-- Status: active
+- Status: superseded by D-038
 - Decision: The owner commits and pushes with GitHub Desktop. Claude leaves every change uncommitted, including context checkpoints.
 - Why: The owner reviews each change in GitHub Desktop before it goes live. (source: root `CLAUDE.md`, owner's standing instruction)
 - Alternatives considered: Committing at each context checkpoint, as the facilitator skill does by default (rejected for this project).
@@ -295,3 +295,59 @@
 - Why: The owner: level was meant as one clean number for power, and soul shards follow it. Condensing keeps the level limits in abilities small and loses no accuracy.
 - Alternatives considered: the same scale uncondensed (1 to 123); dividing by 3, 4 or 6; keeping levels and giving Bosses extra shards.
 - Resolves: Q-025, and the Boss part of Q-024
+
+## D-038: Claude's changes reach the repository as pull requests the owner merges
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: Claude puts each change on its own branch and opens a pull request. The owner reviews and merges it. Nothing goes to the main branch, and so to the live site, before that. Context checkpoints travel the same way.
+- Why: The project moved into Claude Code on the web, where Claude works on its own copy, so uncommitted changes never reach the owner's computer. A pull request keeps the owner's review step.
+- Alternatives considered: committing straight to the main branch (no review before the site changes); handing over files for the owner to commit with GitHub Desktop.
+- Resolves: Q-026, and replaces D-006
+
+## D-039: Rules and lore are worked out in this project, the single source of truth
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: The "Primordium" project in Claude Code is where the owner works out rules and lore as well as the apps. The separate claude.ai Project is no longer a place where anything is settled, so nothing has to be carried between the two. Rules and lore still come only from the owner (the rest of D-005 stands). The package and instructions made for the claude.ai Project (W-008, W-010) are retired. `tools/export-handoffs.js` stays, because it documents every data format and the map app's change format.
+- Why: The owner: "I want rules and lore to be worked out here as a single project source of truth."
+- Alternatives considered: keeping rules and lore in the claude.ai Project, in step through handoff files (the setup until now).
+- Resolves: Q-027
+
+## D-040: An empty soul vessel costs 100 marks
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: 100 marks, holding 15 soul shards. The apps already say so, and so do both places in the Game Guide.
+- Why: The owner: 100 is better. It settles the "about 100" of D-036 and the 50 that was in the Game Guide's table.
+- Alternatives considered: 50 marks (the old price).
+- Resolves: Q-029
+
+## D-041: The NPC Guide with 165 creatures is the current one
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: "Primordium_NPC_Guide_2_0 (with 68 expansion creatures)" is the NPC Guide to work from. The copy with 97 creatures is not.
+- Why: The owner's answer. It holds every creature the apps use.
+- Alternatives considered: the copy with 97 creatures.
+- Resolves: Q-030
+
+## D-042: Added a style-voice module
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: `context/modules/style-voice_v1.md` holds how game text is written: exact names, wording rules, and what players are not told. It collects rules already recorded elsewhere and adds none.
+- Why: The plan set it aside until lore writing moved into this project, which D-039 does.
+- Alternatives considered: none recorded.
+- Resolves: none
+
+## D-043: GM-only lore is kept in this public repository
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: Lore that only the GM may know is written into the repository like everything else, in `lore/`. Players could read it there.
+- Why: The owner's choice, made knowing that anyone can read the repository. It keeps everything in one place.
+- Alternatives considered: the owner's private Google Docs (Claude's recommendation); a second, private repository.
+- Resolves: Q-033
+
+## D-044: The lore in the owner's Google Drive is brought in, and the 2.0 guides win over it
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: The newest version of each lore document is in `lore/` in the owner's words (gods, lands, half-races, creation poem). Where it disagrees with the 2.0 guides or the game data, the newer guides and data win until the owner says otherwise; the differences are in Q-034.
+- Why: The owner said the Google Drive data is good to pull in, so that this project holds the full source of truth. That the guides win is Claude's reading, because they are four years newer.
+- Alternatives considered: leaving the documents in Drive as unconfirmed background.
+- Resolves: Q-031

@@ -1,6 +1,6 @@
 # Primordium Tools
 
-Give Primordium 2.0, the owner's original tabletop RPG, a set of free web tools: a player sheet, a rules Codex, a GM tool and a world map. They share one copy of the game's rules and data, so playing, running and building the world is fast, and the tools always match the owner's guides.
+Give Primordium 2.0, the owner's original tabletop RPG, a set of free web tools: a player sheet, a rules Codex, a GM tool and a world map. They share one copy of the game's rules and data, so playing, running and building the world is fast, and the tools always match the owner's guides. This project is also where the owner works out the game's rules and lore: the single source of truth for Primordium.
 
 ## Context system
 
@@ -21,9 +21,10 @@ This project is facilitated with the **project-facilitator** skill. Use that ski
 - Log decisions in `context/decisions.md` as soon as they're made, with the reasoning.
 - Log new questions and assumptions in `context/questions.md`.
 - Register anything created in `context/work-products.md`.
+- For game text or lore, read `context/modules/style-voice_v2.md` (or the version the manifest lists) first.
 - If work drifts outside the charter's scope, say so and ask whether it's a detour or a charter change. The charter changes only with the owner's explicit approval.
 
-**Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Never commit: leave `context/` and `CLAUDE.md` changes for the owner to commit with GitHub Desktop.
+**Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Put the changes on a branch and open a pull request for the owner to merge.
 
 ## Existing project instructions
 
@@ -44,7 +45,8 @@ One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) hol
 - When anything a phone app loads changes (its own files or `shared/`), run `node tools/stamp-offline.js`: it raises the version in that app's `sw.js` and updates its fingerprint, so installed phones update. Keep each `sw.js` file list matching its `index.html`. `node tools/test.js` fails if either is forgotten.
 - The world map is `shared/map/primordium-map.json`. `shared/map/map-data.js` is generated from it (by the map app's Save, or `node tools/build-map.js`): never edit it by hand, and run the build after replacing or hand-editing the JSON. Never invent names or lore for the map; they come from the owner.
 - Storage keys must stay distinct (see `ARCHITECTURE.md`); never change the sheet's `primordium.characters.v1` format without an upgrade step in `sheet/js/store.js`.
-- Game text comes from the owner's guides: don't invent or reword rules. When a rule is unclear, ask.
+- Game text and lore come from the owner: the four written guides (Google Docs; names in the knowledge file) and `context/decisions.md`. Propose, but don't invent or reword on your own; when a rule is unclear, ask. A rule change goes into the data, the apps and the matching guide.
+- Lore lives in `lore/`, including lore only the GM may know: the owner chose to keep it in this public repository (D-043). Never copy GM-only lore into the player apps or player guides unless the owner asks.
 - Run `node tools/test.js` after every change (it also checks that every script parses and every page loads real files).
 - Outside input is never trusted: shop links (`PrimordiumItems.decodeShop`), imported backups (`adopt()` in `sheet/js/store.js`, `shaped()` in `gm/js/store.js`), map files and pasted map changes (`PrimordiumMap.shaped()`). Validate at that boundary, escape with `esc()` in HTML strings, and keep the phone apps free of inline scripts and handlers (their security policy blocks them).
-- The owner commits and pushes with GitHub Desktop. Git for Windows is at `C:\Program Files\Git\cmd\git.exe`.
+- Every change goes on its own branch and into a pull request, which the owner reviews and merges (D-038). Never merge it, and never commit to the main branch. The owner's own changes go through GitHub Desktop. Git for Windows is at `C:\Program Files\Git\cmd\git.exe`.
