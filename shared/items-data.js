@@ -477,6 +477,35 @@ window.PRIMORDIUM_ITEMS = {
     3
    ],
    "notes": "Holds up to 15 soul shards. The price is for an empty one."
+  },
+  {
+   "name": "Field Crafting Kit",
+   "price": 30,
+   "notes": "Needed for crafting in the field."
+  },
+  {
+   "name": "Trap Kit",
+   "price": 25,
+   "notes": "Materials for 3 simple traps; refills 5 marks per trap."
+  },
+  {
+   "name": "Lockpicks",
+   "price": 10,
+   "notes": "Needed to pick locks. Break on a natural 1."
+  }
+ ],
+ "workshops": [
+  {
+   "name": "Forge",
+   "perDay": 10,
+   "price": 1500,
+   "notes": "Rent for a day, or own."
+  },
+  {
+   "name": "Enchanting Circle",
+   "perDay": 25,
+   "price": 3000,
+   "notes": "Rent for a day, or own."
   }
  ],
  "gearTiers": [

@@ -58,7 +58,7 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - Stack limit: level + 3, for players and creatures.
 - Frozen: 3+ stacks = Chilled (no Defensive; Quick only as Standard). More stacks than the stack limit = frozen solid (no actions).
 - Paralysis: -1 Strength and Agility per stack; more stacks than the stack limit = paralyzed (no actions).
-- Calm, Anger, Fear: more stacks than half the stack limit forces a Knowledge check against 1D10 + stacks (calmed, enraged, or terrified for a phase).
+- Calm, Anger, Fear: more stacks than half the stack limit forces a Knowledge check against 1D10 + stacks (calmed: no offensive action; enraged: attacks whatever is closest; terrified: flees; for a phase).
 - Recovery: D4 on the entity's turn. Needs 4 after a new stack, dropping by 1 each phase to a minimum of 2. A 1 never recovers. Damaging stacks lose 3 or half (whichever is more); other stacks lose half.
 
 ## Dying

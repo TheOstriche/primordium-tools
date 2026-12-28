@@ -262,6 +262,12 @@ function tablesHTML(T) {
   ${sec('Potions and consumables')}
   ${table(['Item', 'Effect', 'Marks'], Items.DATA.consumables.map(({ name: n, effect: e, price: m }) => `<tr><td><b>${esc(n)}</b></td><td data-ctx="${esc(n)}">${linkDice(e)}</td><td class="n">${m}</td></tr>`))}
 
+  ${sec('Kits and workshops')}
+  ${table(['Item', 'Effect', 'Marks'], [
+    ...Items.DATA.other.map(o => [o.name, o.notes, o.price]),
+    ...Items.DATA.workshops.map(w => [w.name, w.notes, `${w.perDay} per day / ${w.price.toLocaleString()}`]),
+  ].map(([n, e, m]) => `<tr><td><b>${esc(n)}</b></td><td>${esc(e)}</td><td class="n">${m}</td></tr>`))}
+
   ${sec('Enchantments')}
   ${table(['Name', 'Slot', 'Effect'], T.enchantments.map(([n, s, t, e]) => `<tr><td><b>${esc(n)}</b><br><span class="muted">${t}</span></td><td>${esc(s)}</td><td data-ctx="${esc(n)}">${linkDice(e)}</td></tr>`))}
 

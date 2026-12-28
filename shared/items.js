@@ -4,7 +4,7 @@
 // A shop item:   { id, kind, base, tier, material, name, price, qty, notes }
 //   kind 'gear'        base is a gear name (Sword, Light armor, Arrows); tier and material set its price and Condition
 //   kind 'consumable'  base is a consumable name (Healing Potion)
-//   kind 'other'       base is another listed item (Soul shard, Soul vessel)
+//   kind 'other'       base is another listed item (Soul shard, Soul vessel, Lockpicks)
 //   kind 'custom'      anything else: name, price, and notes are all the GM's; category optionally makes it a weapon or armor
 (function (root) {
   const D = root.PRIMORDIUM_ITEMS;
