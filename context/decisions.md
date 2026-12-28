@@ -351,3 +351,11 @@
 - Why: The owner said the Google Drive data is good to pull in, so that this project holds the full source of truth. That the guides win is Claude's reading, because they are four years newer.
 - Alternatives considered: leaving the documents in Drive as unconfirmed background.
 - Resolves: Q-031
+
+## D-045: Mocking Strikes and Dread Presence stay as they are
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: Both keep comparing the creature's level with the user's level. On the power scale of D-037 they now affect most Standards and Elites built for the party's level, and a few Bosses.
+- Why: The owner, after seeing how many creatures each option affects: both are fine as is.
+- Alternatives considered: only enemies below half the user's level (Claude's recommendation); only creatures built for a weaker party.
+- Resolves: Q-028

@@ -235,7 +235,7 @@
 ### Q-028: What should Mocking Strikes and Dread Presence compare, now that creature levels are power?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: high
-- Status: open
+- Status: resolved (D-045)
 - Notes: Mocking Strikes (Sword Base Tier 3) works on "targets below the user's level", and Dread Presence (Speech, Intimidator Tier 4) on "enemies of a lower level than the user". D-037 lowered most creature levels but not player levels, and neither text is in `docs/guide-changes.md`. For a player at the party level a creature was built for, they used to affect none of the 165 creatures; they now affect 13 of 26 Minions, 61 of 65 Standards, 52 of 57 Elites and 5 of 17 Bosses. One possible fix is to compare with the party level the creature was built for. Nothing is applied. The owner is unsure and wants to come back to it once the context is set up (2026-12-28).
 
 ### Q-029: What does an empty soul vessel cost, and should the apps have the other kits?
@@ -260,7 +260,7 @@
 - Raised: 2026-12-28 · Session: S-005
 - Priority: low
 - Status: open
-- Notes: The Game Guide's Kits and Workshops table lists a Field Crafting Kit (30 marks), Trap Kit (25), Lockpicks (10), Forge (10 per day, 1,500 to own) and Enchanting Circle (25 per day, 3,000 to own). The Codex table and adding the three kits to a shop by hand are in pull request 2. Still open: which shop types should stock them automatically.
+- Notes: The Game Guide's Kits and Workshops table lists a Field Crafting Kit (30 marks), Trap Kit (25), Lockpicks (10), Forge (10 per day, 1,500 to own) and Enchanting Circle (25 per day, 3,000 to own). The Codex table and adding the three kits to a shop by hand are in the apps. Still open: which shop types should stock them automatically.
 
 ### Q-033: Where should lore that only the GM may know be kept?
 - Raised: 2026-12-28 · Session: S-005

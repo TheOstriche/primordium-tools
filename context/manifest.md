@@ -9,8 +9,8 @@ Read this file first. The files listed here are the current versions. Ignore any
 | Group | File | Version | Updated | Kind |
 |---|---|---|---|---|
 | charter | charter_v4.md | 4 | 2026-12-28 | snapshot |
-| state | state_v12.md | 12 | 2026-12-28 | snapshot |
-| plan | plan_v7.md | 7 | 2026-12-28 | snapshot |
+| state | state_v13.md | 13 | 2026-12-28 | snapshot |
+| plan | plan_v8.md | 8 | 2026-12-28 | snapshot |
 | knowledge | knowledge_v5.md | 5 | 2026-12-28 | snapshot |
 | decisions | decisions.md | - | 2026-12-28 | append |
 | questions | questions.md | - | 2026-12-28 | append |
