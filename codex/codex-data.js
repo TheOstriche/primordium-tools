@@ -4,6 +4,38 @@
 // prices, Condition, and consumables in ../shared/items-data.js. Edit game text here only to match the guides.
 window.CODEX_DATA = {
  "creatureFamilies": {
+  "Boars": {
+   "group": "Beasts",
+   "flavor": "Bulky wild pigs with sharp tusks that are extremely territorial."
+  },
+  "Insectoids": {
+   "group": "Beasts",
+   "flavor": "Various oversized creatures with bug-like exoskeletons."
+  },
+  "Slimes": {
+   "group": "Monsters",
+   "flavor": "Masses of slime that travel slowly with no brain but a simple purpose to feed and grow. They can not be killed in a traditional sense but are rather destroyed through their weaknesses."
+  },
+  "Mimics": {
+   "group": "Monsters",
+   "flavor": "Parasites that meld themselves to items. They bond with the item thoroughly and can only be destroyed through the destruction of that item. They often meld to common items and lie in wait, sometimes for centuries."
+  },
+  "Eldren": {
+   "group": "Monsters",
+   "flavor": "Short humanoid creatures that resemble goblins with nasty temperaments and extremely high levels of greed. They are territorial and solitary, often living in small hovels and going out at night to steal from travelers or small towns."
+  },
+  "Oglenesh": {
+   "group": "Monsters",
+   "flavor": "Large bipedal monsters with scaly skin, low hanging arms, and hunched spike covered backs. These spikes are packed with poison and are often torn free for use against prey. They are barbaric to face, though luckily solitary."
+  },
+  "Citizens": {
+   "group": "Humanoids",
+   "flavor": "The common people adventurers will see in civilized areas as they travel."
+  },
+  "Military": {
+   "group": "Humanoids",
+   "flavor": "Structured soldiers with diverse rank and purpose."
+  },
   "Wolves": {
    "group": "Beasts",
    "flavor": "Wolves are a very common enemy in Primordium. They are thick furred pack hunting canines known for prowling at night. Opportunistic, curious, and powerful, wolves can present a variety of situations for adventurers to overcome. One is no trouble, but extremely dangerous in packs."

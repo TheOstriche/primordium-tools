@@ -476,6 +476,10 @@ window.PRIMORDIUM_GUIDE = {
      "5M plus Speed, minimum 2M. Or make a Speed roll (D10 plus Speed) and move exactly what you roll, same 2M minimum."
     ],
     [
+     "Movement reactions",
+     "Effects that trigger when someone moves near you (such as Dangerous Reach) are reactions. Some perks let a character move without triggering them."
+    ],
+    [
      "Charge",
      "Move at least 4M in a straight line toward a target, then attack it the same turn."
     ],
@@ -665,7 +669,11 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Calm, Anger, Fear",
-     "More of one than half its stack limit: Knowledge check against 1D10 + those stacks or be calmed, enraged, or terrified for a phase."
+     "More of one than half its stack limit: Knowledge check against 1D10 + those stacks or be calmed (no offensive action), enraged (attacks whatever is closest), or terrified (flees) for a phase."
+    ],
+    [
+     "Overcharge, Rage, Fury",
+     "Personal resources built and spent by Shock, the One Handed Axe, and the Battle Axe. They are not stacks: no recovery rolls, unaffected by stack clearing, and reset at the end of combat."
     ],
     [
      "Recovery",
@@ -690,6 +698,41 @@ window.PRIMORDIUM_GUIDE = {
     [
      "Immobilized",
      "Can not move."
+    ]
+   ]
+  },
+  {
+   "id": "keywords",
+   "title": "Ability Keywords",
+   "group": "Combat",
+   "entries": [
+    [
+     "Melee range",
+     "Within the weapon's reach of the user."
+    ],
+    [
+     "Armor penetration (AP)",
+     "Armor directly ignored when the ability is used on a target. If a target has 5 armor and an ability has 4AP, only 1 point of damage is mitigated by the armor per strike."
+    ],
+    [
+     "Accuracy",
+     "The chance a ranged attack hits. A D10 or D20 is rolled for accuracy before the attack damage is rolled."
+    ],
+    [
+     "Ward",
+     "A barrier with its own HP that absorbs damage before it reaches its target."
+    ],
+    [
+     "Temporary HP",
+     "Absorbs damage first. It does not stack (take the higher amount) and lasts until a rest unless stated otherwise."
+    ],
+    [
+     "Deflect",
+     "Prevent an attack or an amount of damage by redirecting it. Differs from Reflect by being uncontrolled."
+    ],
+    [
+     "Reflect",
+     "Prevent an attack or an amount of damage by redirecting it back at the entity that used the ability."
     ]
    ]
   },
@@ -772,6 +815,10 @@ window.PRIMORDIUM_GUIDE = {
      "Half speed. Agility or Strength check, harder on a sheer surface than a rough one; failure means a fall."
     ],
     [
+     "Flight",
+     "Flyers move in any direction at their normal movement or a stated flight speed. If flight ends in midair, the falling rule applies."
+    ],
+    [
      "Difficult terrain",
      "Costs double movement."
     ],
@@ -781,7 +828,7 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Traps",
-     "Snare: Agility contest or be held until a Strength check frees you. Spike: D10 ignoring armor. Spot or disarm: Perception or Agility check, harder the better the trapper is at Roguery."
+     "Snare: Agility contest or be held until a Strength check frees you. Alarm: alerts the trapper. Spike: D10 ignoring armor. Spot or disarm: Perception or Agility check, harder the better the trapper is at Roguery."
     ],
     [
      "Tracking",
@@ -794,6 +841,10 @@ window.PRIMORDIUM_GUIDE = {
     [
      "Languages",
      "Everyone speaks Common plus their race's language."
+    ],
+    [
+     "Overlapping effects",
+     "Identical effects do not stack."
     ]
    ]
   },
