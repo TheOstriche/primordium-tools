@@ -8,12 +8,12 @@ Read this file first. The files listed here are the current versions. Ignore any
 
 | Group | File | Version | Updated | Kind |
 |---|---|---|---|---|
-| charter | charter_v3.md | 3 | 2026-12-28 | snapshot |
-| state | state_v11.md | 11 | 2026-12-28 | snapshot |
-| plan | plan_v6.md | 6 | 2026-12-28 | snapshot |
-| knowledge | knowledge_v4.md | 4 | 2026-12-28 | snapshot |
+| charter | charter_v4.md | 4 | 2026-12-28 | snapshot |
+| state | state_v12.md | 12 | 2026-12-28 | snapshot |
+| plan | plan_v7.md | 7 | 2026-12-28 | snapshot |
+| knowledge | knowledge_v5.md | 5 | 2026-12-28 | snapshot |
 | decisions | decisions.md | - | 2026-12-28 | append |
 | questions | questions.md | - | 2026-12-28 | append |
 | work-products | work-products.md | - | 2026-12-28 | append |
 | session-log | session-log.md | - | 2026-12-28 | append |
-| modules/style-voice | modules/style-voice_v1.md | 1 | 2026-12-28 | snapshot |
+| modules/style-voice | modules/style-voice_v2.md | 2 | 2026-12-28 | snapshot |

@@ -85,7 +85,7 @@
 - Type: document
 - Location: `docs/guide-changes.md`
 - Current version: 2026-12-27
-- Status: done (everything in it is in the guides; the owner confirms, A-012)
+- Status: done (everything in it is in the guides)
 - Notes: Every game text that differs from the guides as of 2026-11-13, old beside new, in the order of the Game Guide, Skill Guide, NPC Guide and Game Master's Guide.
 - History:
   - 2026-12-26 S-003: created from the data itself.
@@ -110,3 +110,21 @@
 - Notes: The full rules as players and the GM read them. A second NPC Guide with 97 creatures is out of date (D-041).
 - History:
   - 2026-12-28 S-005: registered. Checked against the apps' data: every listed change is in, and all 165 creatures agree on level, role, tactics, HP, armor, XP, size and ability texts.
+
+## W-012: Lore files
+- Type: document
+- Location: `lore/`
+- Current version: 1 (2026-12-28)
+- Status: done (maintained)
+- Notes: The owner's lore from Google Docs, in their words.
+- History:
+  - 2026-12-28 S-005: created from four documents (D-044).
+
+## W-013: Night review
+- Type: document
+- Location: `docs/night-review-2026-12-27.md`
+- Current version: 2026-12-27, status table of 2026-12-28
+- Status: in progress (the owner is working through it)
+- Notes: Claude's review of the game and tools, with the status of each item at the top.
+- History:
+  - 2026-12-28 S-005: added to the repository; it was only on the owner's computer.

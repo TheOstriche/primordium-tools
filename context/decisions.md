@@ -335,3 +335,19 @@
 - Why: The plan set it aside until lore writing moved into this project, which D-039 does.
 - Alternatives considered: none recorded.
 - Resolves: none
+
+## D-043: GM-only lore is kept in this public repository
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: Lore that only the GM may know is written into the repository like everything else, in `lore/`. Players could read it there.
+- Why: The owner's choice, made knowing that anyone can read the repository. It keeps everything in one place.
+- Alternatives considered: the owner's private Google Docs (Claude's recommendation); a second, private repository.
+- Resolves: Q-033
+
+## D-044: The lore in the owner's Google Drive is brought in, and the 2.0 guides win over it
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: The newest version of each lore document is in `lore/` in the owner's words (gods, lands, half-races, creation poem). Where it disagrees with the 2.0 guides or the game data, the newer guides and data win until the owner says otherwise; the differences are in Q-034.
+- Why: The owner said the Google Drive data is good to pull in, so that this project holds the full source of truth. That the guides win is Claude's reading, because they are four years newer.
+- Alternatives considered: leaving the documents in Drive as unconfirmed background.
+- Resolves: Q-031

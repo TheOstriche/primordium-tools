@@ -12,6 +12,8 @@ Four static web apps for the Primordium 2.0 tabletop RPG, published together wit
 | `map/` | the GM (worldbuilding) | laptop, opens from a double-clicked file | The world map: a detailed, zoomable drawing of the map data, and the editor for building it out. |
 | `index.html` | | | The front page linking all four. |
 
+Beside the apps: `lore/` holds the world's lore in the owner's words, `docs/` the guide changes and the night review, and `context/` the project's memory (start with `context/manifest.md`). No app loads any of them.
+
 ## Shared code (`shared/`)
 
 Everything more than one app needs lives here, once. Each file sets one global (no modules, so the GM tool can open from `file://`). Files marked *Node* also load in the tests.
