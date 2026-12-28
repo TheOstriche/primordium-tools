@@ -1,5 +1,10 @@
 # Decision Log
 
+## Replaced decisions, shortened
+Full entries: `archive/decisions_through_D-046.md`.
+- D-006 (before 2026-11-11): The owner commits; Claude never does. Superseded by D-038, and in effect again through D-046.
+- D-038 (2026-12-28): Claude's changes reach the repository as pull requests the owner merges. Resolved Q-026. Superseded by D-046.
+
 ## D-001: Adopted the project-facilitator context structure
 - Date: 2026-12-08 · Session: S-001
 - Status: active
@@ -38,14 +43,6 @@
 - Decision: Don't invent or reword rules; when a rule is unclear, ask. Never invent names or lore for the map. Rules and lore are settled in the Claude project and arrive as handoff answers.
 - Why: The owner is the game's designer; the guides are the source of truth. (source: root `CLAUDE.md`, `map/CLAUDE.md`, `exports/handoff/README.md`)
 - Alternatives considered: none recorded.
-- Resolves: none
-
-## D-006: The owner commits; Claude never does
-- Date: before 2026-11-11 (imported) · Session: S-001
-- Status: superseded by D-038
-- Decision: The owner commits and pushes with GitHub Desktop. Claude leaves every change uncommitted, including context checkpoints.
-- Why: The owner reviews each change in GitHub Desktop before it goes live. (source: root `CLAUDE.md`, owner's standing instruction)
-- Alternatives considered: Committing at each context checkpoint, as the facilitator skill does by default (rejected for this project).
 - Resolves: none
 
 ## D-007: GM combat screen principles
@@ -296,14 +293,6 @@
 - Alternatives considered: the same scale uncondensed (1 to 123); dividing by 3, 4 or 6; keeping levels and giving Bosses extra shards.
 - Resolves: Q-025, and the Boss part of Q-024
 
-## D-038: Claude's changes reach the repository as pull requests the owner merges
-- Date: 2026-12-28 · Session: S-005
-- Status: active
-- Decision: Claude puts each change on its own branch and opens a pull request. The owner reviews and merges it. Nothing goes to the main branch, and so to the live site, before that. Context checkpoints travel the same way.
-- Why: The project moved into Claude Code on the web, where Claude works on its own copy, so uncommitted changes never reach the owner's computer. A pull request keeps the owner's review step.
-- Alternatives considered: committing straight to the main branch (no review before the site changes); handing over files for the owner to commit with GitHub Desktop.
-- Resolves: Q-026, and replaces D-006
-
 ## D-039: Rules and lore are worked out in this project, the single source of truth
 - Date: 2026-12-28 · Session: S-005
 - Status: active
@@ -359,3 +348,11 @@
 - Why: The owner, after seeing how many creatures each option affects: both are fine as is.
 - Alternatives considered: only enemies below half the user's level (Claude's recommendation); only creatures built for a weaker party.
 - Resolves: Q-028
+
+## D-046: The owner commits every change with GitHub Desktop again
+- Date: 2026-12-28 · Session: S-006
+- Status: active
+- Decision: Claude writes changes, context checkpoints included, into the owner's local copy of the repository and leaves them uncommitted. The owner reviews, commits and pushes them with GitHub Desktop. Claude makes no commits, pushes, branches or pull requests. Before writing, Claude checks that the local copy matches the main branch and that nothing uncommitted would be overwritten.
+- Why: The owner prefers how it worked before the move: changes facilitated by the owner through GitHub Desktop. Claude can now reach the owner's local folder from the web project, which was the obstacle behind D-038.
+- Alternatives considered: pull requests merged on GitHub (D-038, used for pull requests 1 to 3).
+- Resolves: none; replaces D-038

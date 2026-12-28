@@ -1,16 +1,16 @@
 # Context Manifest
 
 Project: Primordium Tools
-Git: on (Claude opens pull requests; the owner reviews and merges them)
-Last session: S-005 · 2026-12-28
+Git: on (Claude leaves changes uncommitted; the owner reviews, commits and pushes them with GitHub Desktop)
+Last session: S-006 · 2026-12-28
 
 Read this file first. The files listed here are the current versions. Ignore any other version of a file, and never read context/archive/ unless asked about history.
 
 | Group | File | Version | Updated | Kind |
 |---|---|---|---|---|
-| charter | charter_v4.md | 4 | 2026-12-28 | snapshot |
-| state | state_v13.md | 13 | 2026-12-28 | snapshot |
-| plan | plan_v8.md | 8 | 2026-12-28 | snapshot |
+| charter | charter_v5.md | 5 | 2026-12-28 | snapshot |
+| state | state_v14.md | 14 | 2026-12-28 | snapshot |
+| plan | plan_v9.md | 9 | 2026-12-28 | snapshot |
 | knowledge | knowledge_v5.md | 5 | 2026-12-28 | snapshot |
 | decisions | decisions.md | - | 2026-12-28 | append |
 | questions | questions.md | - | 2026-12-28 | append |

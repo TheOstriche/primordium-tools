@@ -35,3 +35,9 @@
 - Decisions: D-038 to D-045 added (pull requests; rules and lore worked out here; soul vessel 100 marks; the 165-creature NPC Guide; style-voice module; GM-only lore in the repository; lore from Drive; Mocking Strikes and Dread Presence unchanged). D-006 superseded.
 - Questions: Q-026 to Q-034 and A-012 added; Q-026 to Q-031 and Q-033 resolved, A-012 confirmed.
 - Files changed: `CLAUDE.md`, `ARCHITECTURE.md`, `map/CLAUDE.md`, `tools/pack-claude-project.js` (removed); `lore/` (new), `docs/night-review-2026-12-27.md` (new); context: charter v2 to v4, plan v5 to v8, knowledge v4 and v5, state v11 to v13, modules/style-voice v1 (new) and v2, decisions, questions, work-products, session-log, manifest; `claude-ai-instructions.md` archived.
+
+## S-006 · 2026-12-28 · Back to GitHub Desktop
+- Summary: The owner went back to reviewing, committing and pushing changes with GitHub Desktop instead of merging pull requests. The instructions and context files now say so. The two replaced entries in the decision log (D-006, D-038) were shortened, with the full log kept in the archive. No app, rule or lore was changed.
+- Decisions: D-046 added; D-038 superseded.
+- Questions: none added; Q-026's status now points to D-046.
+- Files changed: `CLAUDE.md`, `README.md`; context: charter v5, plan v9, state v14, decisions (compacted), `archive/decisions_through_D-046.md` (new), questions, session-log, manifest.

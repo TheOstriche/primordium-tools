@@ -223,7 +223,7 @@
 ### Q-026: How should changes reach the repository from the web project?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: high
-- Status: resolved (D-038)
+- Status: resolved (D-038, since replaced by D-046)
 - Notes: D-006 and the charter say Claude never commits and the owner commits with GitHub Desktop. In the web project Claude works on its own copy, so uncommitted changes never reach the owner's computer. Claude recommends a branch and a pull request for each change, which the owner reviews and merges; nothing goes live before the merge. Answering this changes a charter constraint.
 
 ### Q-027: Where are rules and lore worked out from now on?
