@@ -29,3 +29,9 @@
 - Decisions: D-034 to D-037 added.
 - Questions: Q-024 added (one part open), Q-025 added and resolved.
 - Files changed: `shared/` (npc-data, primordium-data, guide-data, items-data, items, core), `gm/` (rules, encounter, creatures, reference, store, combat-engine, scaling, docs, tests), `sheet/js/`, `codex/js/views.js`, `tools/`, `docs/guide-changes.md`, `docs/guide-update-brief.md`; context: state v10, decisions, questions, session-log.
+
+## S-005 · 2026-12-28 · Move to the web project
+- Summary: The owner moved the project into Claude Code on the web and handed over the context files and data exports. Checked them against the repository (identical to commit 799da79; tests pass) and against the owner's four written guides in Google Drive, which another session was updating at the time. No app, rule or guide was changed.
+- Decisions: D-038 added (pull requests; replaces D-006).
+- Questions: Q-026 to Q-030 added; Q-026 resolved.
+- Files changed: `CLAUDE.md`; context: charter v2, plan v5, state v11, decisions, questions, session-log, manifest.

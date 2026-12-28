@@ -295,3 +295,11 @@
 - Why: The owner: level was meant as one clean number for power, and soul shards follow it. Condensing keeps the level limits in abilities small and loses no accuracy.
 - Alternatives considered: the same scale uncondensed (1 to 123); dividing by 3, 4 or 6; keeping levels and giving Bosses extra shards.
 - Resolves: Q-025, and the Boss part of Q-024
+
+## D-038: Claude's changes reach the repository as pull requests the owner merges
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: Claude puts each change on its own branch and opens a pull request. The owner reviews and merges it. Nothing goes to the main branch, and so to the live site, before that. Context checkpoints travel the same way.
+- Why: The project moved into Claude Code on the web, where Claude works on its own copy, so uncommitted changes never reach the owner's computer. A pull request keeps the owner's review step.
+- Alternatives considered: committing straight to the main branch (no review before the site changes); handing over files for the owner to commit with GitHub Desktop.
+- Resolves: Q-026, and replaces D-006

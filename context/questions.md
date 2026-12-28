@@ -219,3 +219,33 @@
 - Risk if wrong: low
 - Status: unverified
 - How to verify: Claude on claude.ai asks the owner before updating the guides (`docs/guide-update-brief.md`), or the owner reads the "Now" lines in `docs/guide-changes.md`. Claude's readings: damage from speed rolls (Charging Impalement, Piercing Lance, Heaven's Fall), Momentum, Ambusher and Executioner's Chop are temporary Damage bonuses, so they are never multiplied; Sundering Hammerfall's doubled Strength counts twice inside the Damage bonus, so it is multiplied by rarity; Soul Tear gains no Damage bonus, as its old text said; "Rolls of 18+ are doubled" and similar lines (Superheated Firebolt, Beam of Incineration) mean the dice only.
+
+### Q-026: How should changes reach the repository from the web project?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: resolved (D-038)
+- Notes: D-006 and the charter say Claude never commits and the owner commits with GitHub Desktop. In the web project Claude works on its own copy, so uncommitted changes never reach the owner's computer. Claude recommends a branch and a pull request for each change, which the owner reviews and merges; nothing goes live before the merge. Answering this changes a charter constraint.
+
+### Q-027: Where are rules and lore worked out from now on?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: open
+- Notes: The charter keeps lore and rules in a separate claude.ai Project, in step through handoff files. The owner said the project is moving into the web project. If rules and lore move too, the handoff round trip (`exports/handoff/`, `tools/pack-claude-project.js`) is no longer needed for daily work, and the charter changes.
+
+### Q-028: What should Mocking Strikes and Dread Presence compare, now that creature levels are power?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: open
+- Notes: Mocking Strikes (Sword Base Tier 3) works on "targets below the user's level", and Dread Presence (Speech, Intimidator Tier 4) on "enemies of a lower level than the user". D-037 lowered most creature levels but not player levels, and neither text is in `docs/guide-changes.md`. For a player at the party level a creature was built for, they used to affect none of the 165 creatures; they now affect 13 of 26 Minions, 61 of 65 Standards, 52 of 57 Elites and 5 of 17 Bosses. One possible fix is to compare with the party level the creature was built for. Nothing is applied.
+
+### Q-029: What does an empty soul vessel cost, and should the apps have the other kits?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: medium
+- Status: open
+- Notes: D-036 says about 100 marks. On 2026-12-28 the Game Guide's soul shard text said 100, but its Kits and Workshops table still said 50. The same table lists a Field Crafting Kit, Trap Kit, Lockpicks, Forge and Enchanting Circle, which are not in `shared/items-data.js`, so shops can not sell them.
+
+### Q-030: Which NPC Guide is the main one?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: medium
+- Status: open
+- Notes: The owner's Drive has "Primordium_NPC_Guide_2_0" with 97 creatures and "Primordium_NPC_Guide_2_0 (with 68 expansion creatures)" with all 165 the apps use. The 68 are the 17 families from Outlaws to Elementals of the Dahn.

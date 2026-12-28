@@ -23,7 +23,7 @@ This project is facilitated with the **project-facilitator** skill. Use that ski
 - Register anything created in `context/work-products.md`.
 - If work drifts outside the charter's scope, say so and ask whether it's a detour or a charter change. The charter changes only with the owner's explicit approval.
 
-**Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Never commit: leave `context/` and `CLAUDE.md` changes for the owner to commit with GitHub Desktop.
+**Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Put the changes on a branch and open a pull request for the owner to merge.
 
 ## Existing project instructions
 
@@ -47,4 +47,4 @@ One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) hol
 - Game text comes from the owner's guides: don't invent or reword rules. When a rule is unclear, ask.
 - Run `node tools/test.js` after every change (it also checks that every script parses and every page loads real files).
 - Outside input is never trusted: shop links (`PrimordiumItems.decodeShop`), imported backups (`adopt()` in `sheet/js/store.js`, `shaped()` in `gm/js/store.js`), map files and pasted map changes (`PrimordiumMap.shaped()`). Validate at that boundary, escape with `esc()` in HTML strings, and keep the phone apps free of inline scripts and handlers (their security policy blocks them).
-- The owner commits and pushes with GitHub Desktop. Git for Windows is at `C:\Program Files\Git\cmd\git.exe`.
+- Every change goes on its own branch and into a pull request, which the owner reviews and merges (D-038). Never merge it, and never commit to the main branch. The owner's own changes go through GitHub Desktop. Git for Windows is at `C:\Program Files\Git\cmd\git.exe`.
