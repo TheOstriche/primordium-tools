@@ -3,7 +3,7 @@
 A laptop web app with one job: **building out and improving the Primordium world map at high detail and scale**. It draws the map from data and edits that data. Notes for the owner in `README.md`; how it fits with the other apps in `../ARCHITECTURE.md`; the owner's notes and open world decisions in `docs/map-notes.md`.
 
 ## Rules for working here
-- **Never invent names or lore.** Settlements stay unnamed until the owner names them. Region names, realm borders, and landform explanations come from the owner through the Claude project (as handoff answers; see `../exports/handoff/map.md`, written by `node tools/export-handoffs.js`). Until the owner decides the open world decisions in `docs/map-notes.md`, keep the map as it is and build the tools that make the fixes easy.
+- **Never invent names or lore.** Settlements stay unnamed until the owner names them. Region names, realm borders, and landform explanations come from the owner, worked out in this project and recorded in `../context/decisions.md` ("the Claude project" in older notes means this project). The data format is in `../exports/handoff/map.md`, written by `node tools/export-handoffs.js`. Until the owner decides the open world decisions in `docs/map-notes.md`, keep the map as it is and build the tools that make the fixes easy.
 - **The map is one data file:** `../shared/map/primordium-map.json`. `../shared/map/map-data.js` is generated from it (the app's Save, or `node tools/build-map.js`); never edit it by hand. `node tools/build-map.js --apply changes.json` applies a handoff answer.
 - **The rules of the data live in `../shared/map/map-model.js`** (`PrimordiumMap`), with no screen code, and are tested by `tools/test-map.js`: the format (`KINDS`, `TYPES`), the gate for outside data (`shaped`), the checks (`check`), what is under a point (`hit`), comparing and patching (`diff`, `patch`), and the file text (`serialize`, `dataFile`). Put new data rules there with a test, not in the app.
 - **Stored data stays plain; detail is generated when drawing** (`js/draw.js`), seeded from each feature's id so it never shifts. Don't store generated detail (tree positions, peak shapes) in the map.
@@ -30,7 +30,7 @@ Built: the renderer with painted, blended terrain and zoom-dependent detail; the
 
 The map itself: 1 map unit is 1 mile. Rivers, roads, paths, villages, streams and small lakes were laid out by rule and by one-off scripts on the owner's requests; `docs/map-notes.md` records each change and which parts are first guesses.
 
-Terrain types the map can draw but does not use yet (the owner or the Claude project decides where, if anywhere): savanna, farmland, jungle, badlands, snow, swamp, tundra, grass.
+Terrain types the map can draw but does not use yet (the owner decides where, if anywhere): savanna, farmland, jungle, badlands, snow, swamp, tundra, grass.
 
 Not built yet (the owner sets the order): travel times, regional and local maps linked from the world map, an elevation layer with river-runs-downhill checks, wind and rain-shadow overlays, region tags tied to NPC families, and using the map inside the GM tool and Codex.
 

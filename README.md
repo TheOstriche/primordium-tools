@@ -21,13 +21,13 @@ Every app follows your device's light or dark setting. The round button at the t
 - Skills, races, and traits: `shared/primordium-data.js`. Creatures: `shared/npc-data.js`.
 - Rule tables (rarities, the D20 tactics table, cooldowns, XP, stacks, movement): `shared/core.js`.
 - Guide text (rules sections, race lore, skill summaries, trait sections, starting wealth and equipment): `shared/guide-data.js`. Codex-only tables and creature family notes: `codex/codex-data.js`.
-- What still has to change in the written guides, old text beside new: `docs/guide-changes.md`. How to do it: `docs/guide-update-brief.md`. `node tools/pack-claude-project.js` collects everything the claude.ai Project needs into `exports/claude-ai/`.
+- What changed in the written guides, old text beside new: `docs/guide-changes.md` (all of it was in the guides on 2026-12-28). How such an update is done: `docs/guide-update-brief.md`.
 - Every tool leads back to the front page from the ⋯ menu in its corner (`shared/tools-menu.js`).
 - The questions new players answer, and what each answer suggests: `sheet/creation-data.js`.
 
 Edit once and every app picks it up. Then run `node tools/stamp-offline.js`: it raises the version in `sheet/sw.js` and `codex/sw.js` where needed, so installed phones download the new files.
 
-To change the data with Claude, run `node tools/export-handoffs.js`. It writes `exports/handoff/`: one file each for creatures, skills, races and traits, the shared rule tables, items, the world map, the Codex's rules text, and the GM tool's rulings and scaling. Each holds the current data, its exact format and rules, and how Claude Code brings a change in. Put those files in your Claude project; paste Claude's answers into Claude Code; then run the export again and refresh the project.
+To change a rule, the lore or the data, ask Claude in the Primordium project in Claude Code: the decision is recorded in `context/`, applied to the data and the apps, and opened as a pull request to review and merge. For the exact format of any data, run `node tools/export-handoffs.js`. It writes `exports/handoff/`: one file each for creatures, skills, races and traits, the shared rule tables, items, the world map, the Codex's rules text, and the GM tool's rulings and scaling. Each holds the current data, its exact format and rules, and how Claude Code brings a change in.
 
 ## The world map
 

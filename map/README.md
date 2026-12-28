@@ -53,6 +53,8 @@ After that first time, Save just saves. If the file in the folder has changed si
 
 ## Working with the Claude project
 
+The Claude project is the Primordium project in Claude Code, where the world is worked out.
+
 - **To tell Claude what you changed:** **⋯ → Copy changes for the Claude project** copies only what is different. Or run `node tools/export-handoffs.js` and give it the new `exports/handoff/map.md`, which holds the whole map.
 - **To bring Claude's changes in:** **⋯ → Apply changes from the Claude project**, paste, and press Apply. Look at the result, then Save. Undo takes it back.
 

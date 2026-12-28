@@ -229,23 +229,47 @@
 ### Q-027: Where are rules and lore worked out from now on?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: high
-- Status: open
+- Status: resolved (D-039)
 - Notes: The charter keeps lore and rules in a separate claude.ai Project, in step through handoff files. The owner said the project is moving into the web project. If rules and lore move too, the handoff round trip (`exports/handoff/`, `tools/pack-claude-project.js`) is no longer needed for daily work, and the charter changes.
 
 ### Q-028: What should Mocking Strikes and Dread Presence compare, now that creature levels are power?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: high
 - Status: open
-- Notes: Mocking Strikes (Sword Base Tier 3) works on "targets below the user's level", and Dread Presence (Speech, Intimidator Tier 4) on "enemies of a lower level than the user". D-037 lowered most creature levels but not player levels, and neither text is in `docs/guide-changes.md`. For a player at the party level a creature was built for, they used to affect none of the 165 creatures; they now affect 13 of 26 Minions, 61 of 65 Standards, 52 of 57 Elites and 5 of 17 Bosses. One possible fix is to compare with the party level the creature was built for. Nothing is applied.
+- Notes: Mocking Strikes (Sword Base Tier 3) works on "targets below the user's level", and Dread Presence (Speech, Intimidator Tier 4) on "enemies of a lower level than the user". D-037 lowered most creature levels but not player levels, and neither text is in `docs/guide-changes.md`. For a player at the party level a creature was built for, they used to affect none of the 165 creatures; they now affect 13 of 26 Minions, 61 of 65 Standards, 52 of 57 Elites and 5 of 17 Bosses. One possible fix is to compare with the party level the creature was built for. Nothing is applied. The owner is unsure and wants to come back to it once the context is set up (2026-12-28).
 
 ### Q-029: What does an empty soul vessel cost, and should the apps have the other kits?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: medium
-- Status: open
+- Status: resolved (D-040; the other kits moved to Q-032)
 - Notes: D-036 says about 100 marks. On 2026-12-28 the Game Guide's soul shard text said 100, but its Kits and Workshops table still said 50. The same table lists a Field Crafting Kit, Trap Kit, Lockpicks, Forge and Enchanting Circle, which are not in `shared/items-data.js`, so shops can not sell them.
 
 ### Q-030: Which NPC Guide is the main one?
 - Raised: 2026-12-28 · Session: S-005
 - Priority: medium
-- Status: open
+- Status: resolved (D-041)
 - Notes: The owner's Drive has "Primordium_NPC_Guide_2_0" with 97 creatures and "Primordium_NPC_Guide_2_0 (with 68 expansion creatures)" with all 165 the apps use. The 68 are the 17 families from Outlaws to Elementals of the Dahn.
+
+### Q-031: Which of the older lore documents are canon?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: open
+- Notes: The apps and guides hold little lore: race descriptions, creature family notes and map names. They name gods, artifacts and places (Avranahn's dagger, Eldrius's Greed Stone, a Dark Harvest) whose full descriptions are only in the owner's older Google Docs: "Nahn and Dahn" (several versions, the latest a GM version of 2022-09), "Lands of Primordium" (2022), "Primordium Races" (player and GM versions, 2022) and "Primordium Lore" (2021). None was in the handoff. Until the owner says which count, treat them as background, not canon.
+
+### Q-032: Should the apps sell the other kits and workshops?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: low
+- Status: open
+- Notes: The Game Guide's Kits and Workshops table lists a Field Crafting Kit (30 marks), Trap Kit (25), Lockpicks (10), Forge (10 per day, 1,500 to own) and Enchanting Circle (25 per day, 3,000 to own). They are not in `shared/items-data.js`, so shops can not stock them.
+
+### Q-033: Where should lore that only the GM may know be kept?
+- Raised: 2026-12-28 · Session: S-005
+- Priority: high
+- Status: open
+- Notes: This repository is public and its files are published with the site, so players can read anything in it, `context/` included. Until the owner decides, no GM-only lore is written into the repository; it stays in the owner's private Google Docs.
+
+### A-012: The guide updates of 2026-12-28 are finished
+- Raised: 2026-12-28 · Session: S-005
+- Risk if wrong: low
+- Status: unverified
+- How to verify: The owner confirms. The four guides were edited by another session until about 17:22 UTC and were unchanged at 17:37 UTC.

@@ -34,7 +34,7 @@
 
 ## D-005: Game text and lore come only from the owner
 - Date: before 2026-10-08 (imported) · Session: S-001
-- Status: active
+- Status: active (where rules and lore are settled: superseded by D-039)
 - Decision: Don't invent or reword rules; when a rule is unclear, ask. Never invent names or lore for the map. Rules and lore are settled in the Claude project and arrive as handoff answers.
 - Why: The owner is the game's designer; the guides are the source of truth. (source: root `CLAUDE.md`, `map/CLAUDE.md`, `exports/handoff/README.md`)
 - Alternatives considered: none recorded.
@@ -42,7 +42,7 @@
 
 ## D-006: The owner commits; Claude never does
 - Date: before 2026-11-11 (imported) · Session: S-001
-- Status: active
+- Status: superseded by D-038
 - Decision: The owner commits and pushes with GitHub Desktop. Claude leaves every change uncommitted, including context checkpoints.
 - Why: The owner reviews each change in GitHub Desktop before it goes live. (source: root `CLAUDE.md`, owner's standing instruction)
 - Alternatives considered: Committing at each context checkpoint, as the facilitator skill does by default (rejected for this project).
@@ -303,3 +303,35 @@
 - Why: The project moved into Claude Code on the web, where Claude works on its own copy, so uncommitted changes never reach the owner's computer. A pull request keeps the owner's review step.
 - Alternatives considered: committing straight to the main branch (no review before the site changes); handing over files for the owner to commit with GitHub Desktop.
 - Resolves: Q-026, and replaces D-006
+
+## D-039: Rules and lore are worked out in this project, the single source of truth
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: The "Primordium" project in Claude Code is where the owner works out rules and lore as well as the apps. The separate claude.ai Project is no longer a place where anything is settled, so nothing has to be carried between the two. Rules and lore still come only from the owner (the rest of D-005 stands). The package and instructions made for the claude.ai Project (W-008, W-010) are retired. `tools/export-handoffs.js` stays, because it documents every data format and the map app's change format.
+- Why: The owner: "I want rules and lore to be worked out here as a single project source of truth."
+- Alternatives considered: keeping rules and lore in the claude.ai Project, in step through handoff files (the setup until now).
+- Resolves: Q-027
+
+## D-040: An empty soul vessel costs 100 marks
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: 100 marks, holding 15 soul shards. The apps already say so, and so do both places in the Game Guide.
+- Why: The owner: 100 is better. It settles the "about 100" of D-036 and the 50 that was in the Game Guide's table.
+- Alternatives considered: 50 marks (the old price).
+- Resolves: Q-029
+
+## D-041: The NPC Guide with 165 creatures is the current one
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: "Primordium_NPC_Guide_2_0 (with 68 expansion creatures)" is the NPC Guide to work from. The copy with 97 creatures is not.
+- Why: The owner's answer. It holds every creature the apps use.
+- Alternatives considered: the copy with 97 creatures.
+- Resolves: Q-030
+
+## D-042: Added a style-voice module
+- Date: 2026-12-28 · Session: S-005
+- Status: active
+- Decision: `context/modules/style-voice_v1.md` holds how game text is written: exact names, wording rules, and what players are not told. It collects rules already recorded elsewhere and adds none.
+- Why: The plan set it aside until lore writing moved into this project, which D-039 does.
+- Alternatives considered: none recorded.
+- Resolves: none
