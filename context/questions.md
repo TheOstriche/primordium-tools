@@ -83,8 +83,14 @@
 ### Q-024: Night review items waiting on the owner
 - Raised: 2026-12-27 · Session: S-004
 - Priority: high
-- Status: open
-- Notes: The big item left: skills reach their last tier by level 6 or 7 while the enemy budget expects level 15 or 16 (B1); the owner will revisit it. When it changes, the encounter table and the creature levels must be worked out again, because both use the budget's reference players. Settled: Bosses and levels (D-037), Gravity Shift and falling (D-035), soul shards (D-036). The status of every other item is at the top of `docs/night-review-2026-12-27.md`.
+- Status: resolved (D-065 closed the last part: the encounter table and creature levels stay)
+- Notes: B1 is settled (D-047), and so are B6, B7 and D8 (D-048, D-049, D-051). Left for the owner to confirm: whether the encounter table and creature levels stay as they are. Worked out on 2026-12-30; nothing was changed. Claude recommends keeping both.
+  - Pace, in tiers of one skill (without a previous job), against the budget: level 5 has 5 against 3 (6 before the ruling), level 7 has 5 against 4 (was 8), level 10 has 6 against 5 (was 8), level 14 has 8 against 7 (was 8), and from level 15 they match.
+  - Damage a turn of such a specialist, against the budget: about 23% more at levels 5 and 6 (was 31 to 38%), 21 to 27% more at 7 and 8 (was 41%), about 6% more at 9 to 12 (was 10 to 17%), 0 to 5% more at 13 and 14, the same from 15. Levels 3 and 4 stay about 21% ahead, because base tiers have no minimum.
+  - Creature levels: if they were worked out again for a party of such specialists, 6 of 165 would drop by one (Acid Spider, Shattered Spider, Alpha Boar, Captain of the Guard, Bandit Lord, Rock Troll). The rest stay the same.
+  - Encounter table: only the row for party levels 5 to 8 would move. For four such specialists its 7 / 12 / 14 would become about 7.5 / 12.5 / 16.5, so fights there play a little easier than their label. A party that spreads its points is closer to the table as it is.
+  - Method: average basic attacks of the ten weapons under the Damage bonus, used to scale the workbook's own numbers, then the difficulty estimate (`gm/docs/scaling.md`, section 8) on 1,500 random fights per party level. Calculated, not playtested; the averages are estimates.
+  - Settled earlier: Bosses and levels (D-037), Gravity Shift and falling (D-035), soul shards (D-036). The status of every other item is at the top of `docs/night-review-2026-12-27.md`.
 
 ### Q-025: Which condensed level scale, and which new limits for the abilities that name a level?
 - Raised: 2026-12-27 · Session: S-004
@@ -211,7 +217,7 @@
 ### A-010: Details of the Damage bonus the owner has not ruled on
 - Raised: 2026-12-26 · Session: S-003
 - Risk if wrong: low
-- Status: unverified
+- Status: confirmed (D-050)
 - How to verify: The owner confirms: Defensive abilities count as reactions and get half; a failed strike can be given none of the bonus; the bonus is never below 0; it rounds down once at the end; the GM tool puts an NPC's whole share on its best strike.
 
 ### A-011: Wording choices made while bringing every text in line with the Damage bonus
@@ -279,3 +285,35 @@
 - Priority: medium
 - Status: open
 - Notes: Until decided, the guides win (D-044). (1) The realm: "Lands of Primordium" and the map say Aurau Imperian, the race documents and guides say The Imperial Expanse (Q-007). (2) Drune: the lore has rolling hills with small forests, the map has dry scrub inland (D-014). (3) The metal of Drune: Druinian in the lore, Druiniun in the guides. (4) The Scar's resources: Primordian Steel and Glass in the lore, PriSteel and PriGlass in the guides. (5) The Ashlands' resource is Magnion Glass in the lore; the guides have Pitch from the Ashlands, and the lore has Pitch from the Obsidian Coast. (6) Commetriun is "his" in the Kled text and "her" in the Nahn text. (7) Half-races are not in the 2.0 rules: are they still wanted? (8) The 2021 "Primordium Lore" note calls the Nahn of Madness Aushbreak and the Nahn of Art Sesaeteus; the later names Aubrekian and Sensaete are used here.
+
+### A-013: Details of fighting untrained or unarmed that the owner has not ruled on
+- Raised: 2026-12-30 · Session: S-007
+- Risk if wrong: low
+- Status: confirmed (D-065)
+- How to verify: The owner confirms Claude's readings of D-051: an unarmed strike is a Basic ability, like every Tier 0 basic attack, so its Damage bonus is not multiplied; bonuses "with all physical weapons" (Gladiator) do not count for it; an untrained bow or crossbow uses its Tier 0 accuracy and can be reloaded; off-hand attacks and blocking with a shield still need training. The wording of the new lines on path tiers, untrained weapons and the unarmed strike in `docs/guide-changes.md` is also Claude's.
+
+### A-014: Claude's readings and details in the rulings of S-008
+- Raised: 2026-12-30 · Session: S-008
+- Risk if wrong: low
+- Status: unverified
+- How to verify: The owner confirms or corrects each.
+  - Shown to the owner without objection: a second ward from the same caster replaces the first; stacks and effects from before a ward keep hurting the HP behind it; if damage gets through a breaking ward, that hit can add its stacks; held and pinned are the same, stop moving and dodging too, and the Strength contest costs no action; the hands list (Bow, Crossbow, Mace and Spear were guesses).
+  - Not shown before: a creature's armor uses the weapon tier in its stat block as its material tier; the bodies of clockwork, golems and the Gilded Thrall count like shell and can not be broken, while the Skeleton of Judgement's armor is worn; healing a downed character counts from 0 HP, so a potion always brings them back; being pushed or thrown out of melee range does not trigger the D6 strike; "revive outside combat" means downed, not dead; Held and Stunned are conditions Boss Resolve can end. The perk that lets a Warhammer be held in one hand is Heavy Grip (Juggernaut Path Tier 2).
+
+### Q-035: What does a creature add to the D6 strike when someone leaves its melee range?
+- Raised: 2026-12-30 · Session: S-008
+- Priority: high
+- Status: open
+- Notes: D-054 gives everyone one D6 strike with half the Damage bonus. Humanoids have a Damage bonus; the 113 other creatures have fixed damage instead. Claude's proposal: they add half the flat number of their basic attack, rounded down. It is already in every stat block, so nothing new is needed. Examples: Wolf +0, Dire Wolf +4, Ash Bear +7, Stone Golem +8, Titan of the Deep +7; the average is about +3. Until this is decided the GM rules say to roll the D6 alone.
+
+### Q-036: Which creatures are mindless?
+- Raised: 2026-12-30 · Session: S-008
+- Priority: medium
+- Status: open
+- Notes: D-059 leaves mindless creatures out of "entity with knowledge". Nothing is marked in the data until the owner agrees. Claude's proposal, 17 creatures: Green, Purple, Clear and Lava Slime; Chaff Husk, Strawman; Frost, Stone, Storm, Fire and Greed Golem; Steel Pick, Combat Steel Pick; Skeleton, Disassembled Skeleton; Unjoined Mimic; Primordial Wisp. Could go either way, and keep a mind unless the owner says otherwise: Clockwork Warrior, Berserker, Tank and Titan, Forge Lord, Drowned Sailor, Withered Reaper, Scarborn Colossus. Not proposed: elementals ("a simple will"), wraiths, Skeleton Warrior ("some fragment of a warrior soul"), Keeper of Steel (Knowledge 2). The Faceless Prophet, Shifting Thing, Laughing Maw and Heart of the Scar already say they are immune to Calm, Anger and Fear stacks.
+
+### Q-037: Do an enemy's weapon and shield have Condition too?
+- Raised: 2026-12-30 · Session: S-008
+- Priority: low
+- Status: open
+- Notes: D-053 covers worn armor only. Gladiator's Attack, Gladiator's Blow, Mocking Deflection and Guard Breaker (all Mace) also damage a target's weapon or shield. Claude's suggestion: the player rule, weapons 12 and shields 14, + 3 per tier. Not in the apps.

@@ -1,22 +1,34 @@
 # Night review of 27 December 2026: status and full text
 
-The review below is Claude's, read by the owner. This table says where each item stands on 2026-12-28; the text under it is unchanged. Nothing in the review is a rule until the owner decides it. When an item is settled, log the decision and update this table.
+The review below is Claude's, read by the owner. This table says where each item stands on 2026-12-30; the text under it is unchanged. Nothing in the review is a rule until the owner decides it. When an item is settled, log the decision and update this table.
 
 | Items | Status |
 |---|---|
 | B2, B3 | Closed: both are intended (D-034) |
 | B4, B5, D5 | Settled (D-035, D-037) |
 | D1 | Settled: the Skill Guide says calmed takes no offensive action, enraged attacks whatever is closest, terrified flees |
-| D13 | Settled in the Skill Guide: melee range is within the weapon's reach. Reach is still only given for the Spear and Greatsword (2M) |
-| D2 | Partly: a ward is a barrier with its own HP that absorbs damage first (Skill Guide). Open: armor before or after, stacking, dodging around, psychic damage |
-| D4 | Partly: effects that trigger when someone moves near you are reactions (Game Guide). Open: whether everyone has one, or only those with such an ability |
-| D7 | Partly: invisible can not be seen but can be noticed through objects (both guides). Open: its effect on attacks |
+| D13 | Settled: Spear, Greatsword, Battle Axe and Warhammer reach 2M, everything else 1M (D-061) |
+| D2 | Settled: ward first, then armor; one per caster; front wards can be gone around; they block magic, psychic included (D-052) |
+| D3 | Settled: armor an enemy wears has Condition and breaks at 0 (D-053). Open: the Condition of enemy weapons and shields (Q-037) |
+| D4 | Settled: everyone may use their reaction for one D6 strike when someone leaves their melee range (D-054). Open: what creatures add to it (Q-035) |
+| D6 | Settled: cover costs ranged weapons 20% accuracy and gives +2 to dodge spells that need a clear line (D-055) |
+| D7 | Settled: invisible works like hiding (D-056) |
+| D9 | Settled: off-hand, two-weapon and main-hand bonuses, and which weapons need two hands (D-057) |
+| D10 | Settled: a failed strike costs the weapon 1 Condition, a critical hit costs the armor 1 (D-058) |
+| D11 | Settled: anything with a mind counts (D-059). Open: the list of mindless creatures (Q-036) |
+| D12 | Settled: 5M or 10M for the 11 spells (D-060) |
+| D14 | Settled: held, pinned and stunned (D-062) |
+| D15, M8 | Settled: a potion once per fight, Deep Healing without limit, and what a hit does to a stabilized character (D-063) |
+| Shared names | Settled: flame stack and bleed stack (D-064). Open: Iron Will's "50% damage bonus" and Sniper's Critical's "150% damage bonus" |
 | M6 | Partly: Rage, Fury and Overcharge reset at the end of combat (Skill Guide). Open: a cap |
 | M14 | Partly: one summon at a time, ordered freely (guides). Open: when it acts, cards, and how a companion levels up |
 | T1 | Done (D-036) |
 | T14 | Done in the app: descriptions taken from the NPC Guide (pull request 2) |
-| B1 | Open: the owner will revisit it (Q-024) |
-| Everything else | Open: B6, B7, D3, D6, D8 to D12, D14, D15, the shared names under section 2, M1 to M5, M7 to M13, G1 to G10, T2 to T13, T15, T16 |
+| B1 | Settled: path tiers open at character levels 5, 8, 11 and 14 (D-047). The encounter table and creature levels stay as they are (D-065) |
+| B6 | Settled: no change, sneak and critical damage multiply the dice and the Damage bonus (D-048) |
+| B7 | Settled: the multiplier always uses the rarity printed on the ability (D-049) |
+| D8 | Settled: anyone can use a weapon's Tier 0 basic attack; an unarmed strike is one D6 strike with Strength (D-051) |
+| Everything else | Open: M1 to M5, M7, M9 to M13, G1 to G10, T2 to T13, T15, T16 |
 
 ---
 

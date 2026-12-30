@@ -105,7 +105,7 @@ V.skill = p => {
     ${sec('Paths')}<div class="list">${s.paths.map(n => `<div class="row" style="cursor:default"><span class="lead">${esc(n[0])}</span><div><span class="t">${esc(n)}</span></div><span></span></div>`).join('')}</div>`;
   } else {
     const tiers = view === 'Base' ? full.base : full.paths.find(x => x.name === view).tiers;
-    const label = t => view === 'Base' ? (t.tier === 0 ? 'Tier 0 · free' : 'Base Tier ' + t.tier) : esc(view) + ' Tier ' + t.tier;
+    const label = t => view === 'Base' ? (t.tier === 0 ? 'Tier 0 · free' : 'Base Tier ' + t.tier) : `${esc(view)} Tier ${t.tier} · from level ${Core.PATH_TIER_LEVELS[t.tier]}`;
     body = `<div class="seg" role="group" aria-label="Base or path">
       ${['Base', ...full.paths.map(x => x.name)].map(n => `<button aria-pressed="${n === view}" data-path="${esc(n)}">${n === 'Base' ? 'Base tiers' : esc(n)}</button>`).join('')}</div>
       ${tiers.map(t => `<div class="tier">

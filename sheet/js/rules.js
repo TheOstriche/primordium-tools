@@ -4,6 +4,7 @@
 "use strict";
 
 const granted = PrimordiumCharacter.granted;   // every ability and perk a character's skill tiers grant
+const usable = c => [...granted(c), ...PrimordiumCharacter.untrained(c)];   // with what needs no training
 const has = (c, name) => granted(c).some(i => i.name === name);
 // The abilities and perks gained at one tier (Base Tier 1 also brings Tier 0).
 function tierItems(c, skill, kind, t) {
@@ -57,23 +58,29 @@ function totals(c) {
     if (a.cat === 'condition' && a.type === 'Disoriented') notes.push('Disoriented: abilities cost a card one rarity higher');
     if (a.cat === 'condition' && a.type === 'Silenced') notes.push('Silenced: no magic abilities');
     if (a.cat === 'condition' && a.type === 'Immobilized') notes.push('Immobilized: no movement');
+    if (a.cat === 'condition' && a.type === 'Held') notes.push('Held: no moving, dodging, blocking, or channeled abilities. One Strength contest each phase to break free, at no action');
+    if (a.cat === 'condition' && a.type === 'Stunned') notes.push('Stunned: no actions');
+    if (a.cat === 'condition' && a.type === 'Invisible') notes.push('Invisible: your first attack is a sneak attack, and ends it');
   }
   return { liveCarry, st, live, maxhp, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), earned, spent, carryLimit, carried, points, notes };
 }
 
 /* ---------- the Damage bonus (../shared/character-rules.js, core.js) ---------- */
-const damageStat = skill => ({ A: 'AGI', S: 'STR', K: 'KNO' })[(PRIMORDIUM_GUIDE.skillNotes[skill] || {}).stat] || null;
-// The trained skills that strike, with their bonus by parts, and temp: how far a stat is raised or lowered right now.
+const damageStat = skill => skill === Core.UNARMED.skill ? Core.UNARMED.stat : ({ A: 'AGI', S: 'STR', K: 'KNO' })[(PRIMORDIUM_GUIDE.skillNotes[skill] || {}).stat] || null;
+// The trained skills that strike, and equipped weapons used without training, with their bonus by parts, and temp: how far a stat is raised or lowered right now.
 function damageRows(c, T) {
-  return D.skills.filter(s => (s.group === 'Physical' || s.group === 'Mental') && n((c.skills[s.name] || {}).base) > 0 && granted(c).some(i => i.skill === s.name && Core.usesBonus(i))).map(s => {
+  const all = usable(c);
+  return D.skills.filter(s => (s.group === 'Physical' || s.group === 'Mental') && all.some(i => i.skill === s.name && Core.usesBonus(i))).map(s => {
     const stat = damageStat(s.name);
-    return { skill: s.name, statKey: stat, ...PrimordiumCharacter.damageBonus(c, s.name, stat), temp: stat ? T.live[stat] - T.st[stat] : 0 };
+    const main = PrimordiumCharacter.damageBonus(c, s.name, stat);
+    return { skill: s.name, statKey: stat, ...main, off: main.offHand ? PrimordiumCharacter.damageBonus(c, s.name, stat, 'off').total : null, temp: stat ? T.live[stat] - T.st[stat] : 0 };
   });
 }
 // An ability's or perk's own share of it (null when it does not strike with one).
 function strikeBonus(c, i) {
-  if (!i.skill || !SK[i.skill] || !['Physical', 'Mental'].includes(SK[i.skill].group) || !Core.usesBonus(i)) return null;
-  const b = PrimordiumCharacter.damageBonus(c, i.skill, damageStat(i.skill)), total = b.total + (Core.statTwice(i) ? b.stat : 0);
+  const strikes = i.skill === Core.UNARMED.skill || (SK[i.skill] && ['Physical', 'Mental'].includes(SK[i.skill].group));
+  if (!strikes || !Core.usesBonus(i)) return null;
+  const b = PrimordiumCharacter.damageBonus(c, i.skill, damageStat(i.skill), Core.handOf(i)), total = b.total + (Core.statTwice(i) ? b.stat : 0);
   return { first: Core.abilityBonus(total, i), later: Core.firstPhaseOnly(i) ? Core.abilityBonus(total, {}) : null };
 }
 

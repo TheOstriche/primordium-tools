@@ -80,12 +80,13 @@ const tray = { pool: [], mod: 0, rolls: [] };   // the dice tray (kept until the
 
 /* ---------- characters ---------- */
 // A character's fields. aug: active effects (stacks, resources, conditions, stat effects).
+// death: phases gone on the death clock; stable: the clock is stopped; potionUsed: brought back by a potion this fight.
 // deck and deckPicks: the tactical deck's state and promotion choices (../shared/tactics-deck.js).
 function blank(name) {
   const c = {
     id: Date.now().toString(36), name, race: '', level: 1, xp: 0, marks: 0, stats: {},
     hpBase: 40, hpOther: 0, hpCur: 40, hpTemp: 0, armorOther: 0, dmgOther: 0, trin: { dmg: '', a: '', b: '' },
-    mode: 'standard', aug: [], death: 0, breather: false, suit: '',
+    mode: 'standard', aug: [], death: 0, stable: false, potionUsed: false, breather: false, suit: '',
     items: [], abilities: [], traits: [], resist: '', notes: '', skills: {}
   };
   STATS.forEach(s => c.stats[s] = 0);

@@ -1,8 +1,193 @@
 # Changes to bring into the written guides
 
-> Done: on 2026-12-28 all four guides held everything on this page. It is kept as a record of what changed.
+> The section "Not yet in the guides" is still to do. Everything after it is done: on 2026-12-28 all four guides held it, and it is kept as a record of what changed.
 
-The apps and the project's data hold the new rules. The written Game Guide, Skill Guide, NPC Guide and Game Master's Guide still hold the old text. This page lists every difference, old beside new, in each guide's order. The "Now" lines are exactly what the apps show. Once a guide is updated, its section here is done.
+## Not yet in the guides (2026-12-30)
+
+The owner's rulings of 2026-12-30 (D-047 to D-065 in `context/decisions.md`). The apps already have them. The "Now" lines are exactly what the apps show; apart from the printed rarity line, the wording is Claude's, for the owner to check.
+
+### Game Guide
+
+**Leveling and XP: Path tiers**
+- *New*
+- Now: Each path tier has a minimum character level: Path Tier 1 at level 5, Tier 2 at level 8, Tier 3 at level 11, and Tier 4 at level 14. From level 14, only your skill points limit any path.
+
+**Actions and Movement: Without training**
+- *New*
+- Now: Anyone can use a weapon's Tier 0 basic attack without training in it, with their normal Damage bonus.
+
+**Actions and Movement: Unarmed strike**
+- *New*
+- Now: A Standard attack anyone can use with no weapon: strike once with D6. Its damage stat is Strength.
+
+**Damage: Bonus by rarity**
+- Was: Quick and Defensive abilities, and strikes from perks, get half. Work it out once and round down at the end.
+- Now: Quick and Defensive abilities, and strikes from perks, get half. The multiplier always uses the rarity printed on the ability. Work it out once and round down at the end.
+
+**Actions and Movement: Movement reactions**
+- Was: Effects that trigger when someone moves near you (such as Dangerous Reach) are reactions. Some perks let a character move without triggering them.
+- Now: Effects that trigger when someone moves near you, such as Dangerous Reach, are reactions. Some perks and abilities let a character move without triggering them.
+
+**Actions and Movement: Leaving melee range**
+- *New*
+- Now: When someone leaves your melee range by their own movement, you may use your one reaction to strike them once with D6, with any melee weapon or your bare hands. Like every reaction, it gets half your Damage bonus. You can not dodge or block for the rest of that phase, and you can not make this strike if you already have.
+
+**Damage: Two weapons**
+- *New*
+- Now: An off-hand ability uses the Damage bonus of the weapon in your off hand. An ability written to use both weapons uses the average of the two bonuses, rounded down. Everything else uses your main hand.
+
+**Damage: Hands**
+- *New*
+- Now: The Greatsword, Battle Axe, Warhammer, Bow, and Crossbow need two hands (the Heavy Grip perk lets a Warhammer be held in one). The Sword, Dagger, One Handed Axe, Mace, and Spear need one.
+
+**Defense: Condition**
+- Was: Weapons and armor break at Condition 0. Weapons start at 12 + 3 per material tier, shields at 14 + 3, armor sets at 10 + 3. Dwarven metals and Pitch have +50%; Mag-Glass and PriGlass -50% (see the Condition table).
+- Now: Weapons and armor break at Condition 0. Weapons start at 12 + 3 per material tier, shields at 14 + 3, armor sets at 10 + 3. Dwarven metals and Pitch have +50%; Mag-Glass and PriGlass -50% (see the Condition table). A failed strike costs the weapon 1 Condition, and a critical hit against you costs your armor 1.
+
+**Defense: Enemy armor**
+- *New*
+- Now: Armor an enemy wears has Condition like yours. At 0 it breaks and no longer protects them. Hide, scale, and shell can not be broken.
+
+**Defense: Cover**
+- *New*
+- Now: Ranged weapons lose 20% accuracy against you, and you get +2 to dodge spells that need a clear line to you.
+
+**Defense: Wards**
+- *New*
+- Now: A ward takes damage first. Armor then reduces whatever gets through. Wards block magic too: a newly cast attack, psychic included, has to get through the ward to harm you.
+
+**Defense: How many wards**
+- *New*
+- Now: Each caster can keep one ward at a time, unless a perk or ability gives them more, and casting another replaces it. Free and passive wards do not count toward this. Wards from different casters stack.
+
+**Defense: Wards and stacks**
+- *New*
+- Now: While a ward absorbs an attack, that attack can not add stacks to you. If damage gets through as the ward breaks, that hit can. Stacks and effects you already had before the ward stay, and keep hurting you behind it.
+
+**Defense: Where a ward protects**
+- *New*
+- Now: A ward in front of you does not stop attacks from the side or behind. A ward around your whole body, or one with no size given, covers every side.
+
+**Stacks and Conditions: Invisible**
+- Was: Can not be seen, but can be perceived through interactions with physical objects.
+- Now: Can not be seen, but can be perceived through interactions with physical objects. It works like hiding: an enemy must win a Perception contest before targeting you, and your first attack is a sneak attack and ends the invisibility.
+
+**Stacks and Conditions: Held or pinned**
+- *New*
+- Now: The same thing under two names. Can not move, dodge, block, or use channeled abilities, but can still fight. Once each phase, a Strength contest to break free, which costs no action.
+
+**Stacks and Conditions: Stunned**
+- *New*
+- Now: Can not act.
+
+**Dying and Death: Downed**
+- Was: At 0 HP or below. Can not act, and a 3-phase death clock starts.
+- Now: At 0 HP or below, which count the same. Can not act, and a 3-phase death clock starts.
+
+**Dying and Death: Hit while downed**
+- Was: Removes one phase from the clock per hit.
+- Now: Removes one phase from the clock per hit. A hit on a stabilized character starts the clock again, with the phases that were left.
+
+**Dying and Death: Stabilize**
+- Was: Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed at 0 HP until healed outside combat or rested.
+- Now: Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed until healed or rested.
+
+**Dying and Death: Healing back**
+- Was: Only Deep Healing (Restoration Base Tier 4) heals a character below 0 HP, and only within the 3 phases.
+- Now: Two things bring a downed character back during a fight, before the clock runs out. An adjacent ally can use a healing potion on them, once per character per fight. Deep Healing (Restoration Base Tier 4) works at range with no limit, within the 3 phases. Healing starts from 0 HP.
+
+**Dying and Death: After the fight**
+- *New*
+- Now: Outside combat, a healer can bring a downed character back to normal, as long as they have not died.
+
+### Skill Guide
+
+- Wherever it explains tiers and paths: add the path tier levels above, and that a weapon's Tier 0 basic attack needs no training.
+
+- **Stack names:** write "flame stack" and "bleed stack" everywhere. Replace "fire stack", "bleeding stack" and "blood stack" (44 mentions). Search and replace does it; nothing about how they work changes.
+- Battle Axe and Warhammer: where the skill summaries give the reach of the Spear and Greatsword, add "with 2M reach" to these two.
+
+**Ability Keywords: Melee range**
+- Was: Within the weapon's reach of the user.
+- Now: Within the weapon's reach of the user. The Spear, Greatsword, Battle Axe, and Warhammer reach 2M. Every other melee weapon, and bare hands, reach 1M.
+
+**Ability Keywords: Ward**
+- Was: A barrier with its own HP that absorbs damage before it reaches its target.
+- Now: A barrier with its own HP that absorbs damage before it reaches its target. See Wards under Defense.
+
+**Ability Keywords: Entity with knowledge**
+- *New*
+- Now: Anything with a mind, animals included. Mindless creatures, such as slimes and strawmen, do not count.
+
+**Fire Magic, Base Tier 1: Flames**
+- Was: Strike three times with D4. Attacks dealing 10 or more damage apply 1 fire stack.
+- Now: Strike three times with D4. 5M range. Attacks dealing 10 or more damage apply 1 flame stack.
+
+**Fire Magic, Base Tier 3: Scorching Blast**
+- Was: Strike once with 2D8. Attacks dealing 10 or more apply 1 fire stack. Attacks dealing 16 or more apply 2 fire stacks.
+- Now: Strike once with 2D8. 10M range. Attacks dealing 10 or more apply 1 flame stack. Attacks dealing 16 or more apply 2 flame stacks.
+
+**Fire Magic, Base Tier 3: Scorching Blast (description)**
+- Was: Powerful melee range blast of flames.
+- Now: Powerful blast of flames.
+
+**Fire Magic, Anarchist Path Tier 1: Unyielding Flames**
+- Was: Strike three times with D6. Apply 1 fire stack per 8 damage dealt.
+- Now: Strike three times with D6. 5M range. Apply 1 flame stack per 8 damage dealt.
+
+**Frost Magic, Base Tier 1: Frost**
+- Was: Strike three times with D4. Apply 1 frozen stack to the target if all three strikes are used on a single target.
+- Now: Strike three times with D4. 5M range. Apply 1 frozen stack to the target if all three strikes are used on a single target.
+
+**Frost Magic, Cryomancer Path Tier 1: Biting Frost**
+- Was: Strike twice with D10. Apply 1 frozen stack to the target.
+- Now: Strike twice with D10. 5M range. Apply 1 frozen stack to the target.
+
+**Frost Magic, Cryomancer Path Tier 2: Cold Snap**
+- Was: Strike once with D6 per frozen stack applied to a target ignoring all non-magic armor. Immediately acts as a recovery for target reducing stacks by 50% but also resetting their recovery roll.
+- Now: Strike once with D6 per frozen stack applied to a target ignoring all non-magic armor. 10M range. Immediately acts as a recovery for target reducing stacks by 50% but also resetting their recovery roll.
+
+**Shock Magic, Base Tier 1: Spark**
+- Was: Strike three times with D4 ignoring metal armor. Attacks dealing 8 or more damage apply 1 static stack.
+- Now: Strike three times with D4 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.
+
+**Shock Magic, Base Tier 4: Lightning Bolt**
+- Was: Strike once with 3D6 ignoring metal armor. Attacks dealing 8 or more damage apply 1 static stack on target, or discharge half their current static stacks for 1D6 each.
+- Now: Strike once with 3D6 ignoring metal armor. 10M range. Attacks dealing 8 or more damage apply 1 static stack on target, or discharge half their current static stacks for 1D6 each.
+
+**Shock Magic, Storm Mage Path Tier 1: Surging Spark**
+- Was: Strike three times with D6 ignoring metal armor. Attacks dealing 8 or more damage apply 1 static stack.
+- Now: Strike three times with D6 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.
+
+**Soul Rifting Magic, Soul Caster Path Tier 1: Soul Barrage**
+- Was: Expend two soul shards. Strike twice with D12 ignoring physical armor. Entities struck by soul barrage are soul trapped if they are level 2 or lower and die within 3 phases.
+- Now: Expend two soul shards. Strike twice with D12 ignoring physical armor. 10M range. Entities struck by soul barrage are soul trapped if they are level 2 or lower and die within 3 phases.
+
+**Soul Rifting Magic, Soul Caster Path Tier 3: Soul Tear**
+- Was: Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). If the target is level 5 or higher, gain 3 soul shards. Level 1 targets are stunned for a phase and are unable to act. If a target of level 7 or lower that is not a Boss dies within 4 phases, trap their soul in an appropriate vessel.
+- Now: Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). 10M range. If the target is level 5 or higher, gain 3 soul shards. Level 1 targets are stunned for a phase and are unable to act. If a target of level 7 or lower that is not a Boss dies within 4 phases, trap their soul in an appropriate vessel.
+
+**Restoration Magic, Base Tier 4: Deep Healing**
+- Was: User gains the ability to heal entities that have gone below 0HP within the last 3 phases.
+- Now: User gains the ability to heal entities that have gone to 0HP or below within the last 3 phases.
+
+### NPC Guide
+
+- Creature levels are unchanged (D-065).
+- *New*, in the introduction: armor a creature wears has Condition, 10 + 3 per material tier, using the weapon tier in its stat block. At 0 its armor value is gone. Hide, scale, shell, and metal or stone bodies can not be broken. The 26 creatures that wear armor are marked `wornArmor` in `shared/npc-data.js`.
+- Not yet: which creatures are mindless (Q-036) and what a creature adds to the strike when someone leaves its melee range (Q-035).
+
+### Game Master's Guide
+
+- The encounter table is unchanged (D-065). If this guide explains wards, the death clock, stacks or conditions, use the lines above. If it repeats the rules on the Damage bonus or on paths, add the same lines there.
+
+No change needed anywhere: sneak and critical damage stay as they are (D-048), and the five details of the Damage bonus are confirmed as written (D-050).
+
+---
+
+# Already in the guides
+
+The apps and the project's data hold the new rules. When this list was made, the written Game Guide, Skill Guide, NPC Guide and Game Master's Guide still held the old text. It lists every difference, old beside new, in each guide's order. The "Now" lines are exactly what the apps show. Once a guide is updated, its section here is done.
 
 Compared with the texts as they stood on 2026-11-13 (commit 345fd22). For the reasons, see decisions D-019 to D-037 in `context/decisions.md`.
 

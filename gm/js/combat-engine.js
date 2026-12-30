@@ -8,13 +8,14 @@
   const STACK_TYPES = Core.STACKS;
   const DAMAGING_STACKS = Core.DAMAGING_STACKS;
   // Conditions the GM can mark on a creature. Calmed, Enraged, and Terrified follow from Calm, Anger, and Fear stacks.
-  const CONDITIONS = ['Disoriented', 'Silenced', 'Immobilized', 'Calmed', 'Enraged', 'Terrified'];
+  const CONDITIONS = ['Disoriented', 'Silenced', 'Immobilized', 'Held', 'Stunned', 'Calmed', 'Enraged', 'Terrified'];
   // Squares a creature covers: [wide, tall]. Tiny and Small share a square.
   const FOOTPRINT = { Tiny: [1, 1], Small: [1, 1], Average: [1, 1], Large: [2, 1], Huge: [2, 2], Massive: [3, 3] };
   const DEFAULT_COOLDOWN = Core.COOLDOWNS;
   const DEATH_CLOCK = 3;
 
-  function make(Rules, findNpc, random) {
+  function make(Rules, findNpc, random, Items) {
+    Items = Items || root.PRIMORDIUM_ITEMS;
     random = random || Math.random;
     const die = sides => 1 + Math.floor(random() * sides);
     const roll = (n, sides) => Array.from({ length: n }, () => die(sides));
@@ -56,6 +57,16 @@
       };
     }
 
+    // Condition of the armor a creature wears: the player rule, 10 + 3 per material tier (rules.md, Defense). Its gear's tier
+    // is the weapon tier in its stat block. Null when it wears none: hide, scale, shell, and metal bodies can not be broken.
+    function wornCondition(npc) {
+      if (!npc.wornArmor || !(npc.armor > 0)) return null;
+      const tier = String(npc.combatSkill || '').match(/Weapon tier:\s*(\d+)/i), c = Items.condition.armor;
+      return c.start + c.perTier * (tier ? +tier[1] : 0);
+    }
+    // What its armor is worth right now: nothing once worn armor is broken.
+    const armorOf = c => (c.armorCond != null && c.armorCond <= 0 ? 0 : c.armor || 0);
+
     // kind: 'enemy' or 'ally'.
     function npcCombatant(npc, kind, name) {
       const hasHp = typeof npc.hp === 'number';
@@ -64,6 +75,7 @@
         level: npc.level, role: npc.role, tactics: npc.tactics,
         hp: hasHp ? npc.hp : null, maxHp: hasHp ? npc.hp : null,
         armor: npc.armor || 0, stats: Object.assign({}, npc.stats), size: npc.size || 'Average',
+        armorCond: wornCondition(npc), armorCondMax: wornCondition(npc),
         turnsPerPhase: npc.turnsPerPhase || 1, xp: npc.xp != null ? npc.xp : Rules.xpFor(npc.role, Rules.builtFor(npc))
       });
     }
@@ -219,7 +231,10 @@
           c.deathClock = DEATH_CLOCK;
           c.stabilized = false;
           log(combat, c.name + ' is downed. Death clock: ' + DEATH_CLOCK + ' phases.');
-        } else if (wasDowned && isHit && !c.stabilized && !c.dead) {
+        } else if (wasDowned && isHit && c.stabilized && !c.dead) {
+          c.stabilized = false;
+          log(combat, c.name + ' is hit while stabilized. The death clock starts again: ' + c.deathClock + ' left.');
+        } else if (wasDowned && isHit && !c.dead) {
           c.deathClock--;
           if (c.deathClock <= 0) { c.dead = true; log(combat, c.name + ' is hit while downed and dies.'); }
           else log(combat, c.name + ' is hit while downed. Death clock: ' + c.deathClock + '.');
@@ -230,8 +245,15 @@
       }
     }
 
-    function heal(combat, c, amount) {
-      if (c.hp == null) return;
+    // A downed player comes back in a fight only by a potion from an adjacent ally (how: 'potion', once per fight) or by Deep
+    // Healing or a perk (how: 'deep'), counted from 0 HP. Returns false when the healing does nothing.
+    function heal(combat, c, amount, how) {
+      if (c.hp == null) return false;
+      if (isDowned(c) && !c.dead) {
+        if (!how || !(amount > 0) || (how === 'potion' && c.potionUsed)) return false;
+        if (how === 'potion') c.potionUsed = true;
+        c.hp = 0;
+      }
       c.hp = c.maxHp != null ? Math.min(c.maxHp, c.hp + amount) : c.hp + amount;
       if (c.hp > 0) {
         if (c.kind === 'player' && c.deathClock != null && !c.dead) {
@@ -241,6 +263,7 @@
         }
         if (c.kind !== 'player' && c.dead) c.dead = false;
       }
+      return true;
     }
 
     function stabilize(combat, c) {
@@ -253,7 +276,7 @@
     // opts: { strikes:[numbers], bonus, ap, ignoreArmor, failedDodge, resist, block }
     // bonus: Damage bonus given to this target. It goes on the best strike, before armor; a failed strike (0) takes none.
     function computeDamage(target, opts) {
-      const armor = opts.ignoreArmor ? 0 : Math.max(0, (target.armor || 0) - (opts.ap || 0));
+      const armor = opts.ignoreArmor ? 0 : Math.max(0, armorOf(target) - (opts.ap || 0));
       const strikes = [...(opts.strikes || [])], best = Math.max(0, ...strikes);
       if (opts.bonus && best > 0) strikes[strikes.indexOf(best)] += opts.bonus;
       const perStrike = strikes.map(s => Math.max(0, s - armor));
@@ -427,7 +450,7 @@
     return {
       STACK_TYPES, DAMAGING_STACKS, CONDITIONS, FOOTPRINT, DEATH_CLOCK,
       die, roll, fromEncounter, npcCombatant, addNpc, addEnemy: addNpc, get, side, initiativeOf, buildOrder, begin, inSurprise, canAct,
-      nextTurn, activeEntry, moveEntry, endPhase, isDowned, hurt, heal, stabilize,
+      nextTurn, activeEntry, moveEntry, endPhase, isDowned, hurt, heal, stabilize, wornCondition, armorOf,
       computeDamage, applyAttack, addStacks, recover, stackEffects, resolveOptions, useResolve, movement, footprint, distance,
       cooldownOf, isReady, markUsed, chooseAbility, rollAttack, shareBonus, xpSummary, log
     };

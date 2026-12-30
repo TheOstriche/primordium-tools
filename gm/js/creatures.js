@@ -122,6 +122,7 @@
             if (e.target.checked) { d.hp = null; d.specialHp = d.specialHp || ''; } else { d.hp = sug ? sug.hp : 10; delete d.specialHp; }
             redraw();
           } }), 'No fixed HP (special rule, like slimes)'),
+          h('label.check.small', h('input', { type: 'checkbox', checked: !!d.wornArmor, onchange: e => { if (e.target.checked) d.wornArmor = true; else delete d.wornArmor; } }), 'Wears its armor, so it has Condition and can break (not hide, scale, or shell)'),
           noHp ? field('Special HP rule', h('textarea', { rows: 2, oninput: e => { d.specialHp = e.target.value; } }, d.specialHp || ''), 'wide') : null,
           h('h3', 'Stats'),
           h('div.form-grid.stats6', GameData.STATS.map(k => field(k, number(d.stats, k)))),

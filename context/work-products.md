@@ -123,8 +123,10 @@
 ## W-013: Night review
 - Type: document
 - Location: `docs/night-review-2026-12-27.md`
-- Current version: 2026-12-27, status table of 2026-12-28
+- Current version: 2026-12-27, status table of 2026-12-30
 - Status: in progress (the owner is working through it)
 - Notes: Claude's review of the game and tools, with the status of each item at the top.
 - History:
   - 2026-12-28 S-005: added to the repository; it was only on the owner's computer.
+  - 2026-12-30 S-007: status table updated (B1, B6, B7 and D8 settled).
+  - 2026-12-30 S-008: status table updated (D2 to D15, M8 and the stack names settled).

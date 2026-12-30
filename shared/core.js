@@ -13,6 +13,7 @@
   // The Damage bonus (stat + item tier + path tier + bonuses that always apply) is multiplied by an ability's rarity.
   // Quick and Defensive abilities and strikes from perks get half. Rounded down once, at the end. Never below 0.
   // Temporary bonuses are not part of it: they are added once per attack, afterwards.
+  // Always the rarity printed on the ability, even when an effect such as Disoriented changes it (owner, 2026-12-30).
   const RARITY_BONUS = { Basic: 1, Common: 1, Uncommon: 1, Rare: 1.5, Epic: 2, Legendary: 3, Mythic: 4 };
   const isHalfBonus = a => a.kind === 'perk' || a.type === 'Quick' || a.type === 'Defensive';
   const abilityBonus = (bonus, a) => Math.max(0, Math.floor((Number(bonus) || 0) * (RARITY_BONUS[a.rarity] || 1) * (isHalfBonus(a) ? 0.5 : 1)));
@@ -32,6 +33,22 @@
     const m = (RARITY_BONUS[i.rarity] || 1) * (isHalfBonus(i) ? 0.5 : 1);
     return `Damage bonus ${m === 0.5 ? 'halved' : '×' + m}${firstPhaseOnly(i) ? ' in the first phase, then ×1' : ''}`;
   }
+
+  /* ---------- path tiers and fighting without training ---------- */
+  // The lowest character level for each path tier (owner, 2026-12-30). It goes by the character's level, not by path, so
+  // from level 14 only skill points limit a path. Base tiers have no minimum.
+  const PATH_TIER_LEVELS = { 1: 5, 2: 8, 3: 11, 4: 14 };
+  // The highest path tier a character of this level may have (0 below level 5).
+  const maxPathTier = level => Object.values(PATH_TIER_LEVELS).filter(l => (Number(level) || 0) >= l).length;
+  // What anyone can do with no weapon (owner, 2026-12-30). Its damage stat is Strength, and no weapon tier counts.
+  const UNARMED = { kind: 'ability', name: 'Unarmed Strike', desc: 'An attack with no weapon.', usage: 'Strike once with D6.', type: 'Standard', rarity: 'Basic', skill: 'Unarmed', stat: 'STR' };
+
+  /* ---------- two weapons (owner, 2026-12-30) ---------- */
+  // Weapons that need both hands. Heavy Grip (Warhammer) lets that one be held in one hand.
+  const TWO_HANDED = ['Greatsword', 'Battle Axe', 'Warhammer', 'Bow', 'Crossbow'];
+  // Which hand's Damage bonus an ability uses, from its own text: 'off', 'both' (their average), or 'main'.
+  const handOf = i => /\bdual wielding\b|\boff-hand \w+ as well as main-hand\b/i.test(i.usage || '') ? 'both'
+    : /\boff.hand\b/i.test(i.name || '') || /\busing off-hand\b/i.test(i.usage || '') ? 'off' : 'main';
 
   /* ---------- stats ---------- */
   const STATS = ['STR', 'AGI', 'KNO', 'SPD', 'PER', 'SPE'];   // also the order of race stat arrays
@@ -97,7 +114,8 @@
   const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
   const Core = {
-    RARITIES, rarityIndex, rarityStep, RARITY_BONUS, isHalfBonus, abilityBonus, usesBonus, firstPhaseOnly, statTwice, bonusNote, STATS, STAT_NAMES, STAT_KEYS,
+    RARITIES, rarityIndex, rarityStep, RARITY_BONUS, isHalfBonus, abilityBonus, usesBonus, firstPhaseOnly, statTwice, bonusNote,
+    PATH_TIER_LEVELS, maxPathTier, UNARMED, TWO_HANDED, handOf, STATS, STAT_NAMES, STAT_KEYS,
     TACTICS, TACTICS_TABLE, rarityForRoll, reachableRarities, COOLDOWNS, cooldownText,
     ROLES, ROLE_XP, xpFor, xpToNextLevel, SIZES,
     STACKS, DAMAGING_STACKS, stackLimit, CHILLED_AT, RECOVERY_START, RECOVERY_FLOOR, recoveryLoss, movement,

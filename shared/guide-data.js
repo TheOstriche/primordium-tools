@@ -234,11 +234,11 @@ window.PRIMORDIUM_GUIDE = {
   },
   "Battle Axe": {
    "stat": "S",
-   "summary": "Extreme stacking bleeding damage against high level targets."
+   "summary": "Extreme stacking bleeding damage against high level targets, with 2M reach."
   },
   "Warhammer": {
    "stat": "S",
-   "summary": "Damage against heavily armored targets."
+   "summary": "Damage against heavily armored targets, with 2M reach."
   },
   "Bow": {
    "stat": "A",
@@ -422,6 +422,10 @@ window.PRIMORDIUM_GUIDE = {
      "Milestone: +25 maximum HP and +1 bonus skill point."
     ],
     [
+     "Path tiers",
+     "Each path tier has a minimum character level: Path Tier 1 at level 5, Tier 2 at level 8, Tier 3 at level 11, and Tier 4 at level 14. From level 14, only your skill points limit any path."
+    ],
+    [
      "Enemy XP",
      "Listed in each creature's stat block and split evenly across the party. It is set by role and by the party level the creature was built for, not by its own level: role multiplier × (20 + 6 × that party level), rounded with halves up. Minion ×0.25, Standard ×1, Elite ×3, Boss ×10."
     ],
@@ -468,6 +472,14 @@ window.PRIMORDIUM_GUIDE = {
      "Once per phase, as a reaction to an enemy's attack. Block and dodge use this reaction."
     ],
     [
+     "Without training",
+     "Anyone can use a weapon's Tier 0 basic attack without training in it, with their normal Damage bonus."
+    ],
+    [
+     "Unarmed strike",
+     "A Standard attack anyone can use with no weapon: strike once with D6. Its damage stat is Strength."
+    ],
+    [
      "Extra actions",
      "Effects that grant extra actions double Standard abilities only, are short, and do not stack with each other."
     ],
@@ -477,7 +489,11 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Movement reactions",
-     "Effects that trigger when someone moves near you (such as Dangerous Reach) are reactions. Some perks let a character move without triggering them."
+     "Effects that trigger when someone moves near you, such as Dangerous Reach, are reactions. Some perks and abilities let a character move without triggering them."
+    ],
+    [
+     "Leaving melee range",
+     "When someone leaves your melee range by their own movement, you may use your one reaction to strike them once with D6, with any melee weapon or your bare hands. Like every reaction, it gets half your Damage bonus. You can not dodge or block for the rest of that phase, and you can not make this strike if you already have."
     ],
     [
      "Charge",
@@ -542,12 +558,20 @@ window.PRIMORDIUM_GUIDE = {
      "One number for each weapon or magic you use: your damage stat, plus the tier of the weapon or magic focus in your hand, plus your path tier in that skill, plus bonuses that always apply. Shield strikes use the shield's tier. There is no roll to hit in melee."
     ],
     [
+     "Two weapons",
+     "An off-hand ability uses the Damage bonus of the weapon in your off hand. An ability written to use both weapons uses the average of the two bonuses, rounded down. Everything else uses your main hand."
+    ],
+    [
+     "Hands",
+     "The Greatsword, Battle Axe, Warhammer, Bow, and Crossbow need two hands (the Heavy Grip perk lets a Warhammer be held in one). The Sword, Dagger, One Handed Axe, Mace, and Spear need one."
+    ],
+    [
      "Using your bonus",
      "After you roll an attack, hand your Damage bonus out among its strikes: all on one, or split however you like. Each strike can have its own target. Then armor comes off every strike. A failed strike can not be given any."
     ],
     [
      "Bonus by rarity",
-     "The rarity of the ability multiplies your Damage bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities, and strikes from perks, get half. Work it out once and round down at the end. When an ability strikes over several phases, the multiplier counts in the first phase only; after that it uses your bonus as it is."
+     "The rarity of the ability multiplies your Damage bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities, and strikes from perks, get half. The multiplier always uses the rarity printed on the ability. Work it out once and round down at the end. When an ability strikes over several phases, the multiplier counts in the first phase only; after that it uses your bonus as it is."
     ],
     [
      "Temporary bonuses",
@@ -638,7 +662,31 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Condition",
-     "Weapons and armor break at Condition 0. Weapons start at 12 + 3 per material tier, shields at 14 + 3, armor sets at 10 + 3. Dwarven metals and Pitch have +50%; Mag-Glass and PriGlass -50% (see the Condition table)."
+     "Weapons and armor break at Condition 0. Weapons start at 12 + 3 per material tier, shields at 14 + 3, armor sets at 10 + 3. Dwarven metals and Pitch have +50%; Mag-Glass and PriGlass -50% (see the Condition table). A failed strike costs the weapon 1 Condition, and a critical hit against you costs your armor 1."
+    ],
+    [
+     "Enemy armor",
+     "Armor an enemy wears has Condition like yours. At 0 it breaks and no longer protects them. Hide, scale, and shell can not be broken."
+    ],
+    [
+     "Cover",
+     "Ranged weapons lose 20% accuracy against you, and you get +2 to dodge spells that need a clear line to you."
+    ],
+    [
+     "Wards",
+     "A ward takes damage first. Armor then reduces whatever gets through. Wards block magic too: a newly cast attack, psychic included, has to get through the ward to harm you."
+    ],
+    [
+     "How many wards",
+     "Each caster can keep one ward at a time, unless a perk or ability gives them more, and casting another replaces it. Free and passive wards do not count toward this. Wards from different casters stack."
+    ],
+    [
+     "Wards and stacks",
+     "While a ward absorbs an attack, that attack can not add stacks to you. If damage gets through as the ward breaks, that hit can. Stacks and effects you already had before the ward stay, and keep hurting you behind it."
+    ],
+    [
+     "Where a ward protects",
+     "A ward in front of you does not stop attacks from the side or behind. A ward around your whole body, or one with no size given, covers every side."
     ]
    ]
   },
@@ -693,11 +741,19 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Invisible",
-     "Can not be seen, but can be perceived through interactions with physical objects."
+     "Can not be seen, but can be perceived through interactions with physical objects. It works like hiding: an enemy must win a Perception contest before targeting you, and your first attack is a sneak attack and ends the invisibility."
     ],
     [
      "Immobilized",
      "Can not move."
+    ],
+    [
+     "Held or pinned",
+     "The same thing under two names. Can not move, dodge, block, or use channeled abilities, but can still fight. Once each phase, a Strength contest to break free, which costs no action."
+    ],
+    [
+     "Stunned",
+     "Can not act."
     ]
    ]
   },
@@ -708,7 +764,7 @@ window.PRIMORDIUM_GUIDE = {
    "entries": [
     [
      "Melee range",
-     "Within the weapon's reach of the user."
+     "Within the weapon's reach of the user. The Spear, Greatsword, Battle Axe, and Warhammer reach 2M. Every other melee weapon, and bare hands, reach 1M."
     ],
     [
      "Armor penetration (AP)",
@@ -720,7 +776,11 @@ window.PRIMORDIUM_GUIDE = {
     ],
     [
      "Ward",
-     "A barrier with its own HP that absorbs damage before it reaches its target."
+     "A barrier with its own HP that absorbs damage before it reaches its target. See Wards under Defense."
+    ],
+    [
+     "Entity with knowledge",
+     "Anything with a mind, animals included. Mindless creatures, such as slimes and strawmen, do not count."
     ],
     [
      "Temporary HP",
@@ -758,19 +818,23 @@ window.PRIMORDIUM_GUIDE = {
    "entries": [
     [
      "Downed",
-     "At 0 HP or below. Can not act, and a 3-phase death clock starts."
+     "At 0 HP or below, which count the same. Can not act, and a 3-phase death clock starts."
     ],
     [
      "Hit while downed",
-     "Removes one phase from the clock per hit."
+     "Removes one phase from the clock per hit. A hit on a stabilized character starts the clock again, with the phases that were left."
     ],
     [
      "Stabilize",
-     "Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed at 0 HP until healed outside combat or rested."
+     "Adjacent ally, Standard action, Knowledge check. Stops the clock; stays downed until healed or rested."
     ],
     [
      "Healing back",
-     "Only Deep Healing (Restoration Base Tier 4) heals a character below 0 HP, and only within the 3 phases."
+     "Two things bring a downed character back during a fight, before the clock runs out. An adjacent ally can use a healing potion on them, once per character per fight. Deep Healing (Restoration Base Tier 4) works at range with no limit, within the 3 phases. Healing starts from 0 HP."
+    ],
+    [
+     "After the fight",
+     "Outside combat, a healer can bring a downed character back to normal, as long as they have not died."
     ],
     [
      "Prevent falling",

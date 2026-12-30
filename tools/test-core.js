@@ -31,5 +31,8 @@ check(C.slug('Soul Rifting Magic') === 'soul-rifting-magic' && C.signed(-2) === 
 check(C.rarityStep('Legendary', 2) === 'Mythic' && C.rarityStep('Basic', -1) === 'Basic', 'rarityStep stays within Basic..Mythic');
 check(C.cooldownText(C.COOLDOWNS.Rare) === '1 phase' && C.cooldownText('combat') === 'once per combat', 'cooldown text');
 
+// Path tiers by character level (owner, 2026-12-30): 5, 8, 11, 14, and nothing held back from 14.
+check([1, 4, 5, 7, 8, 10, 11, 13, 14, 20].map(C.maxPathTier).join() === '0,0,1,1,2,2,3,3,4,4', 'path tiers open at levels 5, 8, 11 and 14');
+
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll checks passed');
 process.exit(fails ? 1 : 0);

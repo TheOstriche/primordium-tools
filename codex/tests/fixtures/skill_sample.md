@@ -371,14 +371,14 @@
 **Type:** Standard
 **Rarity:** Basic
 **Description:** Stream of flames from caster damaging the first target hit.
-**Usage:** Strike three times with D4. Attacks dealing 10 or more damage apply 1 fire stack.
+**Usage:** Strike three times with D4. 5M range. Attacks dealing 10 or more damage apply 1 flame stack.
 
 *Ability*
 **Name:** Firebolt
 **Type:** Standard
 **Rarity:** Uncommon
 **Description:** Small fiery missile.
-**Usage:** Strike once with D12. 10M range. Attacks dealing 6 or more damage apply 1 fire stack.
+**Usage:** Strike once with D12. 10M range. Attacks dealing 6 or more damage apply 1 flame stack.
 
 ### Base Tier 2:
 
@@ -387,14 +387,14 @@
 **Type:** Standard
 **Rarity:** Uncommon
 **Description:** Channel flame causing entities in melee range to take fire damage.
-**Usage:** For 2 phases deal one strike with D6 to any enemy within melee range (1M). Attacks dealing 6 or more damage apply 1 fire stack.
+**Usage:** For 2 phases deal one strike with D6 to any enemy within melee range (1M). Attacks dealing 6 or more damage apply 1 flame stack.
 
 *Ability*
 **Name:** Fireball
 **Type:** Standard
 **Rarity:** Rare
 **Description:** Launch an unstable ball of flame that detonates into a fiery explosion.
-**Usage:** Launch fireball in a straight line up to 10M. When it makes contact with a barrier it detonates. Strike once with D10 affecting all entities within 2M AOE. Entities that take 10 or more damage receive 1 fire stack.
+**Usage:** Launch fireball in a straight line up to 10M. When it makes contact with a barrier it detonates. Strike once with D10 affecting all entities within 2M AOE. Entities that take 10 or more damage receive 1 flame stack.
 
 ### Base Tier 3:
 
@@ -402,8 +402,8 @@
 **Name:** Scorching Blast
 **Type:** Standard
 **Rarity:** Uncommon
-**Description:** Powerful melee range blast of flames.
-**Usage:** Strike once with 2D8. Attacks dealing 10 or more apply 1 fire stack. Attacks dealing 16 or more apply 2 fire stacks.
+**Description:** Powerful blast of flames.
+**Usage:** Strike once with 2D8. 10M range. Attacks dealing 10 or more apply 1 flame stack. Attacks dealing 16 or more apply 2 flame stacks.
 
 *Perk*
 **Name:** Practiced Flames
@@ -417,7 +417,7 @@
 **Type:** Standard
 **Rarity:** Epic
 **Description:** Create a wall of flames that burns enemies and blocks visibility.
-**Usage:** Create a 1M wide 6M long 2M tall wall of fire either in a straight line in front of you or a horizontal line 2M in front of you. Entities within the zone take one strike of D10 fire damage and get 1 fire stack if damage exceeds 6.
+**Usage:** Create a 1M wide 6M long 2M tall wall of fire either in a straight line in front of you or a horizontal line 2M in front of you. Entities within the zone take one strike of D10 fire damage and get 1 flame stack if damage exceeds 6.
 
 *Ability*
 **Name:** Ember
@@ -445,7 +445,7 @@
 **Type:** Standard
 **Rarity:** Basic
 **Description:** Powerful continuous flames that set enemies alight.
-**Usage:** Strike three times with D6. Apply 1 fire stack per 8 damage dealt.
+**Usage:** Strike three times with D6. 5M range. Apply 1 flame stack per 8 damage dealt.
 
 *Perk*
 **Name:** Heating Up
@@ -468,7 +468,7 @@
 **Type:** Standard
 **Rarity:** Legendary
 **Description:** Produce a stream of powerful flames burning everything in its path.
-**Usage:** Strike six times with D6. Strikes hit all entities within a 5M 60 degree arch in targeted direction. Apply 1 fire stack per 6 damage dealt.
+**Usage:** Strike six times with D6. Strikes hit all entities within a 5M 60 degree arch in targeted direction. Apply 1 flame stack per 6 damage dealt.
 
 *Ability*
 **Name:** Feed the Fire

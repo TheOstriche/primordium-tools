@@ -70,9 +70,12 @@ function heroHTML(T, combat) {
     : `<div class="hpnum still"><b>${esc(current.hpCur)}</b><small>of ${T.maxhp} HP${n(current.hpTemp) ? ` · ${n(current.hpTemp)} temporary` : ''}</small></div>`;
   const temp = combat ? field('Temporary HP', 'hpTemp', { num: 1 }) : `<div class="field"><span>Temporary HP</span><output class="still">${n(current.hpTemp)}</output></div>`;
   const clock = [1, 2, 3].map(i => `<button class="pip ${current.death >= i ? 'on' : ''}" ${combat ? `data-death="${i}"` : 'disabled'} aria-label="Death clock phase ${i}">${i}</button>`).join('');
+  const tog = (key, label) => `<button class="tog ${current[key] ? 'on' : ''}" data-down="${key}" aria-pressed="${!!current[key]}">${label}</button>`;
+  const down = combat && n(current.hpCur) <= 0 ? `<div class="downed"><div class="row2">${tog('stable', 'Stabilized')}${tog('potionUsed', 'Potion used')}</div>
+    <p class="note">You are downed and can not act. Mark a phase when each phase ends and for each hit. If you are hit while stabilized, turn Stabilized off: the clock goes on with the phases that were left. A potion from an adjacent ally can bring you back once per fight. Healing starts from 0 HP.</p></div>` : '';
   return `<section class="hero">${hp}
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="row2">${temp}<div class="clockwrap"><span>Death clock</span><div class="clock">${clock}</div></div></div>
+    <div class="row2">${temp}<div class="clockwrap"><span>Death clock</span><div class="clock">${clock}</div></div></div>${down}
     <div class="row3">${stat('Armor', T.armor)}${stat('Movement', Core.movement(S.SPD) + 'M')}${stat('Initiative', 'D10 ' + (S.PER >= 0 ? '+ ' : '- ') + Math.abs(S.PER))}</div>
   </section>`;
 }
@@ -101,6 +104,7 @@ function damageHTML(T) {
   const row = r => `<div class="dmg"><div class="dmghead"><b>${esc(r.skill)}</b><strong>+${Core.abilityBonus(r.total, {})}</strong></div>
     <small>${[r.statKey ? `${STATN[r.statKey]} ${r.stat}` : '', `${r.held ? '' : 'nothing equipped, '}Tier ${r.tier}`, r.path ? `path ${r.path}` : '', r.always ? `other ${r.always}` : ''].filter(Boolean).join(' + ')}</small>
     <div class="dmgrar">${by.map(([k]) => `<span class="r-${k}">${k} <b>+${Core.abilityBonus(r.total, { rarity: k })}</b></span>`).join('')}<span>Quick or perk <b>+${Core.abilityBonus(r.total, { kind: 'perk' })}</b></span></div>
+    ${r.off === null ? '' : `<small>Off-hand abilities: <b>+${Core.abilityBonus(r.off, { type: 'Quick' })}</b> (Quick, with the weapon in your off hand)</small>`}
     ${r.temp ? `<small class="need">Right now: ${Core.signed(r.temp)} temporary, added once after the rest.</small>` : ''}</div>`;
   return `<section><h2>Damage bonus</h2>${rows.map(row).join('')}
     <p class="note">Roll your strikes, then hand the bonus out among them: all on one, or split. Armor comes off each strike. Add temporary bonuses once.</p></section>`;
@@ -161,8 +165,7 @@ function effectsHTML(combat) {
 }
 
 function abilitiesHTML() {
-  const ab = granted(current).filter(i => i.kind === 'ability').sort((a, b) => RAR.indexOf(a.rarity) - RAR.indexOf(b.rarity) || a.name.localeCompare(b.name));
-  if (!ab.length) return `<section><h2>Abilities</h2><p class="note">Train skills to gain abilities.</p></section>`;
+  const ab = usable(current).filter(i => i.kind === 'ability').sort((a, b) => RAR.indexOf(a.rarity) - RAR.indexOf(b.rarity) || a.name.localeCompare(b.name));
   const sel = ab.find(a => a.skill + '|' + a.name === current.abilityPick);
   const groups = RAR.map(r => { const l = ab.filter(a => a.rarity === r);
     return l.length ? `<optgroup label="${r}">${l.map(a => `<option value="${esc(a.skill + '|' + a.name)}" ${sel === a ? 'selected' : ''}>${esc(a.name)} · ${esc(a.rarity)}</option>`).join('')}</optgroup>` : ''; }).join('');
@@ -186,7 +189,7 @@ function equippedList() {
   const eq = current.items.filter(i => i.equipped);
   if (!eq.length) return '<p class="note">Nothing equipped. Equip items on the Inventory tab.</p>';
   return eq.map(i => `<div class="eq"><b>${esc(i.name)}</b><span>${i.kind === 'weapon'
-    ? esc(i.wtype || 'Weapon') + ` · Tier ${n(i.tier)}` + (n(i.ap) ? ` · ${n(i.ap)}AP` : '')
+    ? esc(i.wtype || 'Weapon') + (i.hand === 'off' ? ' · Off hand' : '') + ` · Tier ${n(i.tier)}` + (n(i.ap) ? ` · ${n(i.ap)}AP` : '')
     : esc(i.slot || 'Armor') + (i.slot === 'Shield' ? ` · Tier ${n(i.tier)} (adds to blocks)` : ` · ${n(i.armor)} armor`)}${i.special ? ' · ' + esc(i.special) : ''}</span></div>`).join('');
 }
 
@@ -235,7 +238,7 @@ function inventoryTab(T) {
   const info = i => {
     if (!i.equipped) return esc(i.desc || '');
     const base = i.kind === 'weapon'
-      ? `${esc(i.wtype)} · ${esc(i.material || '')} · Tier ${n(i.tier)}${n(i.ap) ? ' · ' + n(i.ap) + 'AP' : ''}`
+      ? `${esc(i.wtype)}${i.hand === 'off' ? ' · Off hand' : ''} · ${esc(i.material || '')} · Tier ${n(i.tier)}${n(i.ap) ? ' · ' + n(i.ap) + 'AP' : ''}`
       : `${esc(i.slot)} · ${esc(i.weight || '')} ${esc(i.material || '')} · Tier ${n(i.tier)}${i.slot === 'Shield' ? '' : ' · ' + n(i.armor) + ' armor'}`;
     return base + (i.cond !== '' && i.cond != null ? ` · Condition ${esc(i.cond)}` : '') + (i.special ? ' · ' + esc(i.special) : '');
   };
@@ -258,6 +261,7 @@ function abilitiesTab() {
   const bySkill = list => { const m = {}; list.forEach(i => (m[i.skill] ??= []).push(i)); return Object.entries(m).map(([k, l]) => `<h3>${esc(k)}</h3>${l.map(detail).join('')}`).join(''); };
   return `
   <section><h2>Abilities from skills</h2>${ab.length ? bySkill(ab) : '<p class="empty">Train a skill on the Skills tab and its abilities appear here.</p>'}</section>
+  <section><h2>Without training</h2><p class="note">Anyone can do these. A weapon you have not trained appears here once it is equipped.</p>${bySkill(PrimordiumCharacter.untrained(current))}</section>
   <section><h2>Perks from skills</h2>${pk.length ? bySkill(pk) : '<p class="empty">Perks from your skills appear here.</p>'}</section>
   <section><h2>Other abilities and perks</h2><p class="note">For anything not from a skill: items, enchantments, or GM rewards.</p>
     ${current.abilities.map((a, i) => `<div class="gear">${field('Name', `abilities.${i}.name`)}${field('Effect', `abilities.${i}.skill`)}<button class="link" data-del="abilities.${i}">Remove</button></div>`).join('')}
@@ -270,11 +274,13 @@ function skillsTab(T) {
   const stepper = (name, kind, label, value) => `<div class="step"><span>${label}</span>
     <button data-sk="${esc(name)}" data-kind="${kind}" data-by="-1" aria-label="Lower ${esc(label)}">−</button><output>${value}</output>
     <button data-sk="${esc(name)}" data-kind="${kind}" data-by="1" aria-label="Raise ${esc(label)}">+</button></div>`;
+  // When the next path tier opens, while the character's level still holds it back.
+  const opens = t => t < 4 && t >= Core.maxPathTier(current.level) ? `<p class="note">Path Tier ${t + 1} opens at level ${Core.PATH_TIER_LEVELS[t + 1]}.</p>` : '';
   const skill = d => {
     const s = current.skills[d.name] || {}, total = n(s.base) + n(s.ptier);
     return `<div class="skill"><div class="skhead"><b>${esc(d.name)}</b><small>${total ? `${total} of 8 tiers` : ''}</small></div>
       ${stepper(d.name, 'base', 'Base tier', n(s.base))}
-      ${n(s.base) >= 4 ? select('Path', 'skills.' + d.name + '.path', Object.keys(d.paths), 'Choose a path') + (s.path ? stepper(d.name, 'path', s.path + ' tier', n(s.ptier)) : '') : ''}
+      ${n(s.base) >= 4 ? select('Path', 'skills.' + d.name + '.path', Object.keys(d.paths), 'Choose a path') + (s.path ? stepper(d.name, 'path', s.path + ' tier', n(s.ptier)) + opens(n(s.ptier)) : '') : ''}
     </div>`;
   };
   const group = g => {
@@ -285,6 +291,7 @@ function skillsTab(T) {
   };
   return `
   <section class="points"><div class="row3">${stat('Points earned', T.earned)}${stat('Spent', T.spent)}<div class="calc"><span>Remaining</span><b class="${left < 0 ? 'warn' : ''}">${left}</b></div></div>
-    <p class="note">${T.points.start} at level 1, +1 each level, +1 bonus at every 5th level${T.points.magic ? `, +1 ${esc(current.race)} magic point` : ''}${T.points.fromTraits ? `, +${T.points.fromTraits} from background traits` : ''}.</p></section>
+    <p class="note">${T.points.start} at level 1, +1 each level, +1 bonus at every 5th level${T.points.magic ? `, +1 ${esc(current.race)} magic point` : ''}${T.points.fromTraits ? `, +${T.points.fromTraits} from background traits` : ''}.</p>
+    ${PrimordiumCharacter.pathProblems(current).map(x => `<p class="note warn">${esc(x)}</p>`).join('')}</section>
   ${['Physical', 'Mental', 'Attribute', 'Other'].map(group).join('')}`;
 }

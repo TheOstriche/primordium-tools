@@ -3478,6 +3478,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Basic",
   "hp": 10,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3503,6 +3504,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 35,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3528,6 +3530,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 35,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3553,6 +3556,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 80,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3578,6 +3582,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 95,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3603,6 +3608,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Excellent",
   "hp": 120,
   "armor": 6,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -3828,6 +3834,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 140,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -4170,6 +4177,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 27,
   "armor": 3,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -4195,6 +4203,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 105,
   "armor": 3,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -4220,6 +4229,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 95,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -4245,6 +4255,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 27,
   "armor": 3,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {
@@ -4320,6 +4331,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 27,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4345,6 +4357,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 30,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4370,6 +4383,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 30,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4395,6 +4409,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 70,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral-Evil",
   "stats": {
@@ -4420,6 +4435,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 300,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral-Evil",
   "stats": {
@@ -4728,6 +4744,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 45,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral-Evil",
   "stats": {
@@ -4753,6 +4770,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 100,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Lawful-Evil",
   "stats": {
@@ -4829,6 +4847,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 34,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4854,6 +4873,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 37,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4879,6 +4899,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 92,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -4904,6 +4925,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 360,
   "armor": 4,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Lawful-Neutral",
   "stats": {
@@ -5123,6 +5145,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Good",
   "hp": 37,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral-Evil",
   "stats": {
@@ -5612,6 +5635,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 47,
   "armor": 2,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -5637,6 +5661,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Great",
   "hp": 102,
   "armor": 6,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Chaotic-Neutral",
   "stats": {
@@ -5776,6 +5801,7 @@ window.PRIMORDIUM_NPCS = [
   "tactics": "Fair",
   "hp": 45,
   "armor": 1,
+  "wornArmor": true,
   "size": "Average",
   "alignment": "Neutral",
   "stats": {

@@ -60,14 +60,15 @@ function itemSheet(id) {
   const armorFields = `<div class="row2">
       <label class="field"><span>Slot</span><select name="slot">${LISTS.armorSlots.map(v => opt(v, it.slot)).join('')}</select></label>
       <label class="field"><span>Weight</span><select name="weight">${['light', 'heavy'].map(v => opt(v, it.weight || 'heavy')).join('')}</select></label></div>`;
-  const weaponFields = `<label class="field"><span>Weapon type</span><select name="wtype">${LISTS.weapons.map(v => opt(v, it.wtype)).join('')}</select></label>`;
+  const weaponFields = `<label class="field"><span>Weapon type</span><select name="wtype">${LISTS.weapons.map(v => opt(v, it.wtype)).join('')}</select></label>
+    <label class="field"><span>Held in</span><select name="hand"><option value="main">Main hand, or both</option><option value="off" ${it.hand === 'off' ? 'selected' : ''}>Off hand</option></select></label>`;
   const common = `<div class="row2">
       <label class="field"><span>Material (sets tier)</span><select name="material" id="matPick"><option value="">Choose</option>
         ${PrimordiumItems.DATA.materials.map(({ tier: t, name: m }) => `<option value="${m}" data-tier="${t}" ${m === it.material ? 'selected' : ''}>${m} (Tier ${t})</option>`).join('')}</select></label>
       ${input('Tier', 'tier', it.tier ?? 0, num + ' id="tierBox"')}</div>
     <div class="row2">${k === 'armor' ? input('Armor value', 'armor', it.armor, num + ' placeholder="Shield: leave blank"') : input('AP', 'ap', it.ap, num)}${input('Condition', 'cond', it.cond, num)}</div>
     ${input('Enchantments or special effects', 'special', it.special || '', 'placeholder="For example Flame Brand, rank 1"')}
-    <p class="note">${k === 'weapon' ? 'A weapon adds its tier to one strike per attack.' : 'Shields add their tier to block rolls. Worn armor adds into your armor total.'}</p>`;
+    <p class="note">${k === 'weapon' ? 'A weapon\'s tier is part of your Damage bonus. Off-hand abilities use the weapon in your off hand.' : 'Shields add their tier to block rolls. Worn armor adds into your armor total.'}</p>`;
   openSheet(`<h2>${it.equipped || it.kind ? 'Edit' : 'Equip'} ${esc(it.name)}</h2><form id="equipForm" data-id="${id}">
     ${input('Name', 'name', it.name)}
     <label class="field"><span>Kind</span><select name="kind" id="kindPick"><option value="">Choose</option>

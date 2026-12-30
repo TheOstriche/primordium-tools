@@ -4,7 +4,7 @@
 (function (root) {
   const D = root.PRIMORDIUM_DATA;
   const SK = Object.fromEntries(D.skills.map(s => [s.name, s]));
-  const { STATS, STAT_KEYS: STATK } = root.PrimordiumCore;
+  const { STATS, STAT_KEYS: STATK, UNARMED, PATH_TIER_LEVELS, maxPathTier } = root.PrimordiumCore;
   const n = v => Number(v) || 0;
 
   // Every ability and perk a character's skill tiers grant.
@@ -17,6 +17,20 @@
     }
     return out;
   }
+
+  // What a character can do without training (owner, 2026-12-30): the Tier 0 basic attack of each equipped weapon whose skill
+  // they never trained, and an unarmed strike. A bow or crossbow brings what its attack needs (its Tier 0 accuracy, and
+  // reloading). Off-hand attacks and everything above Tier 0 still take training.
+  function untrained(c) {
+    const held = (c.items || []).filter(i => i.equipped && i.kind === 'weapon').map(i => i.wtype);
+    const skills = D.skills.filter(s => s.group === 'Physical' && held.includes(s.name) && !(n(((c.skills || {})[s.name] || {}).base) > 0));
+    return [...skills.flatMap(s => (s.base[0] || []).filter(i => i.kind === 'perk' || (i.type === 'Standard' && i.rarity === 'Basic')).map(i => ({ ...i, skill: s.name, tierLabel: 'Untrained' }))),
+      { ...UNARMED, tierLabel: 'Untrained' }];
+  }
+
+  // Skills with a higher path tier than the character's level allows, as sentences.
+  const pathProblems = c => Object.entries(c.skills || {}).filter(([k, s]) => SK[k] && s.path && n(s.ptier) > maxPathTier(c.level))
+    .map(([k, s]) => `${k}: ${s.path} Tier ${n(s.ptier)} needs level ${PATH_TIER_LEVELS[Math.min(4, n(s.ptier))]}.`);
 
   // A background trait's effect on stats or HP ("+1 Strength", "+5 HP").
   function traitFx(t) {
@@ -81,12 +95,21 @@
   // (null for Shield). Counts equipped items, the traits and perks that always apply, and the sheet's own "other" field.
   // Bonuses with a condition are temporary (../shared/core.js), so they are left to the player.
   const ALWAYS = /^\+(\d+) (?:Damage|attack) bonus with (all physical weapons|fire spells|frost spells|shock spells)/i;
-  function damageBonus(c, skill, statKey) {
+  // hand: 'main', 'off', or 'both' (Core.handOf); a weapon marked hand: 'off' on the sheet is in the off hand. With only
+  // one of the two hands filled, that weapon counts.
+  function damageBonus(c, skill, statKey, hand = 'main') {
+    if (skill === UNARMED.skill) {   // no weapon, so no tier, path, or weapon trait: Strength and the sheet's own field
+      const stat = core(c).st[UNARMED.stat], always = n(c.dmgOther);
+      return { stat, tier: 0, path: 0, always, total: stat + always, held: false };
+    }
     const d = SK[skill], s = (c.skills || {})[skill] || {}, st = core(c).st, magic = d.group === 'Mental';
     const worn = (c.items || []).filter(i => i.equipped), names = new Set(granted(c).filter(i => i.kind === 'perk').map(i => i.name));
     const best = list => list.reduce((a, i) => Math.max(a, n(i.tier)), 0);
     const held = worn.filter(i => skill === 'Shield' ? i.slot === 'Shield' : i.kind === 'weapon' && i.wtype === (magic ? 'Magic focus' : skill));
-    const tier = best(held) + (skill === 'Crossbow' && held.length && names.has('Augmented Crossbow') ? 2 : 0);
+    const off = held.filter(i => i.kind === 'weapon' && i.hand === 'off'), main = held.filter(i => !off.includes(i));
+    const mainTier = best(main.length ? main : off), offTier = best(off.length ? off : main);
+    const handTier = hand === 'off' ? offTier : hand === 'both' ? Math.floor((mainTier + offTier) / 2) : mainTier;
+    const tier = handTier + (skill === 'Crossbow' && held.length && names.has('Augmented Crossbow') ? 2 : 0);
     let always = n(c.dmgOther);
     for (const t of c.traits || []) {
       const m = String(t.effect).match(ALWAYS); if (!m) continue;
@@ -96,8 +119,8 @@
     if (skill === 'Crossbow' && names.has('Heavy Weapon Expert')) always += Math.floor(Math.max(0, st.STR) / 2);
     if (skill === 'Crossbow' && names.has('Armored Artillery')) always += Math.floor(best(worn.filter(i => i.kind === 'armor' && i.slot !== 'Shield')) / 2);
     const stat = statKey ? st[statKey] : 0, path = n(s.ptier);
-    return { stat, tier, path, always, total: stat + tier + path + always, held: held.length > 0 };
+    return { stat, tier, path, always, total: stat + tier + path + always, held: held.length > 0, offHand: off.length > 0 };
   }
 
-  root.PrimordiumCharacter = { SK, STATS, granted, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, damageBonus };
+  root.PrimordiumCharacter = { SK, STATS, granted, untrained, pathProblems, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, damageBonus };
 })(typeof window !== 'undefined' ? window : globalThis);

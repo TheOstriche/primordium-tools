@@ -11,6 +11,8 @@ The full rules are in the Game Guide 2.0 and NPC Guide 2.0. This is what the GM 
 
 ## Movement and grid
 - Standard movement: 5M + Speed (minimum 2M). Optional Speed roll instead: D10 + Speed, take the result, minimum 2M.
+- Leaving melee range: when someone leaves a creature's or character's melee range by their own movement, that one may use its one reaction to strike them once with D6, with any melee weapon or bare hands, and half its Damage bonus. It can not dodge or block for the rest of that phase. Being pushed or thrown does not trigger it, and neither does movement that says it triggers no reactions. What a creature without a Damage bonus adds is not decided yet: until then, roll the D6 alone.
+- Reach: Spear, Greatsword, Battle Axe and Warhammer 2M; every other melee weapon and bare hands 1M. Creatures keep the range in their attacks.
 - Charge: at least 4M in a straight line toward a target, then attack it the same turn.
 - Difficult terrain costs double movement.
 - Grid: 1 square = 1M. Sizes: Tiny 4 per square, Small 2 per square, Average 1 square, Large 2 squares, Huge 4 squares (2x2), Massive 9 squares (3x3).
@@ -37,8 +39,11 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - Beasts and non-humanoids deal their listed damage exactly (no stats added).
 - Humanoids use player skills: their stat block lists a combat skill, skill tier, damage stat, and weapon tier instead of fixed attacks. The GM resolves their attacks from the Skill Guide; the tool should allow typing in a damage total.
 - **Damage bonus** (players and humanoids): damage stat + weapon or magic focus tier + path tier in that skill + bonuses that always apply. It replaces the old modifier per die.
+- Two weapons: an off-hand ability uses the bonus of the weapon in the off hand; an ability written to use both weapons uses the average of the two, rounded down; everything else uses the main hand. Two hands: Greatsword, Battle Axe, Warhammer (one with Heavy Grip), Bow, Crossbow. One hand: Sword, Dagger, One Handed Axe, Mace, Spear.
+- Without training: anyone can use a weapon's Tier 0 basic attack, with their normal Damage bonus.
+- Unarmed strike: a Standard attack anyone can use with no weapon. Strike once with D6; its damage stat is Strength.
 - After rolling, the attacker hands the bonus out among the attack's strikes, all on one or split. Each strike can have its own target. A failed strike takes none. The tool puts an NPC's bonus on its best strike.
-- The ability's rarity multiplies the bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities and strikes from perks get half. Round down once, at the end.
+- The ability's rarity multiplies the bonus: Rare x1.5, Epic x2, Legendary x3, Mythic x4. Quick and Defensive abilities and strikes from perks get half. The multiplier always uses the rarity printed on the ability. Round down once, at the end.
 - An ability that strikes over several phases (or is kept up from phase to phase) gets its rarity multiplier in the first phase only; after that it uses the plain bonus.
 - Temporary bonuses (an ally's help, an elixir, a stat raised in the fight, a perk with a condition) are added once per attack after the multiplier, and are never multiplied or halved.
 - Area attacks: one roll for everyone hit, and the ability's one bonus is shared out among the targets.
@@ -52,6 +57,15 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 ## Defense
 - Dodge: Agility contest against the attacker; ties go to the attacker. A failed dodge takes 1.5x damage.
 - Block: roll the block die (plus shield tier) and subtract it. A natural 1 fails a block or dodge.
+- Cover: ranged weapons lose 20% accuracy against the target, and it gets +2 to dodge spells that need a clear line to it.
+- Condition: a failed strike costs the weapon 1 Condition; a critical hit costs the target's worn armor 1.
+- Enemy armor: armor a creature wears has Condition by the player rule, 10 + 3 per material tier (the tool uses the weapon tier in its stat block). At 0 its armor value is gone. Hide, scale, shell, and metal or stone bodies can not be broken.
+
+## Wards
+- A ward takes damage first; armor then reduces what gets through. Wards block magic too, so a newly cast psychic attack has to get through the ward.
+- Each caster keeps one ward at a time unless a perk or ability gives more; casting another replaces it. Free and passive wards do not count toward this. Wards from different casters stack.
+- An attack absorbed by a ward adds no stacks. If damage gets through as the ward breaks, that hit can. Stacks and effects from before the ward stay, and keep hurting the HP behind it.
+- A front ward (Lesser, Apprentice, Grand) does not stop attacks from the side or behind. A full-body ward (Complete, Sacrificial), or one with no size given, covers every side.
 
 ## Stacks and recovery
 - Damaging stacks (Bleed, Flame, Poison, Acid): 1D4 each at end of phase, no modifier, ignores armor.
@@ -59,11 +73,17 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 - Frozen: 3+ stacks = Chilled (no Defensive; Quick only as Standard). More stacks than the stack limit = frozen solid (no actions).
 - Paralysis: -1 Strength and Agility per stack; more stacks than the stack limit = paralyzed (no actions).
 - Calm, Anger, Fear: more stacks than half the stack limit forces a Knowledge check against 1D10 + stacks (calmed: no offensive action; enraged: attacks whatever is closest; terrified: flees; for a phase).
+- Held or pinned (the same thing): can fight, but can not move, dodge, block, or use channeled abilities. One Strength contest each phase to break free, at no action.
+- Stunned: can not act.
+- Invisible: works like hiding. An enemy must win a Perception contest before targeting them; their first attack is a sneak attack and ends it.
+- "Entity with knowledge": anything with a mind, wolves included. Mindless creatures (slimes, strawmen) do not count.
 - Recovery: D4 on the entity's turn. Needs 4 after a new stack, dropping by 1 each phase to a minimum of 2. A 1 never recovers. Damaging stacks lose 3 or half (whichever is more); other stacks lose half.
 
 ## Dying
-- At 0 HP or below a character is downed: no actions, and a 3-phase death clock starts. Each hit while downed removes a phase.
-- Stabilize: an adjacent ally's Standard action and a Knowledge check of 6+ stops the clock.
+- At 0 HP or below (they count the same) a character is downed: no actions, and a 3-phase death clock starts. Each hit while downed removes a phase.
+- Stabilize: an adjacent ally's Standard action and a Knowledge check of 6+ stops the clock. A hit on a stabilized character starts it again with the phases that were left.
+- Coming back during the fight: an adjacent ally's healing potion, once per fight for each character, or Deep Healing (Restoration Base Tier 4), at range with no limit, within the 3 phases. Healing starts from 0 HP. Perks that bring a character back work as written.
+- Outside combat a healer can bring a downed character back to normal, as long as they have not died.
 - When the clock runs out, the character dies.
 
 ## Suggested target numbers (GM only)
@@ -104,6 +124,9 @@ The three middle columns are for four players. Below Standard is Easy.
 - A fight usually spends 5 to 8 cards per player.
 - A party without Restoration: keep most fights Easy or Standard and include Healing Potions in early rewards.
 
+## Path tiers
+- Each path tier has a minimum character level: Path Tier 1 at level 5, Tier 2 at level 8, Tier 3 at level 11, and Tier 4 at level 14. From level 14, only skill points limit any path. This is for player characters; a creature's skill tier is in its stat block.
+
 ## Rewards
 - One Standard Encounter (SE) is the XP of one Standard enemy built for the party's level.
 - Marks: about 10 x party level marks per player for each SE of a fight.
@@ -118,7 +141,7 @@ The three middle columns are for four players. Below Standard is Easy.
 - Until abilities are tagged Quick or Defensive, every enemy ability is treated as Standard.
 - Enemies are defeated at 0 HP (no death clock); only players are downed.
 - Stack damage at the end of a phase does not count as a hit on a downed character.
-- Damage order: armor per strike (less AP), then a failed dodge x1.5, then resistance, then block.
+- Damage order: wards, then armor per strike (less AP), then a failed dodge x1.5, then resistance, then block.
 - A cooldown of N phases means the ability is unavailable for the next N phases (used in phase P, ready in phase P + N + 1).
 - A Boss's damage budget covers both of its turns in a phase, so each ability is budgeted at half.
 - Race stat arrays are in the order Strength, Agility, Knowledge, Speed, Perception, Speech.

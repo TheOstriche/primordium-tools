@@ -18,6 +18,7 @@ function stepSkill(k, kind, by) {
   } else {
     const nv = Math.min(4, Math.max(0, n(s.ptier) + by));
     if (nv === n(s.ptier)) return;
+    if (by > 0 && nv > Core.maxPathTier(current.level)) return toast([`Path Tier ${nv} opens at level ${Core.PATH_TIER_LEVELS[nv]}`, `${current.name} is level ${n(current.level)}.`]);
     items = tierItems(current, k, 'path', by > 0 ? nv : n(s.ptier));
     s.ptier = nv;
     head = by > 0 ? `${k}: ${s.path} Tier ${nv}` : `${k} lowered to ${s.path} Tier ${nv}`;
@@ -93,7 +94,7 @@ const ACTS = {
   endcombat() {
     FX.mood('calm');
     current.aug = current.aug.filter(a => a.cat === 'stack' || isShards(a));   // stacks stay until treated
-    current.death = 0;
+    Object.assign(current, { death: 0, stable: false, potionUsed: false });
     DK.act(deckState(current), deckBuild(current), 'combat');
     toast(['Combat ended', 'Resources, conditions, and temporary stat effects cleared. Stacks remain until treated, and Soul Shards are kept.', 'Once-per-combat card abilities are ready again.']);
     rerender();
@@ -110,7 +111,7 @@ const ACTS = {
     FX.mood('breather');
   },
   rest() {   // everything restored, deck reshuffled, back to standard mode
-    Object.assign(current, { hpCur: totals(current).maxhp, hpTemp: 0, aug: current.aug.filter(isShards), death: 0, breather: false, mode: 'standard' });
+    Object.assign(current, { hpCur: totals(current).maxhp, hpTemp: 0, aug: current.aug.filter(isShards), death: 0, stable: false, potionUsed: false, breather: false, mode: 'standard' });
     DK.act(deckState(current), deckBuild(current), 'rest');
     toast(['Full rest taken', 'HP restored, effects cleared (Soul Shards kept), deck reshuffled, breather ready.']);
     rerender();
@@ -125,6 +126,9 @@ const ACTS = {
     leave();
   }
 };
+
+// Back above 0 HP: the death clock is over.
+const standUp = before => { if (before <= 0 && n(current.hpCur) > 0) Object.assign(current, { death: 0, stable: false }); };
 
 /* ---------- taps: [data attribute, handler(dataset, button)]; the first match wins ---------- */
 const TAPS = [
@@ -146,6 +150,7 @@ const TAPS = [
   ['hp', d => {   // −1 / +1 HP; healing stops at maximum HP (extra HP goes in Temporary HP)
     const before = n(current.hpCur), by = Number(d.hp);
     current.hpCur = by > 0 ? Math.min(Math.max(before, totals(current).maxhp), before + by) : before + by;
+    standUp(before);
     rerender();
     hpFx(before);
   }],
@@ -162,9 +167,11 @@ const TAPS = [
   ['death', d => {   // tap a pip to set the clock there; tap the last lit pip to step back
     const was = current.death, i = Number(d.death);
     current.death = current.death >= i ? i - 1 : i;
+    current.stable = false;   // a clock that moves is running again
     rerender();
     if (current.death > was) FX.beat($(`[data-death="${current.death}"]`));
   }],
+  ['down', d => { if (['stable', 'potionUsed'].includes(d.down)) { current[d.down] = !current[d.down]; rerender(); } }],
   ['del', d => { const [k, i] = d.del.split('.'); current[k].splice(Number(i), 1); rerender(); }],
   ['equip', d => {
     const it = current.items.find(i => i.id === d.equip);
@@ -207,7 +214,7 @@ let hpTyped = null;
 document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.p === 'hpCur') hpTyped = n(current && current.hpCur); });
 document.addEventListener('change', e => {
   const t = e.target, id = t.id;
-  if (t.dataset.p === 'hpCur' && hpTyped != null) { const before = hpTyped; hpTyped = null; setTimeout(() => hpFx(before)); }
+  if (t.dataset.p === 'hpCur' && hpTyped != null) { const before = hpTyped; hpTyped = null; standUp(before); save(); setTimeout(() => hpFx(before)); }
   if (id === 'traitPick' && t.value) {
     const tr = D.traits.find(x => x.name === t.value);
     current.traits.push({ ...tr });
@@ -239,6 +246,9 @@ const FORMS = {
     const it = current.items.find(i => i.id === f.dataset.id), wasEq = it.equipped, num = v => v === '' || v == null ? '' : n(v);
     Object.assign(it, { name: fd.name || it.name, kind: fd.kind, slot: fd.slot, weight: fd.weight, wtype: fd.wtype, material: fd.material,
       tier: n(fd.tier), armor: num(fd.armor), ap: num(fd.ap), cond: num(fd.cond), special: fd.special, desc: fd.desc });
+    // A weapon that needs both hands is never in the off hand alone.
+    const oneHanded = !Core.TWO_HANDED.includes(fd.wtype) || (fd.wtype === 'Warhammer' && has(current, 'Heavy Grip'));
+    if (fd.kind === 'weapon' && fd.hand === 'off' && oneHanded) it.hand = 'off'; else delete it.hand;
     if (!fd.kind) { toast(['Choose armor or weapon to equip it']); return itemSheet(it.id); }
     it.equipped = true;
     sheet.close();

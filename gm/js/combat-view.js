@@ -499,10 +499,12 @@
         Combat.log(cb, c.name + ' takes ' + total + '.');
       });
     };
-    const heal = () => {
+    const heal = how => {
       const total = numbers().reduce((a, b) => a + b, 0);
-      if (total) act(() => { Combat.heal(cb, c, total); Combat.log(cb, c.name + ' heals ' + total + '.'); });
+      if (!total) { if (how) toast('Type the amount healed first.'); return; }
+      act(() => { if (Combat.heal(cb, c, total, how)) Combat.log(cb, c.name + ' heals ' + total + (how === 'potion' ? ' from a potion.' : '.')); });
     };
+    const downed = Combat.isDowned(c) && !c.dead;
     amount.addEventListener('keydown', e => { if (e.key === 'Enter') hit(); });
 
     let status = null;
@@ -515,19 +517,28 @@
           }
           Combat.log(cb, c.name + ' is back (GM).');
         }) }, 'Undo'));
-    } else if (Combat.isDowned(c)) {
+    } else if (downed) {
       status = h('div.status',
         h('strong', c.stabilized ? 'Downed, stabilized.' : 'Downed. Death clock: ' + c.deathClock + ' phase' + (c.deathClock === 1 ? '' : 's') + '.'),
-        h('p.small.muted', 'Each hit removes a phase. An adjacent ally stabilizes with a Standard action and a Knowledge check of 6+.'),
-        !c.stabilized ? h('button.small', { onclick: () => act(() => Combat.stabilize(cb, c)) }, 'Stabilized') : null);
+        h('p.small.muted', c.stabilized ? 'A hit starts the clock again with the ' + c.deathClock + ' left. To bring them back, type the amount healed, then:'
+          : 'Each hit removes a phase. An adjacent ally stabilizes with a Standard action and a Knowledge check of 6+. To bring them back, type the amount healed, then:'),
+        h('div.row',
+          h('button.small', { disabled: !!c.potionUsed, title: 'From an adjacent ally, once per fight for each character', onclick: () => heal('potion') }, c.potionUsed ? 'Potion used' : 'Potion'),
+          h('button.small', { title: 'Restoration Base Tier 4, or a perk that brings them back', onclick: () => heal('deep') }, 'Deep Healing or perk'),
+          !c.stabilized ? h('button.small', { onclick: () => act(() => Combat.stabilize(cb, c)) }, 'Stabilized') : null));
     }
     return h('div.section.hp-block',
       h('div.hp-big', String(c.hp), h('span.muted', ' / ' + c.maxHp + ' HP')),
       h('div.hp-bar', h('span', { style: 'width:' + pct * 100 + '%', class: pct <= 0.25 ? 'low' : '' })),
       h('div.row', amount,
         h('button', { onclick: hit }, enemy ? 'Hit' : 'Damage'),
-        h('button.ghost', { onclick: heal }, 'Heal')),
+        downed ? null : h('button.ghost', { onclick: () => heal() }, 'Heal')),
       options,
+      c.armorCond != null ? h('label.inline.small', { title: 'At 0 its armor breaks and counts for nothing. A critical hit costs it 1.' }, 'Worn armor Condition',
+        h('input.tiny-num', { type: 'number', min: 0, value: c.armorCond, onchange: e => act(() => {
+          c.armorCond = Math.max(0, parseInt(e.target.value, 10) || 0);
+          Combat.log(cb, c.name + (c.armorCond ? "'s armor is at " + c.armorCond + ' Condition.' : "'s armor breaks."));
+        }) }), h('span.muted', '/ ' + c.armorCondMax + (c.armorCond ? '' : ' · broken'))) : null,
       status);
   }
 
@@ -756,7 +767,7 @@
     const para = c.stacks.Paralysis ? c.stacks.Paralysis.n : 0;
     return h('div.section',
       h('div.stat-chips',
-        h('span.chip', 'Armor ', h('strong', String(c.armor || 0))),
+        h('span.chip', 'Armor ', h('strong', String(Combat.armorOf(c)))),
         h('span.chip', 'Move ', h('strong', Combat.movement(c) + 'M')),
         GameData.STATS.map(k => {
           const v = (c.stats[k] || 0) - ((k === 'STR' || k === 'AGI') ? para : 0);
@@ -834,7 +845,9 @@
           e.text + (e.phases == null ? '' : ' (' + e.phases + ')'),
           h('button.icon.ghost.tiny', { title: 'Remove', onclick: () => act(() => { c.effects.splice(i, 1); }) }, '×')))),
       h('div.row.tight', text, phases, h('button.small', { onclick: add }, 'Add')),
-      c.conditions.includes('Disoriented') ? h('p.small.muted', 'Disoriented: the tactics roll drops one rarity; with Basic tactics it can not use abilities.') : null);
+      c.conditions.includes('Disoriented') ? h('p.small.muted', 'Disoriented: the tactics roll drops one rarity; with Basic tactics it can not use abilities.') : null,
+      c.conditions.includes('Held') ? h('p.small.muted', 'Held: can fight, but can not move, dodge, block, or use channeled abilities. One Strength contest each phase to break free, at no action.') : null,
+      c.conditions.includes('Stunned') ? h('p.small.muted', 'Stunned: can not act.') : null);
   }
 
   // ---------- Ending combat ----------

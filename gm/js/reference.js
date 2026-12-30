@@ -85,7 +85,7 @@
       Object.entries(skill.base || {}).map(([tier, list]) => tierBlock(tier === '0' ? 'Tier 0' : 'Base Tier ' + tier, list)),
       Object.entries(skill.paths || {}).map(([path, tiers]) => h('div.path',
         h('h2', path + ' path'),
-        Object.entries(tiers).map(([tier, list]) => tierBlock('Path Tier ' + tier, list)))));
+        Object.entries(tiers).map(([tier, list]) => tierBlock('Path Tier ' + tier + ' (from level ' + PrimordiumCore.PATH_TIER_LEVELS[tier] + ')', list)))));
   }
 
   function entryCard(e) {
@@ -171,6 +171,7 @@
       h('div.sb-grid',
         sbStat('HP', n.hp != null ? n.hp : '—'),
         sbStat('Armor', n.armor || 0),
+        Combat.wornCondition(n) != null ? sbStat('Armor Condition', Combat.wornCondition(n)) : null,
         sbStat('Tactics', n.tactics),
         sbStat('XP', fmt(n.xp != null ? n.xp : Rules.xpFor(n.role, Rules.builtFor(n)), 2)),
         sbStat('Move', Math.max(2, 5 + (n.stats.SPD || 0)) + 'M'),

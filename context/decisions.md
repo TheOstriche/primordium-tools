@@ -356,3 +356,155 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Why: The owner prefers how it worked before the move: changes facilitated by the owner through GitHub Desktop. Claude can now reach the owner's local folder from the web project, which was the obstacle behind D-038.
 - Alternatives considered: pull requests merged on GitHub (D-038, used for pull requests 1 to 3).
 - Resolves: none; replaces D-038
+
+## D-047: Path tiers have minimum character levels
+- Date: 2026-12-30 · Session: S-007
+- Status: active
+- Decision: Path Tier 1 opens at character level 5, Tier 2 at 8, Tier 3 at 11, Tier 4 at 14. The minimum goes by the character's level, not by path, so from level 14 every path is limited only by skill points. Base tiers have no minimum. The levels are `PATH_TIER_LEVELS` in `shared/core.js`; the rule is in `shared/guide-data.js` (Leveling and XP) and `gm/docs/rules.md` (Path tiers). The sheet does not raise a path tier early; a saved character already above its level keeps its tiers and shows a warning.
+- Why: The owner: nobody should rush to the end of a path, but later paths should have no limit. Before, a focused character finished a path by level 7, where the enemy budget expects level 15 or 16.
+- Alternatives considered: tiers at 8, 11, 14 and 14; path tiers costing 2 points; keeping the pace and rebuilding the enemy budget.
+- Resolves: review item B1 (the encounter table and creature levels: Q-024)
+
+## D-048: Sneak and critical damage keep multiplying the dice and the Damage bonus
+- Date: 2026-12-30 · Session: S-007
+- Status: active
+- Decision: No change. The extra damage of a sneak attack or critical hit counts the dice and the Damage bonus given to that strike, as in D-027.
+- Why: The owner's choice, made with the numbers in view: the strongest sneak attack averages 307 at level 16, against 200 HP for a budget Elite.
+- Alternatives considered: multiplying the dice only (Claude's recommendation); capping the extra at +100%.
+- Resolves: review item B6
+
+## D-049: The rarity multiplier uses the printed rarity
+- Date: 2026-12-30 · Session: S-007
+- Status: active
+- Decision: "The multiplier always uses the rarity printed on the ability." An effect that raises or lowers an ability's rarity (Disoriented, Clarity of Mind, Mechanical Savant) changes the card it needs, not its damage.
+- Why: The owner agreed. Otherwise being disoriented would make a character hit harder, and the two helpful effects would weaken the ally they help.
+- Alternatives considered: multiplying by the changed rarity.
+- Resolves: review item B7
+
+## D-050: The five details of the Damage bonus are confirmed
+- Date: 2026-12-30 · Session: S-007
+- Status: active
+- Decision: Defensive abilities count as reactions and get half the bonus. A failed strike can be given none of it. The bonus is never below 0. It rounds down once, at the end. The GM tool puts an NPC's whole bonus on its best strike.
+- Why: The owner: all five are right as written.
+- Alternatives considered: none recorded.
+- Resolves: A-010
+
+## D-051: Fighting without training or without a weapon
+- Date: 2026-12-30 · Session: S-007
+- Status: active
+- Decision: Anyone can use a weapon's Tier 0 basic attack without training, with their normal Damage bonus. Anyone can make an unarmed strike: a Standard attack, one strike with D6, with Strength as its damage stat. The sheet offers the basic attack of each equipped weapon the character has not trained, and the unarmed strike. How the apps fill in the details is in A-013.
+- Why: The owner. It uses attacks already written and leaves nobody without an attack. The D6 is the owner's own number.
+- Alternatives considered: half the Damage bonus when untrained; training required; an unarmed strike of one or two D4s (Claude's suggestions); no unarmed strike.
+- Resolves: review item D8
+
+## D-052: Wards
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: A ward takes damage first; armor reduces what gets through. "Only one ward may exist from a caster at one time unless given a specific capacity through a perk or otherwise. A free or passive ward does not count as being cast from a caster." Wards from different casters stack. Conditions from before the ward stay; new stacks can not be applied while the ward absorbs the damage. Wards block magic, so a newly cast psychic attack has to get through first. Attacks from the side or behind go around a front ward; full-body wards, and wards with no size given, cover every side.
+- Why: The owner's rulings, partly in their own words. Stacks come from damage to the actual character, and the ward absorbs that damage.
+- Alternatives considered: none recorded.
+- Resolves: review item D2 (readings: A-014)
+
+## D-053: Armor an enemy wears has Condition
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: The player rule: 10 + 3 per material tier. At 0 the armor value is gone. Hide, scale and shell can not be broken. In the data, 26 creatures are marked `wornArmor`; the GM tool shows and tracks the Condition.
+- Why: The owner's choice. The Mace and Warhammer abilities that damage armor had nothing to hit.
+- Alternatives considered: none recorded.
+- Resolves: review item D3 (readings: A-014; enemy weapons: Q-037)
+
+## D-054: A strike when someone leaves your melee range
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: When someone leaves your melee range by their own movement, you may use your one reaction for one D6 strike with any melee weapon or bare hands, with half the Damage bonus. You then can not dodge or block that phase. Dangerous Reach stays separate: it triggers when someone enters reach.
+- Why: The owner: "Go with option 1." Twelve abilities and creatures avoid movement reactions that nothing defined.
+- Alternatives considered: none recorded.
+- Resolves: review item D4 (what creatures add: Q-035)
+
+## D-055: Cover
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: Ranged weapons lose 20% accuracy against someone in cover, and they get +2 to dodge spells that need a clear line to them.
+- Why: The owner's choice.
+- Alternatives considered: none recorded.
+- Resolves: review item D6
+
+## D-056: Invisible works like hiding
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: Enemies must win a Perception contest before targeting an invisible character. Its first attack is a sneak attack and ends the invisibility.
+- Why: The owner's choice.
+- Alternatives considered: none recorded.
+- Resolves: review item D7
+
+## D-057: Two weapons and two hands
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: "If the ability is specifically offhand it uses offhand bonus. If the ability uses both weapons and is written clearly as both, take the average rounded down of the two." Everything else uses the main hand. Two hands: Greatsword, Battle Axe, Warhammer (one with a perk), Bow, Crossbow. One hand: Sword, Dagger, One Handed Axe, Mace, Spear. A weapon on the sheet can be marked as held in the off hand; `handOf` in `shared/core.js` reads which hand an ability uses.
+- Why: The owner's words for the bonus. The hands list was shown to the owner without objection.
+- Alternatives considered: none recorded.
+- Resolves: review item D9 (hands: A-014)
+
+## D-058: Gear wears out
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: A failed strike costs the weapon 1 Condition. A critical hit against you costs your armor 1.
+- Why: The owner's choice. Before, only three creatures damaged gear, so repairs hardly mattered.
+- Alternatives considered: none recorded.
+- Resolves: review item D10
+
+## D-059: An entity with knowledge is anything with a mind
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: Animals such as wolves count. Mindless creatures, such as slimes and strawmen, do not. No creature is marked mindless until the owner approves a list (Q-036).
+- Why: The owner's choice.
+- Alternatives considered: none recorded.
+- Resolves: review item D11
+
+## D-060: Ranges of the basic spells
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: 5M: Flames, Unyielding Flames, Frost, Biting Frost, Spark, Surging Spark. 10M: Scorching Blast, Cold Snap, Lightning Bolt, Soul Barrage, Soul Tear. Scorching Blast's description no longer says "melee range", which would contradict its 10M.
+- Why: The owner's choice.
+- Alternatives considered: none recorded.
+- Resolves: review item D12
+
+## D-061: Reach of melee weapons
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: Spear, Greatsword, Battle Axe and Warhammer reach 2M. Every other melee weapon, and an unarmed strike, reach 1M.
+- Why: The owner's choice.
+- Alternatives considered: none recorded.
+- Resolves: review item D13
+
+## D-062: Held, pinned and stunned
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: Held or pinned: "Can fight, can not use channel abilities, can not block. Single strength challenge each phase they are pinned." Stunned: unable to act, as Soul Tear says.
+- Why: The owner's words.
+- Alternatives considered: none recorded.
+- Resolves: review item D14 (readings: A-014)
+
+## D-063: Coming back from being downed
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: 0 HP and below count the same. In a fight, an adjacent ally can use a potion to bring each character back once; Deep Healing works at range with no limit, within the 3 phases. A hit on a stabilized character restarts the clock with the phases that were left. "Outside of combat a healer can revive a character to standard functional status." The sheet has Stabilized and Potion used; the GM tool no longer lets ordinary healing bring someone back.
+- Why: The owner: "That works." Before, a downed player sat out the fight until the party had Restoration Base Tier 4.
+- Alternatives considered: none recorded.
+- Resolves: review items D15 and M8 (readings: A-014)
+
+## D-064: Flame stack and bleed stack are the only names
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: They replace fire stack, bleeding stack and blood stack in all 44 places. Wording only.
+- Why: The owner's choice: one name for one thing. The apps already used Flame and Bleed.
+- Alternatives considered: none recorded.
+- Resolves: the shared stack names in section 2 of the review
+
+## D-065: The encounter table and creature levels stay, and the unarmed details are right
+- Date: 2026-12-30 · Session: S-008
+- Status: active
+- Decision: No change to either after D-047. The four details in A-013 are confirmed.
+- Why: The owner chose "Both are fine", knowing that 6 of 165 creatures would drop a level and that fights at party levels 5 to 8 play slightly easier than their label. Calculated, not playtested.
+- Alternatives considered: rebuilding the 5 to 8 row and the six levels.
+- Resolves: Q-024, A-013

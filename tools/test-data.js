@@ -65,6 +65,11 @@ const told = G.rules.filter(s => ['checks', 'cards', 'death', 'exploration'].inc
 check(told.every(([, v]) => !/\b\d+\+(?!\d)|\babout \d|always (?:fails|succeeds)|Easy \d/i.test(v)), 'the guide text players read gives no target numbers', told.filter(([, v]) => /\b\d+\+(?!\d)|\babout \d|always (?:fails|succeeds)|Easy \d/i.test(v)).map(([k]) => k));
 check(/## Suggested target numbers \(GM only\)\s+\*\*These are suggestions/.test(fs.readFileSync(path.join(root, 'gm/docs/rules.md'), 'utf8')), 'the GM\'s rules hold the suggested target numbers, marked as suggestions');
 
+// One name for each stack (owner, 2026-12-30).
+const oldStacks = [...entries.map(e => [e.name, e.usage + ' ' + e.desc]), ...NPCS.map(n => [n.name, JSON.stringify(n)]), ['guide', JSON.stringify(G)]].filter(([, t]) => /\b(?:fire|bleeding|blood) stack/i.test(t)).map(([w]) => w);
+check(!oldStacks.length, 'flame stacks and bleed stacks go by one name everywhere', oldStacks);
+check(NPCS.every(n => !n.wornArmor || (n.armor > 0 && n.humanoid && /Weapon tier: \d/.test(n.combatSkill))), 'creatures that wear armor have an armor value and a gear tier');
+
 // One name for flat damage bonuses, so it is always clear whether one is multiplied (owner, 2026-12-26).
 const oldWords = [...entries.map(e => [e.where + ' / ' + e.name, e.usage]), ...P.traits.map(t => ['trait ' + t.name, t.effect]), ...NPCS.flatMap(n => (n.abilities || []).map(a => [n.name + ' / ' + a.name, a.text]))]
   .filter(([, t]) => /(?<!sneak )attack bonus|damage modifier|\+\d+ modifier|bonus damage|(?:other|after|knowledge) modifiers/i.test(t)).map(([w]) => w);

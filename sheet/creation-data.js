@@ -42,6 +42,7 @@ window.SHEET_CREATION = {
         ['Levels', 'You start at level 1 and earn XP as you play. Each level needs a little more than the last.'],
         { rule: ['leveling', 'Every level'] }, { rule: ['leveling', 'Every 5th level'] },
         ['Skills and paths', 'Each skill point trains one tier. Past a skill\'s fourth base tier, you choose one of its paths to specialize in.'],
+        { rule: ['leveling', 'Path tiers'] },
         ['Your background', 'Background traits are the one thing that never changes later, so take your time with them.']
       ]
     }

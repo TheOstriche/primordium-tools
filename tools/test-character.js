@@ -50,6 +50,28 @@ const ab = (rarity, type) => Core.abilityBonus(7, { rarity, type });
 check([ab('Basic'), ab('Uncommon'), ab('Rare'), ab('Epic'), ab('Legendary'), ab('Mythic')].join() === '7,7,10,14,21,28', 'rarity multiplies it: Rare x1.5 (rounded down), Epic x2, Legendary x3, Mythic x4');
 check(ab('Common', 'Quick') === 3 && ab('Rare', 'Defensive') === 5 && Core.abilityBonus(7, { kind: 'perk' }) === 3 && Core.abilityBonus(-2, { rarity: 'Epic' }) === 0, 'Quick, Defensive, and perks get half, rounded down once; never below 0');
 
+// Two weapons (owner, 2026-12-30): off-hand abilities use the off hand, abilities with both use the average, the rest the main hand.
+const two = sheet({ items: [held('Dagger', 4), { ...held('Dagger', 1), hand: 'off' }] }), dag = hand => C.damageBonus(two, 'Dagger', 'AGI', hand).tier;
+check([dag(), dag('off'), dag('both')].join() === '4,1,2', 'main hand, off hand, and the average of both, rounded down');
+check(C.damageBonus(sheet({ items: [held('Dagger', 3)] }), 'Dagger', 'AGI', 'off').tier === 3, 'with no weapon marked off-hand, the one equipped counts');
+const byHand = h => D.skills.flatMap(s => [s.base, ...Object.values(s.paths)].flatMap(t => Object.values(t).flat())).filter(i => Core.handOf(i) === h).map(i => i.name).sort().join();
+check(byHand('off') === 'Dagger Off-Hand Attack,One Handed Axe Off-Hand Attack,Sword Off Hand Attack,Unexpected Blade' && byHand('both') === 'Lumberman’s Onslaught,Sprinting Strike', 'off-hand and two-weapon abilities are recognized');
+
+// Without training (owner, 2026-12-30): an equipped weapon's Tier 0 basic attack, and an unarmed strike with Strength.
+const names = c => C.untrained(c).map(i => i.name).join();
+check(names(sheet()) === 'Unarmed Strike' && names(sheet({ items: [held('Sword', 1, false), held('Magic focus', 1)] })) === 'Unarmed Strike', 'with no weapon in hand: an unarmed strike');
+check(names(sheet({ items: [held('Sword', 1)] })) === 'Basic Sword Attack,Unarmed Strike', 'an untrained weapon gives its basic attack, not its off-hand attack');
+check(names(sheet({ items: [held('Sword', 1)], skills: { Sword: { base: 1 } } })) === 'Unarmed Strike', 'a trained weapon is not listed as untrained');
+check(names(sheet({ items: [held('Crossbow', 0)] })) === 'Basic Crossbow Attack,Reload Crossbow,Base Crossbow Accuracy,Unarmed Strike', 'an untrained crossbow can be aimed and reloaded');
+check(D.skills.filter(s => s.group === 'Physical' && s.name !== 'Shield').every(s => C.untrained(sheet({ items: [held(s.name, 0)] })).some(i => i.name === `Basic ${s.name} Attack`)), 'every weapon has a basic attack anyone can use');
+check(C.damageBonus(sheet({ items: [held('Mace', 2)] }), 'Mace', 'STR').total === 3, 'an untrained weapon gets the normal Damage bonus');
+check(C.damageBonus(sheet({ items: [held('Mace', 2)], traits: [{ effect: '+1 Damage bonus with all physical weapons.' }], dmgOther: 1 }), 'Unarmed', 'STR').total === 2 && Core.usesBonus(Core.UNARMED), 'an unarmed strike uses Strength, with no weapon tier or weapon trait');
+
+// Path tiers above the character's level are pointed out, never removed.
+const early = { Sword: { base: 4, path: path0, ptier: 2 } };
+check(C.pathProblems(sheet({ level: 7, skills: early })).join() === `Sword: ${path0} Tier 2 needs level 8.` && !C.pathProblems(sheet({ level: 8, skills: early })).length, 'a path tier above the level is a problem until the level is reached');
+check(C.granted(sheet({ level: 1, skills: early })).length === count(sword.base, 4) + count(sword.paths[path0], 2), 'a saved character keeps the tiers it has');
+
 // A sheet saved by an old version, or a damaged one, still adds up.
 check(Number.isFinite(C.core({}).maxhp) && C.core({ stats: null, items: null, traits: null }).armor === 0, 'an empty or damaged sheet does not break the totals');
 

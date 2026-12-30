@@ -41,3 +41,15 @@
 - Decisions: D-046 added; D-038 superseded.
 - Questions: none added; Q-026's status now points to D-046.
 - Files changed: `CLAUDE.md`, `README.md`; context: charter v5, plan v9, state v14, decisions (compacted), `archive/decisions_through_D-046.md` (new), questions, session-log, manifest.
+
+## S-007 · 2026-12-30 · First rulings of the one-by-one review
+- Summary: Applied the owner's rulings on B1, B6, B7, A-010 and D8. Path tiers open at character levels 5, 8, 11 and 14; the rarity multiplier uses the printed rarity; anyone can use a weapon's Tier 0 basic attack or an unarmed strike. The rules text, the sheet, the Codex and the GM tool's reference follow. Worked out what the path tier levels mean for the encounter table and creature levels (Q-024); neither was changed.
+- Decisions: D-047 to D-051 added.
+- Questions: A-010 confirmed; A-013 added; Q-024 updated.
+- Files changed: `shared/core.js`, `shared/character-rules.js`, `shared/guide-data.js`, `sheet/`, `codex/js/views.js`, `codex/sw.js`, `gm/docs/rules.md`, `gm/data/docs-data.js`, `gm/js/reference.js`, `tools/` (tests, export), `ARCHITECTURE.md`, `docs/guide-changes.md`, `docs/night-review-2026-12-27.md`; context: state v15, decisions, questions, work-products, session-log, manifest.
+
+## S-008 · 2026-12-30 · The missing definitions
+- Summary: Applied the owner's rulings on every missing definition in the night review (D2 to D15), M8 and the stack names. The rules text, ability wording, GM rules and guide list follow. The sheet gained an off hand, Stabilized and Potion used, and Held and Stunned. The GM tool tracks the Condition of worn armor and brings downed characters back only by a potion, Deep Healing or a perk. The owner also confirmed the encounter table, the creature levels and A-013.
+- Decisions: D-052 to D-065 added.
+- Questions: A-014 and Q-035 to Q-037 added; Q-024 resolved; A-013 confirmed.
+- Files changed: `shared/` (core, character-rules, guide-data, primordium-data, npc-data), `sheet/`, `codex/sw.js`, `codex/tests/fixtures/skill_sample.md`, `gm/` (combat engine and view, creatures, reference, rules, docs data, tests), `tools/` (tests, export), `docs/guide-changes.md`, `docs/night-review-2026-12-27.md`; context: state v16, decisions, questions, work-products, session-log, manifest.

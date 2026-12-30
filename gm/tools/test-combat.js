@@ -15,7 +15,8 @@ const find = name => NPCS.find(n => n.name === name);
 let queue = [];
 let sidesNow = 4;
 const random = () => ((queue.length ? queue.shift() : sidesNow) - 1) / sidesNow + 1e-9;
-const C = require(path.join(root, 'js', 'combat-engine.js'))(Rules, find, random);
+eval(fs.readFileSync(path.join(root, '..', 'shared', 'items-data.js'), 'utf8'));
+const C = require(path.join(root, 'js', 'combat-engine.js'))(Rules, find, random, window.PRIMORDIUM_ITEMS);
 function dice(sides, ...faces) { sidesNow = sides; queue = faces; }
 
 let failed = 0;
@@ -63,10 +64,28 @@ C.hurt(combat, kaela, 60, true);
 eq('player downed at 0 HP starts a 3-phase clock', [kaela.hp, kaela.deathClock], [0, 3]);
 C.hurt(combat, kaela, 5, true);
 eq('hit while downed removes a phase', kaela.deathClock, 2);
-C.heal(combat, kaela, 10);
-eq('healing above 0 clears the clock', [kaela.hp, kaela.deathClock], [5, null]);
+C.stabilize(combat, kaela);
+C.hurt(combat, kaela, 3, false);
+eq('stack damage does not wake a stabilized clock', [kaela.stabilized, kaela.deathClock], [true, 2]);
+C.hurt(combat, kaela, 5, true);
+eq('a hit on a stabilized character restarts the clock with what was left', [kaela.stabilized, kaela.deathClock], [false, 2]);
+eq('ordinary healing does not bring a downed character back', [C.heal(combat, kaela, 10), kaela.hp <= 0, kaela.deathClock], [false, true, 2]);
+C.heal(combat, kaela, 10, 'potion');
+eq('a potion does, counted from 0 HP, and clears the clock', [kaela.hp, kaela.deathClock], [10, null]);
+C.hurt(combat, kaela, 15, true);
+eq('but only once per fight', [C.heal(combat, kaela, 10, 'potion'), kaela.hp], [false, -5]);
+C.heal(combat, kaela, 5, 'deep');
+eq('Deep Healing has no limit', [kaela.hp, kaela.deathClock], [5, null]);
 C.hurt(combat, wolf1, 999, true);
 eq('enemy at 0 HP is defeated', wolf1.dead, true);
+
+// --- Worn armor ---
+const guard = C.npcCombatant(find('Town Guard'), 'enemy', 'Guard'), bear = C.npcCombatant(find('Ash Bear'), 'enemy', 'Bear');
+eq('worn armor has Condition: 10 + 3 per tier of its gear', [guard.armorCond, bear.armorCond], [13, null]);
+eq('it protects until it breaks', C.computeDamage(guard, { strikes: [5] }).total, 2);
+guard.armorCond = 0;
+eq('broken armor counts for nothing', [C.armorOf(guard), C.computeDamage(guard, { strikes: [5] }).total], [0, 5]);
+eq('hide can not be broken', C.armorOf(bear), 5);
 
 // --- Stacks and recovery ---
 C.addStacks(bram, 'Bleed', 5);
@@ -173,7 +192,7 @@ eq('named skills only', K.setupFor(find('Blacksmith')).options.sort(), ['Mace', 
 eq('"Strength weapon" is not the Strength skill', K.setupFor(find('Grunt')).options.includes('Strength'), false);
 eq('one choice is picked for you', K.setupFor(find('Healer')).skill, 'Restoration Magic');
 eq('parse "Strike twice with D6"', K.parseStrikes('Strike twice with D6.'), { strikes: 2, dice: 1, sides: 6, flat: 0 });
-eq('parse "Strike once with 2D20 + 5 per stack" (no flat)', K.parseStrikes('Strike once with 2D20 + 5 per blood stack.').flat, 0);
+eq('parse "Strike once with 2D20 + 5 per stack" (no flat)', K.parseStrikes('Strike once with 2D20 + 5 per bleed stack.').flat, 0);
 eq('parse "1 strike 2D20 damage with 4AP"', K.parseStrikes('launch it for 1 strike 2D20 damage with 4AP.'), { strikes: 1, dice: 2, sides: 20, flat: 0, ap: 4 });
 eq('parse area', K.parseStrikes('Strike twice with D6 dealing damage to up to 3 targets within melee range.').area, true);
 eq('no strike text', K.parseStrikes('Block 1D10 from a single attack.'), null);

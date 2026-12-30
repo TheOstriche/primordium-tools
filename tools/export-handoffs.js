@@ -72,6 +72,7 @@ ${table(['Field', 'Required', 'What it holds'], [
     ['`tactics`', 'yes', `${list(Core.TACTICS)}: the row of the D20 tactics table that picks its ability each turn. Elites and Bosses need at least Fair.`],
     ['`hp`', 'yes', 'Whole number, or `null` for a creature with no HP (then `specialHp` is required).'],
     ['`armor`', 'yes', 'Whole number (0 for none). Subtracted from each strike against it.'],
+    ['`wornArmor`', 'no', '`true` when its armor is worn, so it has Condition (10 + 3 per tier of its gear) and can break. Leave it out for hide, scale, shell, and metal or stone bodies.'],
     ['`size`', 'yes', list(Core.SIZES)],
     ['`alignment`', 'yes', `As the NPC Guide writes it. In use: ${list(uniq(NPCS.map(n => n.alignment)))}.`],
     ['`stats`', 'yes', 'All six, in this order: `{ "STR": 0, "AGI": 0, "KNO": 0, "SPD": 0, "PER": 0, "SPE": 0 }`. Whole numbers.'],
@@ -313,6 +314,7 @@ ${list(Core.SIZES)}. Their effects are Codex text (\`rules-text.md\`, the Sizes 
 ## Stacks and recovery
 
 - Stacks: ${list(Core.STACKS)}. Damaging (1D4 each at the end of the phase): ${list(Core.DAMAGING_STACKS)}.
+- Path tiers open at character levels ${Object.values(Core.PATH_TIER_LEVELS).join(', ')} (\`PATH_TIER_LEVELS\` in \`shared/core.js\`). Also written in: \`shared/guide-data.js\` (Leveling and XP) and \`gm/docs/rules.md\` (Path tiers).
 - Stack limit: level + 3 (\`stackLimit\` in \`shared/core.js\`). More Frozen or Paralysis than that: no actions. More Calm, Anger or Fear than half of it: a check. Chilled at 3 Frozen (\`CHILLED_AT\`).
 - Recovery: a D4 against ${Core.RECOVERY_START} after a new stack, dropping by 1 (the GM tool each phase, the sheet each roll; the owner accepts both) to a lowest of ${Core.RECOVERY_FLOOR}. A 1 never recovers.
 - A success removes, for damaging stacks, 3 or half (whichever is more); for others, half. Halves round up.
