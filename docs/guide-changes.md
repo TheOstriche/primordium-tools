@@ -4,7 +4,7 @@
 
 ## Not yet in the guides (2026-12-30)
 
-The owner's rulings of 2026-12-30 (D-047 to D-065 in `context/decisions.md`). The apps already have them. The "Now" lines are exactly what the apps show; apart from the printed rarity line, the wording is Claude's, for the owner to check.
+The owner's rulings of 2026-12-30 (D-047 to D-067 in `context/decisions.md`). The apps already have them. The "Now" lines are exactly what the apps show; apart from the printed rarity line, the wording is Claude's, for the owner to check.
 
 ### Game Guide
 
@@ -39,6 +39,10 @@ The owner's rulings of 2026-12-30 (D-047 to D-065 in `context/decisions.md`). Th
 **Damage: Hands**
 - *New*
 - Now: The Greatsword, Battle Axe, Warhammer, Bow, and Crossbow need two hands (the Heavy Grip perk lets a Warhammer be held in one). The Sword, Dagger, One Handed Axe, Mace, and Spear need one.
+
+**Defense: Declaring a dodge or block**
+- *New*
+- Now: Say that you will dodge or block when you are told you are being targeted, before any attack or damage is rolled.
 
 **Defense: Condition**
 - Was: Weapons and armor break at Condition 0. Weapons start at 12 + 3 per material tier, shields at 14 + 3, armor sets at 10 + 3. Dwarven metals and Pitch have +50%; Mag-Glass and PriGlass -50% (see the Condition table).

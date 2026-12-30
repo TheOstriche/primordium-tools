@@ -57,6 +57,7 @@ Roll a D20 on the enemy's Tactics row to set the rarity of its Standard ability 
 ## Defense
 - Dodge: Agility contest against the attacker; ties go to the attacker. A failed dodge takes 1.5x damage.
 - Block: roll the block die (plus shield tier) and subtract it. A natural 1 fails a block or dodge.
+- Declaring: say who an attack targets first. A dodge or block has to be declared then, before any attack or damage is rolled.
 - Cover: ranged weapons lose 20% accuracy against the target, and it gets +2 to dodge spells that need a clear line to it.
 - Condition: a failed strike costs the weapon 1 Condition; a critical hit costs the target's worn armor 1.
 - Enemy armor: armor a creature wears has Condition by the player rule, 10 + 3 per material tier (the tool uses the weapon tier in its stat block). At 0 its armor value is gone. Hide, scale, shell, and metal or stone bodies can not be broken.

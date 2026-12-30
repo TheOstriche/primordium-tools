@@ -1,9 +1,9 @@
 // Offline support for the character sheet (the shared logic is ../shared/offline.js).
 // After changing any file below, run `node tools/stamp-offline.js`: it raises the version and updates the
 // fingerprint, so installed phones download the new copy. `node tools/test.js` fails until that is done.
-// fingerprint: 893b05938a2f
+// fingerprint: 8179cea8f23a
 importScripts('../shared/offline.js');
-primordiumOffline('primordium-v39', [
+primordiumOffline('primordium-v40', [
   './', 'index.html', 'style.css', 'data.js', 'creation-data.js', 'js/creation.js', 'js/store.js', 'js/rules.js', 'js/ui.js', 'js/views.js', 'js/sheets.js', 'js/shop.js', 'js/creator.js', 'js/app.js',
   '../shared/theme.css', '../shared/theme.js', '../shared/tools-menu.js', '../shared/core.js', '../shared/items-data.js', '../shared/items.js', '../shared/primordium-data.js', '../shared/character-rules.js', '../shared/guide-data.js',
   '../shared/dice.js', '../shared/tactics-deck.js', '../shared/fx.js',

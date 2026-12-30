@@ -641,6 +641,10 @@ window.PRIMORDIUM_GUIDE = {
      "Basic Defensive. Block rolls add the shield's tier. A natural 1 fails."
     ],
     [
+     "Declaring a dodge or block",
+     "Say that you will dodge or block when you are told you are being targeted, before any attack or damage is rolled."
+    ],
+    [
      "Heavy armor",
      "2 armor per material tier, starting at 2 for Tier 0. Under 3 Strength, it reduces Speed by 2."
     ],
