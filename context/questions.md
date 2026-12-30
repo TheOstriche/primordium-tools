@@ -300,6 +300,12 @@
   - Shown to the owner without objection: a second ward from the same caster replaces the first; stacks and effects from before a ward keep hurting the HP behind it; if damage gets through a breaking ward, that hit can add its stacks; held and pinned are the same, stop moving and dodging too, and the Strength contest costs no action; the hands list (Bow, Crossbow, Mace and Spear were guesses).
   - Not shown before: a creature's armor uses the weapon tier in its stat block as its material tier; the bodies of clockwork, golems and the Gilded Thrall count like shell and can not be broken, while the Skeleton of Judgement's armor is worn; healing a downed character counts from 0 HP, so a potion always brings them back; being pushed or thrown out of melee range does not trigger the D6 strike; "revive outside combat" means downed, not dead; Held and Stunned are conditions Boss Resolve can end. The perk that lets a Warhammer be held in one hand is Heavy Grip (Juggernaut Path Tier 2).
 
+### A-015: Claude's details in First Session
+- Raised: 2026-12-30 · Session: S-009
+- Risk if wrong: low
+- Status: unverified
+- How to verify: The owner tries `intro/` and confirms or corrects each. The example hero also has a shield, light armor and the Nimble trait (Trin bonuses in Agility, Perception and Speed), so blocking can be shown. The player chooses a defense before the enemy's damage is rolled (confirmed by the owner, D-067). In the practice fight the hero moves before acting, and the Wolf does not dodge. Leaving the Wolf's melee range costs the D6 alone (Q-035). The short lines on each screen and the stat examples are Claude's wording.
+
 ### Q-035: What does a creature add to the D6 strike when someone leaves its melee range?
 - Raised: 2026-12-30 · Session: S-008
 - Priority: high
@@ -317,3 +323,15 @@
 - Priority: low
 - Status: open
 - Notes: D-053 covers worn armor only. Gladiator's Attack, Gladiator's Blow, Mocking Deflection and Guard Breaker (all Mace) also damage a target's weapon or shield. Claude's suggestion: the player rule, weapons 12 and shields 14, + 3 per tier. Not in the apps.
+
+### Q-038: Add First Session to the charter?
+- Raised: 2026-12-30 · Session: S-009
+- Priority: low
+- Status: open
+- Notes: The charter names four apps, and only the owner changes it. The owner asked for First Session (D-066), so Claude suggests a charter v6 that names five.
+
+### Q-039: What is the continent called?
+- Raised: 2026-12-30 · Session: S-009
+- Priority: medium
+- Status: open
+- Notes: The owner has no name for it yet and is still working on it (2026-12-30). The creation poem has a gap for it: "And the People of --- were born". Until there is a name, First Session leaves out that line and the one after it, which finishes its sentence. A name goes into `lore/creation-poem.md` and `intro/js/poem.js`.

@@ -130,3 +130,12 @@
   - 2026-12-28 S-005: added to the repository; it was only on the owner's computer.
   - 2026-12-30 S-007: status table updated (B1, B6, B7 and D8 settled).
   - 2026-12-30 S-008: status table updated (D2 to D15, M8 and the stack names settled).
+
+## W-014: First Session
+- Type: app
+- Location: `intro/`
+- Current version: 2026-12-30
+- Status: ready for the owner to try
+- Notes: The walkthrough for new players (D-066). Notes in `intro/README.md`; checked by `tools/test-intro.js`.
+- History:
+  - 2026-12-30 S-009: created.

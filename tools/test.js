@@ -13,6 +13,7 @@ const suites = [
   ['Tactical deck', 'node', ['tools/test-deck.js']],
   ['Items and shops', 'node', ['tools/test-items.js']],
   ['World map (the stored map, its packaged copy, safe loading, clicking, comparing)', 'node', ['tools/test-map.js']],
+  ['First Session (the example hero, defending, the practice fight)', 'node', ['tools/test-intro.js']],
   ['GM game math', 'node', ['gm/tools/test-rules.js']],
   ['GM combat rules', 'node', ['gm/tools/test-combat.js']],
   ['Codex guide parser (Python)', process.platform === 'win32' ? 'python' : 'python3', ['-m', 'unittest', 'discover', '-s', 'codex/tests']]

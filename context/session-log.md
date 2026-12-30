@@ -53,3 +53,15 @@
 - Decisions: D-052 to D-065 added.
 - Questions: A-014 and Q-035 to Q-037 added; Q-024 resolved; A-013 confirmed.
 - Files changed: `shared/` (core, character-rules, guide-data, primordium-data, npc-data), `sheet/`, `codex/sw.js`, `codex/tests/fixtures/skill_sample.md`, `gm/` (combat engine and view, creatures, reference, rules, docs data, tests), `tools/` (tests, export), `docs/guide-changes.md`, `docs/night-review-2026-12-27.md`; context: state v16, decisions, questions, work-products, session-log, manifest.
+
+## S-009 · 2026-12-30 · First Session
+- Summary: Built a walkthrough for new players, shown on the GM's laptop while they make characters on their phones: 27 screens with live examples, three pauses for the phones, a practice fight against a Wolf, and three optional extras. No rule, lore or phone app changed.
+- Decisions: D-066 added.
+- Questions: A-015, Q-038 and Q-039 added.
+- Files changed: `intro/` (new), `tools/test-intro.js` (new), `tools/test.js`, `tools/test-project.js`, `index.html`, `README.md`, `ARCHITECTURE.md`, `CLAUDE.md`; context: state v17, decisions, questions, work-products, session-log, manifest.
+
+## S-010 · 2026-12-30 · Answers on First Session
+- Summary: Added the owner's ruling on when a dodge or block is declared to the rules text, the GM rules, the guide list and First Session. The poem screen leaves out the unfinished sentence until the continent has a name.
+- Decisions: D-067 added.
+- Questions: Q-039 reworded (the continent's name is still open); one point of A-015 confirmed.
+- Files changed: `shared/guide-data.js`, `sheet/sw.js`, `codex/sw.js`, `gm/docs/rules.md`, `gm/data/docs-data.js`, `intro/`, `docs/guide-changes.md`; context: state v18, decisions, questions, session-log, manifest.

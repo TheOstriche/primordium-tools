@@ -1,6 +1,6 @@
 # How Primordium Tools fits together
 
-Four static web apps for the Primordium 2.0 tabletop RPG, published together with GitHub Pages. There is **no build step**: every file is served as written, so what you read is what runs. This page explains where things live, how the pieces connect, and why they are arranged this way. For publishing and day-to-day editing, see `README.md`.
+Five static web apps for the Primordium 2.0 tabletop RPG, published together with GitHub Pages. There is **no build step**: every file is served as written, so what you read is what runs. This page explains where things live, how the pieces connect, and why they are arranged this way. For publishing and day-to-day editing, see `README.md`.
 
 ## The apps
 
@@ -10,7 +10,8 @@ Four static web apps for the Primordium 2.0 tabletop RPG, published together wit
 | `codex/` | everyone | phone, installable, works offline | A rules reference: search, skills, bestiary, rules and tables, dice tray, deck simulator. |
 | `gm/` | the GM | laptop, opens from a double-clicked file | Encounters, a grid map, initiative, enemy turns, HP, stacks, XP, shops. |
 | `map/` | the GM (worldbuilding) | laptop, opens from a double-clicked file | The world map: a detailed, zoomable drawing of the map data, and the editor for building it out. |
-| `index.html` | | | The front page linking all four. |
+| `intro/` | the GM, with new players | laptop, opens from a double-clicked file | First Session: a walkthrough of the game with live examples and a practice fight, paced with the sheet's character creation. |
+| `index.html` | | | The front page linking all of them. |
 
 Beside the apps: `lore/` holds the world's lore in the owner's words, `docs/` the guide changes and the night review, and `context/` the project's memory (start with `context/manifest.md`). No app loads any of them.
 
@@ -71,6 +72,8 @@ Every app follows the same shape: an `index.html` that loads the theme in `<head
 
 The map app (`map/js/`) is the newest and wraps each file in its own function that sets one global, loaded in this order: `ui.js` (`MapUI`: elements, menus, dialogs), `draw.js` (`MapDraw`: the map as layered SVG; generated detail and the artwork's colors), `terrain.js` (`MapTerrain`: the land painted as a picture, with terrain areas blended into each other and more detail as you zoom in), `view.js` (`MapView`: pan, gliding zoom, level of detail), `store.js` (`MapStore`: the map being edited, undo, drafts, saving into the project folder), `editor.js` (`MapEditor`: looking and editing modes, selecting, reshaping, drawing, measuring), `panels.js` (`MapPanels`: search, the feature list, layers, checks, and the details panel), `app.js` (the floating controls, links to a view, saving, export).
 
+First Session (`intro/js/`) loads `rules.js` (`PrimordiumIntro`: the example hero and the practice fight, no screen code, tested), `poem.js`, `ui.js` (pieces of HTML), `screens.js` and `combat-screens.js` (a list of screens, each with its HTML and its actions), `fight.js`, and `app.js` (moving between screens). A button's `data-do` names an action of its screen. It saves nothing, and draws the map with the map app's `draw.js` and `terrain.js`.
+
 The Codex and sheet draw screens as HTML strings and redraw on each change; a tap is matched against a table (`TAPS`) of `data-*` attributes, which makes it easy to find what a button does: search for its attribute. The GM tool builds elements with `UI.h()` and wires events where it builds them.
 
 ## Saved data
@@ -108,5 +111,5 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 - **The world map:** edit it in the map app and press Save, or replace `shared/map/primordium-map.json` and run `node tools/build-map.js`. After moving settlements, rivers or ranges, `node tools/route-roads.js` lays every road and path over the ground again by the road rules in its header. `node tools/test.js` checks the map (unique ids, roads join real settlements, settlements on land, rivers reach water) and that the packaged copy matches.
 - **A new screen or button:** follow the app's pattern: a view function in `views.js`, a `data-*` attribute on the button, an entry in `TAPS` in `app.js`.
 - **New colors or components:** add tokens or components to `shared/theme.css` if more than one app could use them.
-- **Tests:** `node tools/test.js` runs every suite (the project itself: scripts parse, pages load real files, offline lists and versions; shared core, character rules, guided character creation, stored data, tactical deck, items and shops (including QR codes), the world map, GM game math, GM combat rules, and the Codex guide parser if Python is installed). `tools/test-data.js` checks the data files agree with each other and that every perk the code reads by name (from `tools/lib/data-links.js`) still exists.
+- **Tests:** `node tools/test.js` runs every suite (the project itself: scripts parse, pages load real files, offline lists and versions; shared core, character rules, guided character creation, stored data, tactical deck, items and shops (including QR codes), the world map, First Session, GM game math, GM combat rules, and the Codex guide parser if Python is installed). `tools/test-data.js` checks the data files agree with each other and that every perk the code reads by name (from `tools/lib/data-links.js`) still exists.
 - **Handoffs:** `node tools/export-handoffs.js` writes `exports/handoff/`, one Markdown file per kind of stored data (format, rules, current contents, how to bring a change in). It is the format reference; it is not in git, so run it when you need it. Then try the apps with `node tools/serve.js` at http://localhost:8080 on a phone-sized window, in light and dark.

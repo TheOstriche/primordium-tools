@@ -1,6 +1,6 @@
 # Primordium Tools
 
-Four apps for Primordium 2.0 that share one copy of the game's rules and data, and one look (light or dark).
+Five apps for Primordium 2.0 that share one copy of the game's rules and data, and one look (light or dark).
 
 | Folder | What it is | Live link |
 |---|---|---|
@@ -8,9 +8,10 @@ Four apps for Primordium 2.0 that share one copy of the game's rules and data, a
 | `gm/` | GM tool: combat, encounters, shops (laptop) | https://theostriche.github.io/primordium-tools/gm/ |
 | `codex/` | Rules reference: skills, creatures, rules, dice, and the tactical deck (phone app, works offline) | https://theostriche.github.io/primordium-tools/codex/ |
 | `map/` | World map: explore it and build it out (laptop) | https://theostriche.github.io/primordium-tools/map/ |
+| `intro/` | First Session: a walkthrough for new players, shown on a laptop while they make characters on their phones | https://theostriche.github.io/primordium-tools/intro/ |
 | `shared/` | What all of them use: rule tables, game data, the world map, the deck, dice, effects, and the look | |
 
-The site's front page (`index.html`) links to all four. How everything fits together, file by file, is in `ARCHITECTURE.md`.
+The site's front page (`index.html`) links to all of them. How everything fits together, file by file, is in `ARCHITECTURE.md`.
 
 ## Light and dark
 
@@ -35,7 +36,7 @@ The map is one data file, `shared/map/primordium-map.json`. Open the map app (`m
 
 ## Opening the apps on this computer
 
-- **GM tool:** double-click `gm/index.html`. **World map:** double-click `map/index.html`.
+- **GM tool:** double-click `gm/index.html`. **World map:** double-click `map/index.html`. **First Session:** double-click `intro/index.html`.
 - **All apps the way the website serves them:** run `node tools/serve.js` in this folder, then visit http://localhost:8080.
 
 ## Checking everything still works
@@ -48,7 +49,7 @@ Run `node tools/test.js` (or `npm test`). GitHub also runs it on every push (`.g
 2. One-time setup: on GitHub, open the repository's **Settings → Pages**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, and save.
 3. After about a minute the links above are live.
 
-More details for each app are in `gm/README.md`, `map/README.md`, `sheet/README.md`, and `codex/README.md`.
+More details for each app are in `gm/README.md`, `map/README.md`, `sheet/README.md`, `codex/README.md`, and `intro/README.md`.
 
 ## The old player sheet link
 

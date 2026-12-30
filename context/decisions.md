@@ -508,3 +508,17 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Why: The owner chose "Both are fine", knowing that 6 of 165 creatures would drop a level and that fights at party levels 5 to 8 play slightly easier than their label. Calculated, not playtested.
 - Alternatives considered: rebuilding the 5 to 8 row and the six levels.
 - Resolves: Q-024, A-013
+
+## D-066: A first session walkthrough, shown on the GM's laptop
+- Date: 2026-12-30 · Session: S-009
+- Status: active
+- Decision: A new page, First Session (`intro/`), introduces the game to new players while they make characters on the phone sheet. It teaches a little and then pauses for the phones; its examples are live (dice, cards, a grid); it ends with a practice fight, a Trin with a sword against a Wolf; it opens with the creation poem and the world map; it runs about 15 minutes, with sneaking, resting and leveling up as optional screens at the end.
+- Why: The owner asked for it, and chose each point when Claude asked ("Pause as we go. Live works great. That makes sense. Both works. 15 is best."). Showing the poem and the map to players is part of that choice.
+- Alternatives considered: teaching everything before anyone makes a character; still pictures; 30 minutes with the extra topics included.
+
+## D-067: A dodge or block is declared when you are told you are the target
+- Date: 2026-12-30 · Session: S-010
+- Status: active
+- Decision: A player declares a dodge or block when told they are being targeted, before any attack or damage is rolled.
+- Why: The owner: "They must declare those when they are told they are being targeted." The guides did not say. "Before any attack or damage is rolled" is Claude's reading of that.
+- Alternatives considered: choosing after seeing the damage.

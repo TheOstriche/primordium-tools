@@ -28,12 +28,13 @@ This project is facilitated with the **project-facilitator** skill. Use that ski
 
 ## Existing project instructions
 
-One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) holding four static web apps for **Primordium 2.0**, the owner's original tabletop RPG. Read `ARCHITECTURE.md` first: it maps every folder, shared file, saved-data key, and the reasons behind the layout.
+One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) holding five static web apps for **Primordium 2.0**, the owner's original tabletop RPG. Read `ARCHITECTURE.md` first: it maps every folder, shared file, saved-data key, and the reasons behind the layout.
 
 - `sheet/`: the player character sheet (phone, installable, offline). Notes in `sheet/README.md`, brief in `sheet/CLAUDE.md`.
 - `codex/`: the rules reference (phone, installable, offline). Brief in `codex/CLAUDE.md`.
 - `gm/`: the GM tool (laptop): combat, encounters, and shops. Brief in `gm/CLAUDE.md`.
 - `map/`: the world map (laptop): a detailed, zoomable map and the editor for building it out. Brief in `map/CLAUDE.md`.
+- `intro/`: First Session (laptop): a walkthrough for new players, shown while they make characters on their phones. Players see it: no target numbers or GM-only lore. Notes in `intro/README.md`.
 - `shared/`: everything more than one app uses, once: `core.js` (rule tables and helpers), the game data, `items-data.js` and `items.js` (items, prices, shops), `qr.js` (QR codes), `character-rules.js`, `tactics-deck.js`, `dice.js`, `fx.js` (impact effects), `theme.css` and `theme.js` (the look, light and dark), `offline.js` (service workers), and `map/` (the world map: `primordium-map.json`, its packaged copy `map-data.js`, and `map-model.js`, the rules of that data).
 - `index.html`: the front page. `tools/serve.js`: local server (port 8080). `tools/test.js`: runs every test. `tools/old-sheet-redirect/`: replaces the old `Primordium-Player-Sheets` repository's contents.
 
