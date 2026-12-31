@@ -12,9 +12,15 @@ Use the same browser each time: your players and encounters are saved inside tha
 
 On the player's phone (or yours), open the character sheet app and use **⋯ → Export all characters**. Get that file to the laptop, then on the Encounter tab choose **Import character sheets** and pick it. Tick the characters to add; anyone imported before is updated instead of added twice.
 
+## Maps
+
+On the Combat tab, **Choose a map** (before the fight, or under **Map** during it) shows 69 ready-made maps: plain grounds, wilds, towns, buildings, dungeons, and a few large ones. 1 square is 1M. A map is 30 × 20 squares and a large map is 45 × 30; the plain grounds take any size you set. While you are setting up, tokens line up on open squares by themselves; once the fight has begun they stay where they are. **Upload your own** still puts your own image under the grid, and it stays in the list while you try others.
+
+The walls, trees and water are only a picture. The tool does not stop a token from crossing them.
+
 ## Undo
 
-On the Combat tab, **Undo** (or Ctrl+Z) takes back the last change: damage, a moved token, a stack, even End phase. It remembers the last 50 changes of the current fight.
+On the Combat tab, **Undo** (or Ctrl+Z) takes back the last change: damage, a moved token, a stack, even End phase. It also takes back a change of map, and remembers the last 50 changes of the current fight.
 
 ## Shops
 

@@ -6,7 +6,7 @@ A laptop web app for running combat in **Primordium 2.0**, an original tabletop 
 - **Platform:** a static web app (HTML, CSS, JavaScript, no build step required) that runs locally by opening it, and is published with **GitHub Pages** like the player app.
 - **Laptop first:** designed for a laptop screen with mouse and keyboard; it does not need to work on phones.
 - **Players** are entered in the GM tool (name, HP, armor, Speed, Perception, level), or imported from a character sheet backup (see "Added 2026-10-09").
-- **Grid:** a plain grid, with an **optional map image** the GM can upload underneath it. 1 square = 1M.
+- **Grid:** a plain grid, with an **optional map** underneath it: ready-made, or an image the GM uploads. 1 square = 1M.
 - **Saving:** everything is saved locally in the browser (encounters, players, map images). IndexedDB suits map images; include export and import of a backup file.
 - **Rules** follow `docs/rules.md` exactly. When something is unclear, ask the owner rather than inventing a rule.
 
@@ -38,6 +38,13 @@ All eight features are built. Tabs: Encounter, Combat (grid map and combat in on
 ### Added 2026-11-11 (code review)
 - **Undo:** every combat change goes through `act()` in `js/combat-view.js`, which keeps the combat as it was (up to 50 steps, this visit only). The Undo button and Ctrl+Z restore it. Make new combat changes through `act()` so they can be undone.
 - **Saving:** `Store.saveNow()` never rejects; failures reach `Store.onError` listeners (shown as a banner). Loaded and imported state goes through `shaped()`. A backup restore reads everything before it writes anything. A second open tab triggers a warning.
+
+### Added 2026-12-31 (owner request): Ready-made maps
+- **69 maps** in `js/maps.js`, each a short description (ground, layers, floors, pieces, scatter) that `js/map-art.js` paints on a canvas. No image files, so nothing to license or download. The picture is made when needed and always comes out the same; changing a map's `id` changes where its scattered pieces fall. To add one, add an entry; `node gm/tools/test-maps.js` checks it.
+- **Sizes:** standard 30 × 20, large 45 × 30, 1 square = 1M. A new encounter starts at 30 × 20 (was 24 × 16); saved encounters keep their size. Plain grounds (`anySize`) are painted to whatever size is set.
+- **Saved data:** `map.imageKey` holds `ready:<id>` for a ready-made map (`GMMaps.find`), or the key of an uploaded image as before; `map.uploadKey` keeps the uploaded image while a ready-made map is in use. Never rename an `id` once published.
+- **Lining up:** `GMMaps.placeTokens` starts tokens on open squares (not in walls, trees or deep water). The pictures have no effect on movement or rules.
+- Names say only what the picture shows. Do not give them place names or lore unless the owner does.
 
 ## Combat screen principles (owner feedback, 2026-10-08)
 - Players run their own characters. The GM tool only tracks their HP (and downed/death clock), position, and what it needs for movement and initiative (Speed, Perception, armor, level). Do not add player stacks, conditions, or attack tools.

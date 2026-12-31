@@ -4,7 +4,8 @@
 (function () {
   const { h, fill, toast, fmt } = UI;
   const S = () => Store.state;
-  const DEFAULT_MAP = { cols: 24, rows: 16, cell: 40, lineOpacity: 0.35, imageKey: null };
+  // uploadKey: the GM's own image, kept while a ready-made map is in use so it can be picked again.
+  const DEFAULT_MAP = { cols: GMMaps.STANDARD.cols, rows: GMMaps.STANDARD.rows, cell: 40, lineOpacity: 0.35, imageKey: null, uploadKey: null };
   const DEFENSES = [['none', 'Hit'], ['failed', 'Failed dodge ×1.5'], ['block', 'Blocked'], ['dodged', 'Dodged']];
 
   let root = null;
@@ -23,10 +24,11 @@
   const combat = () => S().combat;
   const encounterOf = cb => S().encounters.find(e => e.id === cb.encounterId);
 
-  function mapOf(cb) {
-    const holder = encounterOf(cb) || cb;
+  const mapOf = cb => mapFor(encounterOf(cb) || cb);
+  function mapFor(holder) {   // an encounter, or a combat whose encounter was deleted
     if (!holder.map) holder.map = Object.assign({}, DEFAULT_MAP);
     for (const k of Object.keys(DEFAULT_MAP)) if (holder.map[k] === undefined) holder.map[k] = DEFAULT_MAP[k];
+    if (holder.map.imageKey && !GMMaps.find(holder.map.imageKey)) holder.map.uploadKey = holder.map.imageKey;
     return holder.map;
   }
 
@@ -40,9 +42,9 @@
   const FX = window.PrimordiumFX || null;
   function act(fn) {
     const cb = combat(), was = cb ? new Map(cb.combatants.map(c => [c.id, { dead: !!c.dead, down: Combat.isDowned(c) }])) : new Map();
-    const before = cb ? JSON.stringify(cb) : null;
+    const before = cb ? snapshot(cb) : null;
     fn();
-    if (before && combat() && JSON.stringify(combat()) !== before) remember(before);
+    if (before && combat() && snapshot(combat()) !== before) remember(before);
     Store.changed();
     refresh();
     if (!FX || !cb) return;
@@ -58,6 +60,8 @@
   // Kept for this visit only; a new or finished combat starts the list again.
   const UNDO_LIMIT = 50;
   let undoStack = [];
+  // The map (its size and picture, not the zoom) goes with the tokens standing on it.
+  const snapshot = cb => { const { cols, rows, imageKey } = mapOf(cb); return JSON.stringify({ combat: cb, map: { cols, rows, imageKey } }); };
   function remember(before) {
     undoStack.push(before);
     if (undoStack.length > UNDO_LIMIT) undoStack.shift();
@@ -66,11 +70,16 @@
     const cb = combat();
     if (!cb || !undoStack.length) return;
     const was = JSON.parse(undoStack.pop());
-    if (was.id !== cb.id) { undoStack = []; return; }
-    S().combat = was;
+    if (was.combat.id !== cb.id) { undoStack = []; return; }
+    S().combat = was.combat;
+    const map = mapOf(was.combat);
+    if (was.map.imageKey && !GMMaps.find(was.map.imageKey) && !map.uploadKey) was.map.imageKey = null;   // that image has been removed
+    const resized = map.cols !== was.map.cols || map.rows !== was.map.rows;
+    Object.assign(map, was.map);
     plan = null; report = null;
     Store.changed();
     refresh();
+    if (resized) fitToScreen();
     toast('Undone.');
   }
   // Ctrl+Z (or Cmd+Z) on the Combat tab, unless a text box is in use (it keeps its own undo).
@@ -144,10 +153,19 @@
         h('p', 'Set up combat for ', h('strong', enc.name), '.'),
         h('p.muted', players + (players === 1 ? ' player, ' : ' players, ') + (allies ? allies + (allies === 1 ? ' ally, ' : ' allies, ') : '') +
           enemies + (enemies === 1 ? ' enemy' : ' enemies') + '. Change these on the Encounter tab.'),
+        prepareMap(enc),
         h('button.primary', { disabled: !players && !enemies && !allies, onclick: () => start(enc) }, 'Set up combat')
       ];
     }
     fill(root, h('div.page-narrow', h('h1', 'Combat'), body));
+  }
+
+  function prepareMap(enc) {
+    const map = mapFor(enc), ready = GMMaps.find(map.imageKey);
+    return h('div.map-line',
+      ready ? h('img', { src: Grid.thumbUrl(ready), alt: '' }) : null,
+      h('div', h('strong', mapName(map)), h('p.muted.small', map.cols + ' × ' + map.rows + ' squares')),
+      h('button', { onclick: () => chooseMap(map, def => { useMap(map, def); Store.changed(); refresh(); }) }, 'Choose a map'));
   }
 
   function start(enc) {
@@ -170,27 +188,8 @@
     act(() => { map.cell = Math.max(16, Math.min(90, fit)); });
   }
 
-  // Players and allies along the left edge, enemies along the right, in columns.
-  function autoPlace(cb, map) {
-    const place = (list, fromRight) => {
-      let col = fromRight ? map.cols - 2 : 1, row = 1, colWidth = 1;
-      for (const c of list) {
-        if (c.x != null) continue;
-        const [fw, fh] = Combat.footprint(c);
-        if (row + fh > map.rows - 1) {
-          col += (fromRight ? -1 : 1) * (colWidth + 1);
-          row = 1;
-          colWidth = 1;
-        }
-        c.x = Math.max(0, Math.min(map.cols - fw, fromRight ? col - fw + 1 : col));
-        c.y = Math.max(0, Math.min(map.rows - fh, row));
-        row += fh + 1;
-        colWidth = Math.max(colWidth, fw);
-      }
-    };
-    place(cb.combatants.filter(c => c.kind !== 'enemy'), false);
-    place(cb.combatants.filter(c => c.kind === 'enemy'), true);
-  }
+  // Players and allies along the left, enemies along the right, on squares they can stand on.
+  const autoPlace = (cb, map) => GMMaps.placeTokens(cb.combatants, map, Combat.footprint, Grid.isOpen(map));
 
   // Keep tokens on the grid after it shrinks.
   function keepOnGrid(cb, map) {
@@ -262,8 +261,11 @@
         keepOnGrid(cb, map);
       }) }));
     const upload = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: e => uploadImage(cb, e.target.files[0]) });
+    const ready = GMMaps.find(map.imageKey), fixed = ready && !ready.anySize;
     return menu('map', 'Map', [
-      h('div.menu-grid', num('Columns', 'cols'), num('Rows', 'rows')),
+      h('div', h('strong', mapName(map)), h('span.muted.small', ' · ' + map.cols + ' × ' + map.rows + ' squares')),
+      h('button.primary', { onclick: () => chooseMap(map, def => pickMap(cb, def)) }, 'Choose a map'),
+      fixed ? null : h('div.menu-grid', num('Columns', 'cols'), num('Rows', 'rows')),
       h('label.field', 'Zoom',
         h('input', { type: 'range', min: 16, max: 90, value: map.cell, oninput: e => { map.cell = +e.target.value; drawGrid(cb); }, onchange: () => Store.changed() })),
       h('label.field', 'Grid lines',
@@ -272,11 +274,72 @@
         h('button.ghost', { onclick: fitToScreen }, 'Fit to screen'),
         h('button.ghost', { onclick: () => act(() => { cb.combatants.forEach(c => { c.x = null; c.y = null; }); autoPlace(cb, map); }) }, 'Line up tokens')),
       h('div.row',
-        h('button', { onclick: () => upload.click() }, map.imageKey ? 'Replace image' : 'Upload map image'),
-        map.imageKey ? h('button.ghost', { onclick: () => removeImage(cb) }, 'Remove image') : null,
+        h('button', { onclick: () => upload.click() }, map.uploadKey ? 'Replace your image' : 'Upload your own'),
+        ready ? h('button.ghost', { onclick: () => pickMap(cb, null) }, 'No picture')
+          : map.imageKey ? h('button.ghost', { onclick: () => removeImage(cb) }, 'Remove image') : null,
         upload),
-      map.imageKey ? h('button.ghost', { onclick: () => fitRowsToImage(cb) }, 'Match rows to the image') : null
+      map.imageKey && !ready ? h('button.ghost', { onclick: () => fitRowsToImage(cb) }, 'Match rows to the image') : null
     ]);
+  }
+
+  // ---------- Ready-made maps ----------
+
+  function mapName(map) {
+    const ready = GMMaps.find(map.imageKey);
+    return ready ? ready.name : map.imageKey ? 'Your image' : 'Plain grid';
+  }
+  // def: a ready-made map, 'upload' for the GM's own image, or null for no picture.
+  function useMap(map, def) {
+    map.imageKey = def === 'upload' ? map.uploadKey : def ? GMMaps.keyOf(def) : null;
+    if (def && def !== 'upload' && !def.anySize) { map.cols = def.cols; map.rows = def.rows; }
+  }
+  // While setting up, tokens line up again on the new map; mid-fight they stay where they are.
+  function pickMap(cb, def) {
+    const map = mapOf(cb), before = map.cols + 'x' + map.rows;
+    openMenu = null;
+    act(() => {
+      useMap(map, def);
+      if (cb.phase === 0) { cb.combatants.forEach(c => { c.x = null; c.y = null; }); autoPlace(cb, map); }
+      else keepOnGrid(cb, map);
+    });
+    if (map.cols + 'x' + map.rows !== before) fitToScreen();
+    if (def === 'upload') fitRowsToImage(cb);
+  }
+
+  let mapGroup = 'All';
+  function chooseMap(map, onPick) {
+    const seg = h('div.seg'), list = h('div.map-list');
+    const dialog = h('dialog.map-picker', { 'aria-label': 'Choose a map', onclose: () => dialog.remove(), onclick: e => { if (e.target === dialog) dialog.close(); } },
+      h('div.card-head', h('h2', 'Choose a map'), h('button.ghost', { onclick: () => dialog.close() }, 'Close')),
+      h('p.muted.small', '1 square is 1M. Maps are ' + GMMaps.STANDARD.cols + ' × ' + GMMaps.STANDARD.rows + ' squares, large maps ' + GMMaps.LARGE.cols + ' × ' + GMMaps.LARGE.rows + '. Plain grounds keep the size you set.'),
+      seg, list);
+    const card = (name, picture, on, def) => h('button.map-card' + (on ? '.on' : ''), { 'aria-pressed': String(!!on), onclick: () => { dialog.close(); onPick(def); } }, picture, h('span', name));
+    // Pictures are painted one at a time, so the list opens at once.
+    let waiting = [];
+    function next() {
+      const job = waiting.shift();
+      if (!job || !dialog.isConnected) return;
+      job();
+      setTimeout(next, 0);
+    }
+    function draw() {
+      const idle = !waiting.length;
+      waiting = [];
+      fill(seg, ['All', ...GMMaps.GROUPS].map(g => h('button', { 'aria-pressed': String(g === mapGroup), onclick: () => { mapGroup = g; draw(); } }, g)));
+      const own = mapGroup === 'All' ? h('div.map-cards',
+        card('Plain grid', h('div.map-blank'), !map.imageKey, null),
+        map.uploadKey ? card('Your image', h('div.map-blank', 'Uploaded'), map.imageKey === map.uploadKey, 'upload') : null) : null;
+      fill(list, own, GMMaps.GROUPS.filter(g => mapGroup === 'All' || g === mapGroup).map(g => [h('h3', g), h('div.map-cards',
+        GMMaps.MAPS.filter(m => m.group === g).map(m => {
+          const img = h('img', { alt: '' });
+          waiting.push(() => { img.src = Grid.thumbUrl(m); });
+          return card(m.name, img, map.imageKey === GMMaps.keyOf(m), m);
+        }))]));
+      if (idle) setTimeout(next, 0);
+    }
+    document.body.append(dialog);
+    draw();
+    dialog.showModal();
   }
 
   async function uploadImage(cb, file) {
@@ -285,7 +348,7 @@
     const key = 'map-' + holder.id;
     await Store.images.put(key, file);
     Grid.forgetImage(key);
-    mapOf(cb).imageKey = key;
+    act(() => { mapOf(cb).imageKey = mapOf(cb).uploadKey = key; });
     await fitRowsToImage(cb);
     toast('Map image added. Set Columns to the number of squares across the map.', 'good');
   }
@@ -308,7 +371,7 @@
     if (!confirm('Remove the map image?')) return;
     await Store.images.remove(map.imageKey);
     Grid.forgetImage(map.imageKey);
-    act(() => { map.imageKey = null; });
+    act(() => { map.imageKey = map.uploadKey = null; });
   }
 
   function addNpcControl(cb) {

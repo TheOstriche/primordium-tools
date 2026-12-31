@@ -530,3 +530,10 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Why: The owner: "that first session walk through is really good, but it is missing any conclusion." The owner had been told it would join the charter if they liked it. That the exit leads to the front page, and the words of the two closing screens, are Claude's choice.
 - Alternatives considered: none recorded.
 - Resolves: Q-038
+
+## D-069: The GM tool has ready-made battle maps, 30 × 20 squares
+- Date: 2026-12-31 · Session: S-012
+- Status: active
+- Decision: The GM tool comes with a large group of ready-made maps with simple backgrounds. 1 square stays 1M. A standard map is 30 × 20 squares, a large one 45 × 30, and a new encounter starts at 30 × 20.
+- Why: The owner asked for the maps and for a good standard size based on similar tools. The sizes are Claude's choice from that research, and the owner can change them: printed battle mats are commonly 24 × 30, online maps commonly 20 × 20 to 30 × 20, and about 50 × 50 is the most that stays quick. 30 × 20 also fits a laptop screen and leaves room for 10M spells, the most common range in the game's data.
+- Alternatives considered: keeping 24 × 16; 50 × 50 as the standard (too small to read on a laptop); free map pictures from the internet (their licenses rarely allow a public repository).

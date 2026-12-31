@@ -10,6 +10,39 @@
     const blob = await Store.images.get(key);
     return blob ? (imageUrls[key] = URL.createObjectURL(blob)) : null;
   }
+  // The picture under a map: an uploaded image, or one of the ready-made maps (maps.js), painted here once.
+  // A plain ground is painted to the map's size; every other ready-made map has a size of its own.
+  const painted = {};
+  const sized = (def, map) => (def.anySize ? Object.assign({}, def, { cols: map.cols, rows: map.rows }) : def);
+  const newCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  function paint(def, px) {
+    const cv = newCanvas(def.cols * px, def.rows * px);
+    MapArt.paint(cv.getContext('2d'), MapArt.plan(def), px, newCanvas);
+    return cv;
+  }
+  async function mapUrl(map) {
+    const ready = GMMaps.find(map.imageKey);
+    if (!ready) return imageUrl(map.imageKey);
+    const def = sized(ready, map), size = def.cols + 'x' + def.rows, had = painted[def.id];
+    if (had && had.size === size) return had.url;
+    if (had) had.url.then(u => u && URL.revokeObjectURL(u));
+    const px = Math.max(20, Math.min(64, Math.floor(2400 / Math.max(def.cols, def.rows))));
+    const url = new Promise(done => setTimeout(() =>   // after the small picture has been shown
+      paint(def, px).toBlob(b => done(b && URL.createObjectURL(b)), 'image/jpeg', .92), 30));
+    painted[def.id] = { size, url };
+    return url;
+  }
+  const thumbs = {};
+  const thumbUrl = def => thumbs[def.id] || (thumbs[def.id] = paint(def, def.cols > 30 ? 7 : 10).toDataURL('image/jpeg', .85));
+
+  // Squares a token can start on: not in walls, trees, deep water, and so on. Plain grounds and uploaded images are open everywhere.
+  const openings = {};
+  function isOpen(map) {
+    const def = GMMaps.find(map.imageKey);
+    if (!def || def.anySize) return () => true;
+    return (openings[def.id] || (openings[def.id] = MapArt.plan(def))).isOpen;
+  }
+
   function forgetImage(key) {
     if (imageUrls[key]) URL.revokeObjectURL(imageUrls[key]);
     delete imageUrls[key];
@@ -28,6 +61,7 @@
   function create(host, cb) {
     let o = null;            // { map, combatants, selectedId, activeId, ruler, targetIds }
     let drag = null;
+    let shown = null;        // the key of the picture on the board
     let rulerLine = null;    // { ax, ay, bx, by }
     const img = h('img.board-image', { alt: '', draggable: 'false' });
     const lines = h('div.board-lines');
@@ -54,7 +88,17 @@
       board.style.setProperty('--cell', cs + 'px');
       board.classList.toggle('ruler-mode', !!o.ruler);
       lines.style.opacity = map.lineOpacity;
-      imageUrl(map.imageKey).then(u => {
+      // On a ready-made map the grid lines suit the picture; otherwise they suit light or dark mode.
+      const ready = GMMaps.find(map.imageKey);
+      board.classList.toggle('lines-dark', !!ready && ready.lines !== 'light');
+      board.classList.toggle('lines-light', !!ready && ready.lines === 'light');
+      const wanted = map.imageKey;
+      if (wanted !== shown) {   // the small picture stands in while the full one is painted
+        shown = wanted;
+        if (ready) { img.src = thumbUrl(ready); img.hidden = false; }
+      }
+      mapUrl(map).then(u => {
+        if (o.map.imageKey !== wanted) return;   // another map was picked meanwhile
         if (u) { img.src = u; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
       });
       canvas.width = map.cols * cs;
@@ -185,7 +229,7 @@
         const [fw, fh] = Combat.footprint(c);
         const move = Combat.movement(c);
         ctx.fillStyle = token('--side-' + c.kind);   // player, ally, or enemy
-        ctx.globalAlpha = 0.18;
+        ctx.globalAlpha = o.map.imageKey ? 0.32 : 0.18;   // a picture needs a stronger tint
         for (let y = Math.max(0, c.y - move); y < Math.min(o.map.rows, c.y + fh + move); y++) {
           for (let x = Math.max(0, c.x - move); x < Math.min(o.map.cols, c.x + fw + move); x++) {
             const dx = Math.max(0, c.x - x, x - (c.x + fw - 1));
@@ -217,5 +261,5 @@
     return { update, element: wrap };
   }
 
-  window.Grid = { create, imageUrl, forgetImage, shortLabel };
+  window.Grid = { create, imageUrl, thumbUrl, isOpen, forgetImage, shortLabel };
 })();

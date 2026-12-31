@@ -140,3 +140,12 @@
 - History:
   - 2026-12-30 S-009: created.
   - 2026-12-31 S-011: conclusion and exit buttons (D-068).
+
+## W-015: Ready-made battle maps
+- Type: game aid
+- Location: `gm/js/maps.js`, `gm/js/map-art.js`
+- Current version: 2026-12-31
+- Status: in use
+- Notes: 69 maps for the GM tool, painted by code (D-069). Checked by `gm/tools/test-maps.js`. Their names only describe the picture; none is a place in the world.
+- History:
+  - 2026-12-31 S-012: created.

@@ -64,8 +64,8 @@ Every app follows the same shape: an `index.html` that loads the theme in `<head
 | | Codex (`codex/js/`) | Sheet (`sheet/js/`) | GM tool (`gm/js/`) |
 |---|---|---|---|
 | Data and saving | `data.js`: shapes the shared data, builds the search index | `store.js`: saving, new characters, the unfinished character, upgrading old saves, what is on screen | `store.js` (IndexedDB, backups), `data.js` (creature lookup) |
-| Rules | (in the shared files) | `rules.js`: totals, stacks, the deck; `creation.js`: creating a character (no screen code, tested) | `rules.js` (scaling math), `combat-engine.js`, `skills.js`: no screen code, tested |
-| Helpers | `ui.js`: chips, dice in text, the roll toast | `ui.js`: toasts, fields, the dice tray log | `ui.js` (`h()` element builder), `markdown.js` |
+| Rules | (in the shared files) | `rules.js`: totals, stacks, the deck; `creation.js`: creating a character (no screen code, tested) | `rules.js` (scaling math), `combat-engine.js`, `skills.js`, `maps.js` (the ready-made battle maps, lining up tokens): no screen code, tested |
+| Helpers | `ui.js`: chips, dice in text, the roll toast | `ui.js`: toasts, fields, the dice tray log | `ui.js` (`h()` element builder), `markdown.js`, `map-art.js` (paints the ready-made maps) |
 | Screens | `views.js`: one function per screen | `views.js` (tabs), `sheets.js` (bottom sheets), `shop.js` (a shop from the GM's link), `creator.js` (guided character creation) | one file per tab: `encounter.js`, `combat-view.js`, `grid.js`, `reference.js`, `creatures.js`, `shops.js`, `save-view.js` |
 | Events | `app.js`: state, navigation, a table of taps | `app.js`: actions, a table of taps, forms, the ⋯ menu | each tab file wires its own; `app.js` switches tabs |
 | Its own look | `style.css` | `style.css` | `css/style.css` |

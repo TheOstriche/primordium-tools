@@ -16,6 +16,7 @@ const suites = [
   ['First Session (the example hero, defending, the practice fight)', 'node', ['tools/test-intro.js']],
   ['GM game math', 'node', ['gm/tools/test-rules.js']],
   ['GM combat rules', 'node', ['gm/tools/test-combat.js']],
+  ['GM battle maps (every map paints, tokens line up on open squares)', 'node', ['gm/tools/test-maps.js']],
   ['Codex guide parser (Python)', process.platform === 'win32' ? 'python' : 'python3', ['-m', 'unittest', 'discover', '-s', 'codex/tests']]
 ];
 

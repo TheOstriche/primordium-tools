@@ -71,3 +71,9 @@
 - Decisions: D-068 added.
 - Questions: Q-038 resolved.
 - Files changed: `intro/`, `tools/test-intro.js`, `CLAUDE.md`; context: charter v6, state v19, decisions, questions, work-products, session-log, manifest.
+
+## S-012 · 2026-12-31 · Ready-made battle maps
+- Summary: The GM tool gained 69 ready-made battle maps, a picker for them, and a standard size of 30 × 20 squares. Tokens line up on open squares, and Undo takes back a change of map. No rule, lore or phone app changed.
+- Decisions: D-069 added.
+- Questions: none.
+- Files changed: `gm/` (maps, map art, grid, combat view, store comment, style, page, README, brief, tests), `tools/test.js`, `ARCHITECTURE.md`; context: state v20, decisions, work-products, session-log, manifest.
