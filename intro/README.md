@@ -14,8 +14,8 @@ Open it from the front page, or double-click `index.html`. Everything works with
 | The world | Welcome, the creation poem, the world map, how to play |
 | Your character | Stats, trying something, races, *phones*, skills, background, *phones*, marks and gear, *phones* |
 | Fighting | Phases, what you can do, moving, cards, dealing damage, rarity, defending, stacks, being downed |
-| Practice | A fight against a Wolf, ready to play |
-| Extras (optional) | Sneaking, resting, leveling up |
+| Practice | A fight against a Wolf, then the conclusion with an **Exit** button |
+| Extras (optional) | Sneaking, resting, leveling up, and a closing screen with **Exit** again. Exit goes to the front page |
 
 ## How it is built
 

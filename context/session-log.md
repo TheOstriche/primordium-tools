@@ -65,3 +65,9 @@
 - Decisions: D-067 added.
 - Questions: Q-039 reworded (the continent's name is still open); one point of A-015 confirmed.
 - Files changed: `shared/guide-data.js`, `sheet/sw.js`, `codex/sw.js`, `gm/docs/rules.md`, `gm/data/docs-data.js`, `intro/`, `docs/guide-changes.md`; context: state v18, decisions, questions, session-log, manifest.
+
+## S-011 · 2026-12-31 · A conclusion for First Session
+- Summary: First Session now ends with a conclusion and an Exit button before the extras, and a closing screen with Exit after them. It is in the charter as the fifth app.
+- Decisions: D-068 added.
+- Questions: Q-038 resolved.
+- Files changed: `intro/`, `tools/test-intro.js`, `CLAUDE.md`; context: charter v6, state v19, decisions, questions, work-products, session-log, manifest.

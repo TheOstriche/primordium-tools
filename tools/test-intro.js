@@ -79,6 +79,11 @@ for (let i = 0; i < N; i++) {
 check(ok, `${N} whole fights end properly (longest: ${longest} phases)`);
 check(won / N > .9, `the player nearly always wins the practice fight (${Math.round(won / N * 100)}%)`);
 
+/* ---------- the way out: before the extras, and after them ---------- */
+const cs = read('intro/js/combat-screens.js'), ids = [...cs.matchAll(/id: '([\w-]+)', chapter: (\d)/g)];
+const has = id => { const a = cs.indexOf(`id: '${id}'`), b = cs.indexOf('\nscreen({', a); return /exitBtn\(\)/.test(cs.slice(a, b < 0 ? undefined : b)); };
+check(has('ready') && ids.filter(m => m[2] === '4').pop()[1] === 'end' && has('end'), 'an Exit button before the extras, and on the last screen after them');
+
 /* ---------- the words on screen ---------- */
 const verses = t => t.split('\n').slice(1).map(l => l.trim()).filter(Boolean);
 check(verses(read('lore/creation-poem.md')).join('|') === INTRO_POEM.flat().join('|'), 'the poem is word for word the one in lore/');

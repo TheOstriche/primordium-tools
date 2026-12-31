@@ -41,6 +41,7 @@ body{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;font-si
 
 /* title, poem, map */
 .title-page{text-align:center}.title-page h2{font-size:4.6rem}.title-page .lead{margin-bottom:1.6rem}
+.title-page.end h2{font-size:3.6rem}.title-page .facts{text-align:left;margin-bottom:1.4rem}.exit .btn{font-size:1.25rem;padding:.7rem 3rem}.title-page.end .ask{margin:1.2rem 0 .5rem}
 .join{display:inline-flex;align-items:center;gap:1.4rem;text-align:left;background:var(--leaf);border:1px solid var(--rule);border-radius:var(--radius-l);padding:1rem 1.6rem 1rem 1rem;max-width:32rem}
 .join b{font:400 1.35rem var(--f-display)}.join p{margin:.2rem 0 0;color:var(--ink-dim)}
 .qr{width:10rem;flex:none;background:#fff;border-radius:var(--radius);padding:.5rem;line-height:0}.qr svg{width:100%;height:auto}   /* codes stay black on white so every phone reads them */

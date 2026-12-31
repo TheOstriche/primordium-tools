@@ -327,7 +327,7 @@
 ### Q-038: Add First Session to the charter?
 - Raised: 2026-12-30 · Session: S-009
 - Priority: low
-- Status: open
+- Status: resolved (D-068, charter v6)
 - Notes: The charter names four apps, and only the owner changes it. The owner asked for First Session (D-066), so Claude suggests a charter v6 that names five.
 
 ### Q-039: What is the continent called?

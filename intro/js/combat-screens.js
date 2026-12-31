@@ -136,13 +136,20 @@ screen({
 });
 function tick(s, why) { if (s.clock > 0) s.msg = `${why} ${Core.plural(s.clock, 'phase')} left.`; else { s.how = 'dead'; s.msg = `${why} The clock has run out.`; } }
 
-/* ---------- 5. the optional extras (after fight.js's screens; app.js sorts by chapter) ---------- */
+/* ---------- the conclusion, then the optional extras (app.js sorts by chapter, so these come after fight.js's screen) ---------- */
+// The way out: the front page, where the GM goes on to the GM tool. Shown before the extras and again after them.
+const exitBtn = () => btn('exit', 'Exit');
+const leave = s => { if (/^http/.test(location.protocol) && navigator.onLine === false) s.note = 'The front page needs a connection. You can close this page instead.'; else PrimordiumTools.home(); };
+const exitNote = s => `<p class="note" role="status">${s.note || ''}</p>`;
 screen({
-  id: 'ready', chapter: 3, order: 1, title: 'Ready to play',
-  view: () => `<div class="title-page"><p class="eyebrow">That is all you need</p><h2>Ready to play</h2>
-    <p class="lead">Your phone keeps your HP, cards, dice and abilities. If you forget a rule, just ask.</p>
-    <div class="btns mid">${btn('goto', 'Sneaking', { v: 'sneaking', ghost: true })}${btn('goto', 'Resting', { v: 'resting', ghost: true })}${btn('goto', 'Leveling up', { v: 'leveling', ghost: true })}</div><p class="note">Three short extras, for now or for later.</p></div>`,
-  do: { goto(s, v, ctx) { ctx.go(v); } }
+  id: 'ready', chapter: 3, order: 1, title: 'Ready to play', optionalNext: true,
+  view: s => `<div class="title-page end"><p class="eyebrow">The end of the walkthrough</p><h2>Ready to play</h2>
+    <p class="lead">You have a character, and you know how to play one.</p>
+    ${facts([['Out of a fight', 'Say what your character tries. Roll a D10 and add the stat your GM names.'], ['In a fight', 'Move, use your abilities, and pay for them with your cards.'], ['If you get stuck', 'Your phone keeps your HP, cards, dice and abilities. For anything else, just ask.']])}
+    <div class="btns mid exit">${exitBtn()}</div>${exitNote(s)}
+    <p class="ask">Or stay for three short extras:</p>
+    <div class="btns mid">${btn('goto', 'Sneaking', { v: 'sneaking', ghost: true })}${btn('goto', 'Resting', { v: 'resting', ghost: true })}${btn('goto', 'Leveling up', { v: 'leveling', ghost: true })}</div></div>`,
+  do: { goto(s, v, ctx) { ctx.go(v); }, exit: leave }
 });
 screen({
   id: 'sneaking', chapter: 4, title: 'Sneaking', state: () => ({ a: 0, b: 0 }),
@@ -171,4 +178,11 @@ screen({
       ${facts([['Every level', '1 more skill point.'], ['Every 5th level', '25 more HP, and a second skill point.'], ['Paths', 'After Tier 4 in a skill, choose a path. Its tiers open at levels 5, 8, 11 and 14.']])}`;
   },
   do: { level(s, v) { s.level = +v; } }
+});
+screen({
+  id: 'end', chapter: 4, title: 'The end',
+  view: s => `<div class="title-page end"><p class="eyebrow">That is everything</p><h2>Now go and play</h2>
+    <p class="lead">Your GM will set the scene. What do you do?</p>
+    <div class="btns mid exit">${exitBtn()}</div>${exitNote(s)}</div>`,
+  do: { exit: leave }
 });

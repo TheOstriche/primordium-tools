@@ -31,7 +31,9 @@
     $('#btn-back').disabled = !at && !d.step;
     const more = d.step < (s.steps || 0);
     $('#btn-next').disabled = !more && !next;
-    $('#btn-next').textContent = more || !next ? 'Next' : s.pause ? 'Everyone is ready' : next.chapter !== s.chapter ? `Next: ${CHAPTERS[next.chapter]}` : 'Next';
+    $('#btn-next').style.visibility = more || next ? '' : 'hidden';   // the last screen has its own way out
+    $('#btn-next').classList.toggle('ghost', !!s.optionalNext);
+    $('#btn-next').textContent = more || !next ? 'Next' : s.pause ? 'Everyone is ready' : s.optionalNext ? 'Extras' : next.chapter !== s.chapter ? `Next: ${CHAPTERS[next.chapter]}` : 'Next';
     document.title = `${s.title} · Primordium First Session`;
   }
   function go(i, fromEnd = false) {

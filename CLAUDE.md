@@ -1,6 +1,6 @@
 # Primordium Tools
 
-Give Primordium 2.0, the owner's original tabletop RPG, a set of free web tools: a player sheet, a rules Codex, a GM tool and a world map. They share one copy of the game's rules and data, so playing, running and building the world is fast, and the tools always match the owner's guides. This project is also where the owner works out the game's rules and lore: the single source of truth for Primordium.
+Give Primordium 2.0, the owner's original tabletop RPG, a set of free web tools: a player sheet, a rules Codex, a GM tool, a world map and a first session walkthrough. They share one copy of the game's rules and data, so playing, running and building the world is fast, and the tools always match the owner's guides. This project is also where the owner works out the game's rules and lore: the single source of truth for Primordium.
 
 ## Context system
 

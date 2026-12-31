@@ -522,3 +522,11 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Decision: A player declares a dodge or block when told they are being targeted, before any attack or damage is rolled.
 - Why: The owner: "They must declare those when they are told they are being targeted." The guides did not say. "Before any attack or damage is rolled" is Claude's reading of that.
 - Alternatives considered: choosing after seeing the damage.
+
+## D-068: First Session ends with a conclusion and an exit, and is the fifth app
+- Date: 2026-12-31 · Session: S-011
+- Status: active
+- Decision: First Session has a conclusion with an exit button before the extras, and an exit button again at the end of the extras. It joins the charter as the fifth app (v6).
+- Why: The owner: "that first session walk through is really good, but it is missing any conclusion." The owner had been told it would join the charter if they liked it. That the exit leads to the front page, and the words of the two closing screens, are Claude's choice.
+- Alternatives considered: none recorded.
+- Resolves: Q-038

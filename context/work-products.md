@@ -134,8 +134,9 @@
 ## W-014: First Session
 - Type: app
 - Location: `intro/`
-- Current version: 2026-12-30
-- Status: ready for the owner to try
+- Current version: 2026-12-31
+- Status: in use
 - Notes: The walkthrough for new players (D-066). Notes in `intro/README.md`; checked by `tools/test-intro.js`.
 - History:
   - 2026-12-30 S-009: created.
+  - 2026-12-31 S-011: conclusion and exit buttons (D-068).
