@@ -1,4 +1,4 @@
-// Character sheet bottom sheets: adding an effect, equipping or editing an item, editing a note.
+// Character sheet bottom sheets: adding an effect, equipping or editing an item, editing a note, the code the GM scans.
 "use strict";
 
 const sheet = $('#sheet');
@@ -93,4 +93,12 @@ function packSheet(id) {
     <label class="field"><span>Description</span><input name="desc" value="${esc(it.desc || '')}"></label>
     <label class="field"><span>Quantity</span><input name="qty" type="number" inputmode="numeric" value="${n(it.qty) || 1}"></label>
     <button class="btn">Save</button></form>${cancelBtn}`);
+}
+// This character as a QR code for the GM tool's camera (../shared/character-rules.js says what it carries).
+function gmCodeSheet() {
+  const g = PrimordiumCharacter.forGM(current);
+  openSheet(`<h2>Show this to your GM</h2><p class="note"><b>${esc(g.name)}</b>: level ${g.level}, ${g.hp} max HP, ${g.armor} armor</p>
+    <div class="qr gmcode">${PrimordiumQR.svg(PrimordiumCharacter.scanText(current), 2)}</div>
+    <p class="note">On the GM tool's Encounter tab: Scan characters. After you level up or change gear, show the code again to update your numbers there.</p>
+    <button class="btn" data-act="closesheet">Done</button>`);
 }

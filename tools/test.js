@@ -13,6 +13,7 @@ const suites = [
   ['Stored data (names, values, cross-links)', 'node', ['tools/test-data.js']],
   ['Tactical deck', 'node', ['tools/test-deck.js']],
   ['Items and shops', 'node', ['tools/test-items.js']],
+  ['Scanning characters (the code carries the same numbers, and the reader reads it)', 'node', ['tools/test-scan.js']],
   ['World map (the stored map, its packaged copy, safe loading, clicking, comparing)', 'node', ['tools/test-map.js']],
   ['First Session (the example hero, defending, the practice fight)', 'node', ['tools/test-intro.js']],
   ['GM game math', 'node', ['gm/tools/test-rules.js']],

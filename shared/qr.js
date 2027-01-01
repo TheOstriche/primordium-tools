@@ -1,4 +1,5 @@
-// QR codes for shop links (the GM tool shows one; a phone camera opens the link in the character sheet).
+// QR codes: shop links (the GM tool shows one; a phone camera opens the link in the character sheet), and characters
+// (the sheet shows one; the GM tool reads it with the laptop's camera).
 // Byte mode, error correction M where it fits in the same size as L, versions 1 to 40, the mask with the
 // lowest penalty. Follows the QR Code standard (ISO/IEC 18004); the layout steps follow Project Nayuki's
 // public QR Code generator. No screen code except svg(), so it also runs in Node.

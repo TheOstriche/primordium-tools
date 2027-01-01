@@ -1,5 +1,5 @@
 // Character rules shared by the player sheet and the GM tool: what a character's skills grant,
-// and the totals that follow from a sheet (stats, maximum HP, armor).
+// the totals that follow from a sheet (stats, maximum HP, armor), and handing a character to the GM tool.
 // Needs core.js and primordium-data.js loaded first.
 (function (root) {
   const D = root.PRIMORDIUM_DATA;
@@ -91,6 +91,32 @@
     return { st, hpSkill, natural, worn, armor: natural + worn + n(c.armorOther), maxhp, race };
   }
 
+  /* ---------- from the sheet to the GM tool ---------- */
+  // What the GM tool keeps of a character. A backup file and a scanned code both go through this, so their numbers agree.
+  // HP is the maximum, armor the total.
+  function forGM(c) {
+    const t = core(c);
+    return { id: c.id || null, name: String(c.name || '').trim() || 'Unnamed', race: c.race || '', level: Math.max(1, n(c.level) || 1), hp: t.maxhp, armor: t.armor, stats: t.st };
+  }
+  // The same as the text of a QR code: the sheet shows it, the GM tool's camera reads it. Short, so the code stays coarse
+  // and easy to read: PRMCHAR1[id, name, race, level, HP, armor, then the stats in STATS order].
+  const SCAN = 'PRMCHAR1', NAME_MAX = 60;
+  function scanText(c) {
+    const g = forGM(c);
+    return SCAN + JSON.stringify([g.id, [...g.name].slice(0, NAME_MAX).join(''), g.race, g.level, g.hp, g.armor, ...STATS.map(s => g.stats[s])]);
+  }
+  // A scanned code is outside input: anything that is not exactly a character gives null.
+  function readScan(text) {
+    if (typeof text !== 'string' || !text.startsWith(SCAN) || text.length > 1000) return null;
+    let a;
+    try { a = JSON.parse(text.slice(SCAN.length)); } catch (e) { return null; }
+    if (!Array.isArray(a) || a.length !== 6 + STATS.length) return null;
+    const [id, name, race, level, hp, armor, ...stats] = a;
+    if (typeof id !== 'string' || !/^[\w-]{1,40}$/.test(id) || typeof name !== 'string' || !name.trim() || [...name].length > NAME_MAX) return null;
+    if (![level, hp, armor, ...stats].every(v => Number.isFinite(v) && Math.abs(v) <= 99999) || level < 1) return null;
+    return { id, name: name.trim(), race: typeof race === 'string' && Object.hasOwn(D.races, race) ? race : '', level, hp, armor, stats: Object.fromEntries(STATS.map((s, i) => [s, stats[i]])) };
+  }
+
   // The Damage bonus with a skill, by its parts: { stat, tier, path, always, total }. statKey: the skill's damage stat
   // (null for Shield). Counts equipped items, the traits and perks that always apply, and the sheet's own "other" field.
   // Bonuses with a condition are temporary (../shared/core.js), so they are left to the player.
@@ -122,5 +148,5 @@
     return { stat, tier, path, always, total: stat + tier + path + always, held: held.length > 0, offHand: off.length > 0 };
   }
 
-  root.PrimordiumCharacter = { SK, STATS, granted, untrained, pathProblems, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, damageBonus };
+  root.PrimordiumCharacter = { SK, STATS, granted, untrained, pathProblems, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, forGM, scanText, readScan, damageBonus };
 })(typeof window !== 'undefined' ? window : globalThis);

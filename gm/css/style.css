@@ -123,6 +123,16 @@ label.check input { width: 16px; height: 16px; accent-color: var(--glow); }
 .import-panel { background: var(--leaf-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 12px; margin: 8px 0; }
 .import-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--rule); }
 .import-row .muted { flex: 1; min-width: 180px; }
+.scanner { width: min(620px, 94vw); max-height: 94vh; overflow: auto; color: var(--ink); background: var(--leaf); border: 1px solid var(--rule); border-radius: var(--radius-l); padding: 16px; }
+.scanner::backdrop { background: rgba(0, 0, 0, .6); }
+.scanner .card-head { margin-bottom: 10px; }
+.scan-view { aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); overflow: hidden; }
+.scan-view[hidden] { display: none; }
+.scan-view video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }   /* like a mirror, so aiming feels natural */
+.scan-view.hit { animation: scan-hit 1s; }
+@keyframes scan-hit { from { box-shadow: 0 0 0 5px var(--good); } to { box-shadow: 0 0 0 5px transparent; } }
+.scan-status { font-size: 17px; margin: 10px 0 4px; min-height: 1.5em; }
+.scan-log { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-dim); }
 .filters .search { flex: 1; min-width: 200px; }
 .filters .lvl { width: 60px; }
 .picker-list { overflow-y: auto; flex: 1; margin: 0 -16px; padding: 0 16px; }
@@ -385,8 +395,6 @@ input.tiny-num { width: 50px; padding: 2px 4px; }   /* input. beats the 70px inp
 .shop-table td:not(:first-child) { width: 1%; white-space: nowrap; }
 .shop-table .qty-input { width: 64px; }
 .shop-table .price-input { width: 84px; }
-.qr { background: #fff; border-radius: var(--radius); padding: 6px; margin-top: 10px; }   /* white on purpose: QR codes need light behind them */
-.qr svg { display: block; width: 100%; height: auto; }
 .warn { color: var(--warn); }
 
 /* ---- Toasts (look from the shared theme) ---- */

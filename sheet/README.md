@@ -24,6 +24,7 @@ This app is part of the `primordium-tools` repository and is published with it (
 - **Sheet:** name, race (with its description, appearance, and attributes), level, base stats, health and armor, resistances, skills, and background traits.
 - **Abilities:** every ability and perk your skills grant, plus what anyone can do without training (an equipped weapon's Tier 0 basic attack, and an unarmed strike) and your own entries. A button at the bottom opens the Codex in a new tab.
 - **Skills (Sheet):** raise or lower each skill's tiers. Each change shows what it added or removed. A path tier can not be raised before its level (5, 8, 11, 14); a saved character already above it keeps its tiers, with a warning.
+- **Showing a character to the GM:** open the character, then **⋯ → Show QR code**. The GM tool reads it with the laptop's camera. It carries the name, race, level, maximum HP, armor, and stats.
 - **Deleting a character:** tap **Edit** on the character list, or use the button at the bottom of the Sheet tab.
 
 ## Saving and backups
@@ -44,12 +45,13 @@ When you change any file here or anything it loads from `../shared/`, run `node 
   - `js/rules.js`: totals (stats, HP, armor, carrying, warnings), stacks, and the deck
   - `js/ui.js`: toasts, form fields, the dice tray log, impact effects on HP
   - `js/views.js`: the character list and the three tabs (Gameplay, Sheet, Abilities)
-  - `js/sheets.js`: bottom sheets (add an effect, equip or edit an item, edit a note)
+  - `js/sheets.js`: bottom sheets (add an effect, equip or edit an item, edit a note, the code for the GM)
   - `js/shop.js`: a shop opened from the GM's link or QR code: pick who is buying, buy (marks come off, the item goes in the pack; Haggler applies itself)
   - `js/creator.js`: the guided creation's screens
   - `js/app.js`: actions, every tap (the `TAPS` table), forms, and the ⋯ menu
 - `../shared/core.js` (shared with every app): rarities, stats, stacks and recovery, XP, movement
 - `../shared/items-data.js` and `../shared/items.js` (shared with every app): materials (the material picker), prices, and what a bought item becomes
+- `../shared/qr.js` (shared with the GM tool): draws the QR code for the GM
 - `../shared/primordium-data.js` and `../shared/character-rules.js` (shared with the GM tool and the Codex): every skill, race, and trait, and how they add up
 - `../shared/guide-data.js` (shared with the Codex): race lore, skill summaries, rules text, and starting wealth, shown while creating a character
 - `../shared/tactics-deck.js` and `../shared/dice.js` (shared with the Codex): the tactical deck and dice rolls

@@ -549,3 +549,12 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Claude's details, which the owner can change: HP, stats, effects and rests now work at any time, since a player using real cards has no combat switch. Turning Combat off ends the combat, and asks first if that would clear something. Card assignment stays when Cards is off, and folds away. A trained weapon that is not equipped no longer shows a Damage bonus. Magic is listed by skill under Equipped. Old notes become one note called "Earlier notes".
 - Alternatives considered: none recorded.
 - Resolves: none. Replaces the folding of the dice and cards in D-033; the rest of D-033 stands.
+
+## D-071: Characters are scanned into the GM tool by QR code
+- Date: 2027-01-01 · Session: S-014
+- Status: active
+- Decision: The character sheet shows a character as a QR code (⋯ → Show QR code), and the GM tool reads it with the laptop's camera (Encounter tab → Scan characters). A scan adds the character to the party and the encounter, or updates it if it is already there. The backup file import stays as a fallback.
+- Why: The owner asked whether the sheets could connect to the GM tool this way, and said yes to the plan.
+- Claude's details, which the owner can change: the code carries the name, race, level, maximum HP, armor and stats, the same numbers a file import gives; current HP, items and notes stay on the phone. The button is in the ⋯ menu, to keep the tabs uncluttered (D-070). A scan counts at once, without a question first. A player typed in by hand under the same name is taken over. A fight in progress keeps its numbers.
+- Alternatives considered: packing the whole character into the code (a much finer code, hard for a laptop camera); the browser's own QR reader (missing in Chrome and Edge on Windows, so the tool brings a small free library, jsQR).
+- Resolves: none.

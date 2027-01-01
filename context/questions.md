@@ -335,3 +335,9 @@
 - Priority: medium
 - Status: open
 - Notes: The owner has no name for it yet and is still working on it (2026-12-30). The creation poem has a gap for it: "And the People of --- were born". Until there is a name, First Session leaves out that line and the one after it, which finishes its sentence. A name goes into `lore/creation-poem.md` and `intro/js/poem.js`.
+
+### A-016: A laptop's own camera reads the code from a real phone
+- Raised: 2027-01-01 · Session: S-014
+- Risk if wrong: medium
+- Status: unverified
+- How to verify: On the published GM tool, Encounter → Scan characters, and hold up a phone showing ⋯ → Show QR code. Tested only with a made-up camera film (phone tilted, blurred, grainy). Glare, a very bright phone or a camera that can not focus up close could still get in the way; the file import is the fallback.

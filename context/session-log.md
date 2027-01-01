@@ -83,3 +83,9 @@
 - Decisions: D-070 added.
 - Questions: none.
 - Files changed: `sheet/`, `tools/test-sheet.js` (new), `tools/test.js`, `tools/export-handoffs.js`, `ARCHITECTURE.md`; context: state v21, decisions, work-products, session-log, manifest.
+
+## S-014 · 2027-01-01 · Scanning characters into the GM tool
+- Summary: The character sheet shows a character as a QR code, and the GM tool reads it with the laptop's camera to add or update the player. The file import now uses the same code, so both give the same numbers. No rule or lore changed.
+- Decisions: D-071 added.
+- Questions: A-016 added.
+- Files changed: `shared/character-rules.js`, `shared/qr.js`, `shared/theme.css`, `sheet/`, `gm/` (scanner and jsQR new), `codex/sw.js`, `tools/test-scan.js` (new), `tools/test.js`, `ARCHITECTURE.md`, `CLAUDE.md`; context: state v22, decisions, questions, work-products, session-log, manifest.

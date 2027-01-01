@@ -182,3 +182,7 @@ details.fold>div{padding:0 2px 16px}
 .mark{font:500 .82rem var(--f-ui);border:1px solid var(--rule);background:var(--leaf);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
 .mark[aria-pressed="true"]{color:var(--ink-dim);text-decoration:line-through}
 @media (max-width:380px){.pcard .mid{font-size:1.7rem}}
+
+/* ---------- QR codes (drawn by qr.js) ---------- */
+.qr{background:#fff;border-radius:var(--radius);padding:6px;margin-top:10px}   /* white on purpose: QR codes need light behind them */
+.qr svg{display:block;width:100%;height:auto}

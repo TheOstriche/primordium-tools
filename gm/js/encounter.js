@@ -9,7 +9,7 @@
   let pickTo = 'enemies';       // which list the picker adds to: 'enemies' or 'allies'
   let editingPlayerId = null;   // player whose form is open ('new' for a new one)
   let openDetail = null;        // NPC name expanded in the picker
-  let importing = null;         // characters read from a character sheet backup, waiting to be added
+  let importing = null;         // characters read from a character sheet backup, waiting to be added: [{ g, match, on }]
   let els = {};
 
   // ---------- Encounter records ----------
@@ -230,6 +230,7 @@
         h('div.row.tight',
           h('button', { onclick: () => { editingPlayerId = 'new'; drawParty(); } }, 'Add player'),
           h('button', { title: 'Friendly NPCs: summons, guides, local help', onclick: () => pickFor('allies') }, 'Add NPC'),
+          h('button', { title: 'Read the QR code on a player\'s phone with this laptop\'s camera (character sheet: ⋯ → Show QR code)', onclick: scanSheets }, 'Scan characters'),
           h('button', { title: 'Load a backup file from the character sheet app (⋯ → Export all characters)', onclick: () => sheetFile.click() }, 'Import character sheets'),
           sheetFile)),
       importing ? importPanel() : null,
@@ -241,7 +242,7 @@
           h('strong', p.name)),
         h('span.muted.small', 'Lv ' + p.level + ' · ' + p.hp + ' HP · ' + p.armor + ' armor · Speed ' +
           (p.stats.SPD ?? 0) + ' · Perception ' + (p.stats.PER ?? 0) + (p.xp ? ' · ' + fmt(p.xp, 2) + ' XP' : '')),
-        p.sheetId ? h('span.tag', { title: 'Imported from the character sheet' }, 'sheet') : null,
+        p.sheetId ? h('span.tag', { title: 'From the character sheet' }, 'sheet') : null,
         h('button.ghost', { onclick: () => { editingPlayerId = p.id; drawParty(); } }, 'Edit'))),
       players.length ? h('div.row',
         h('button.ghost', { onclick: () => { enc.partyIds = players.map(p => p.id); Store.changed(); drawEncounter(); } }, 'Tick all'),
@@ -332,6 +333,41 @@
 
   // ---------- Importing from the character sheet app ----------
 
+  // Both ways in, a backup file and a scanned code, give what PrimordiumCharacter.forGM() gives (../shared/character-rules.js).
+
+  // The player a character already is here: the same sheet, or else one typed in by hand under the same name.
+  const playerFor = g => S().players.find(p => p.sheetId && p.sheetId === g.id) ||
+    S().players.find(p => !p.sheetId && p.name.trim().toLowerCase() === g.name.toLowerCase());
+  const summaryOf = g => 'Lv ' + g.level + (g.race ? ' ' + g.race : '') + ' · ' + g.hp + ' HP · ' + g.armor +
+    ' armor · Speed ' + g.stats.SPD + ' · Perception ' + g.stats.PER;
+
+  // Adds a character to the players, or updates the one it already is, and ticks it for this encounter.
+  function takeIn(g, match) {
+    const enc = currentEncounter(), rec = match || { id: Store.newId(), notes: '', xp: 0 };
+    Object.assign(rec, { name: g.name, level: g.level, hp: g.hp, armor: g.armor, stats: Object.assign({}, g.stats), race: g.race, sheetId: g.id });
+    if (!match) S().players.push(rec);
+    if (!enc.partyIds.includes(rec.id)) enc.partyIds.push(rec.id);
+  }
+
+  // The camera: each character shown to it is taken in at once, and the window stays open for the next player.
+  function scanSheets() {
+    Scanner.open({
+      title: 'Scan characters',
+      hint: 'On the phone: open the character, then ⋯ → Show QR code. Hold the phone upright, about a forearm\'s length from the camera. ' +
+        'If it is not read, lower the phone\'s brightness, or tilt it a little to lose a reflection.' +
+        (S().combat ? ' The fight in progress keeps its numbers; a scan counts from the next one.' : ''),
+      onCode(text) {
+        const g = PrimordiumCharacter.readScan(text);
+        if (!g) return { text: 'That code is not a character. On the sheet, open the character and use ⋯ → Show QR code.', kind: 'bad' };
+        const match = playerFor(g);
+        takeIn(g, match);
+        Store.changed();
+        drawEncounter();
+        return { text: (match ? 'Updated ' : 'Added ') + g.name + ': ' + summaryOf(g), kind: 'good' };
+      }
+    });
+  }
+
   // The sheet's backup file is { id: character, ... } (⋯ → Export all characters).
   async function readSheets(file) {
     if (!file) return;
@@ -340,12 +376,7 @@
     const list = (Array.isArray(data) ? data : Object.values(data || {}))
       .filter(c => c && typeof c === 'object' && typeof c.name === 'string' && c.stats && typeof c.stats === 'object');
     if (!list.length) return toast('No characters found. In the character sheet app use ⋯ → Export all characters, then load that file.', 'bad');
-    importing = list.map(c => {
-      const t = PrimordiumCharacter.core(c);
-      const match = S().players.find(p => p.sheetId && p.sheetId === c.id) ||
-        S().players.find(p => !p.sheetId && p.name.trim().toLowerCase() === c.name.trim().toLowerCase());
-      return { c, t, match, on: true };
-    });
+    importing = list.map(c => { const g = PrimordiumCharacter.forGM(c); return { g, match: playerFor(g), on: true }; });
     drawParty();
   }
 
@@ -356,9 +387,8 @@
       h('p.muted.small', 'HP is each character\'s maximum HP and armor is their total, as the sheet shows them. A player imported before is updated (their XP here is kept).'),
       importing.map(r => h('label.check.import-row',
         h('input', { type: 'checkbox', checked: r.on, onchange: e => { r.on = e.target.checked; drawParty(); } }),
-        h('strong', r.c.name || 'Unnamed'),
-        h('span.muted.small', 'Lv ' + (Number(r.c.level) || 1) + (r.c.race ? ' ' + r.c.race : '') + ' · ' + r.t.maxhp + ' HP · ' + r.t.armor +
-          ' armor · Speed ' + r.t.st.SPD + ' · Perception ' + r.t.st.PER),
+        h('strong', r.g.name),
+        h('span.muted.small', summaryOf(r.g)),
         r.match ? h('span.tag', 'updates ' + r.match.name) : h('span.tag.good', 'new'))),
       h('div.row',
         h('button.primary', { disabled: !chosen.length, onclick: () => applyImport(chosen) }, 'Import ' + chosen.length),
@@ -366,23 +396,8 @@
   }
 
   function applyImport(rows) {
-    const enc = currentEncounter();
-    let added = 0;
-    for (const { c, t, match } of rows) {
-      const rec = match || { id: Store.newId(), notes: '', xp: 0 };
-      rec.name = c.name.trim() || 'Unnamed';
-      rec.level = Math.max(1, Number(c.level) || 1);
-      rec.hp = t.maxhp;
-      rec.armor = t.armor;
-      rec.stats = Object.assign({}, t.st);
-      rec.race = c.race || '';
-      rec.sheetId = c.id || null;
-      if (!match) {
-        S().players.push(rec);
-        added++;
-      }
-      if (!enc.partyIds.includes(rec.id)) enc.partyIds.push(rec.id);
-    }
+    const added = rows.filter(r => !r.match).length;
+    rows.forEach(r => takeIn(r.g, r.match));
     importing = null;
     Store.changed();
     drawEncounter();

@@ -10,7 +10,14 @@ Use the same browser each time: your players and encounters are saved inside tha
 
 ## Adding players from the character sheet
 
-On the player's phone (or yours), open the character sheet app and use **⋯ → Export all characters**. Get that file to the laptop, then on the Encounter tab choose **Import character sheets** and pick it. Tick the characters to add; anyone imported before is updated instead of added twice.
+The quick way is the camera. On the Encounter tab choose **Scan characters** and allow the camera when the browser asks. Each player opens their character, taps **⋯ → Show QR code**, and holds the phone up to the laptop, about a forearm's length away. The character is added at once, or updated if they are already in your party, and ticked for this encounter. The window stays open for the next player; choose **Done** at the end.
+
+- If a code is not read, lower the phone's brightness or tilt it a little to lose a reflection.
+- Scan again after someone levels up or changes gear. A fight in progress keeps the numbers it started with.
+- The code holds the name, race, level, maximum HP, armor, and stats. Current HP, items, and notes stay on the phone.
+- The web address (`https://theostriche.github.io/primordium-tools/gm/`) remembers that the camera is allowed; opened from a file, the browser may ask each time. The two keep separate saved data, so stay with the one you use.
+
+Without a camera, use a file. On the player's phone (or yours), open the character sheet app and use **⋯ → Export all characters**. Get that file to the laptop, then on the Encounter tab choose **Import character sheets** and pick it. Tick the characters to add; anyone imported before is updated instead of added twice.
 
 ## Maps
 

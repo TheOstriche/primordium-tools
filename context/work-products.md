@@ -13,6 +13,7 @@
   - 2026-12-27 S-004: skills and background open straight from race; dice and cards fold; way back to the front page.
   - 2026-12-28 S-005: version brought up to date; no change to the app.
   - 2027-01-01 S-013: three tabs (Gameplay, Sheet, Abilities), switches for dice and cards, separate notes (D-070); offline version primordium-v41.
+  - 2027-01-01 S-014: shows a character as a QR code for the GM tool (D-071); offline version primordium-v42.
 
 ## W-002: Codex
 - Type: build (phone web app)
@@ -33,6 +34,7 @@
 - History:
   - 2026-12-08 S-001: registered at import.
   - 2026-12-28 S-005: version brought up to date; no change to the app.
+  - 2027-01-01 S-014: scans characters with the laptop's camera (D-071), using jsQR 1.4.0 (Apache License 2.0).
 
 ## W-004: World map app
 - Type: build (laptop web app)

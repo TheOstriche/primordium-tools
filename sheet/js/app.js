@@ -314,8 +314,9 @@ window.addEventListener('popstate', () => {
 $('#backBtn').onclick = () => { saveNow(); quitting = !!making && inside; if (shopVisit && !current) return ACTS.leaveshop(); leave(); };
 $('#shopLinkBtn').onclick = ACTS.shoplink;
 // Effects settings: markup and saving in ../shared/fx.js, the same rows as the Codex.
-$('#menuBtn').onclick = () => { $('#fxPrefs').innerHTML = FX.settingsHTML(); $('#menu').showModal(); };
+$('#menuBtn').onclick = () => { $('#gmCode').hidden = !current; $('#fxPrefs').innerHTML = FX.settingsHTML(); $('#menu').showModal(); };
 $('#fxPrefs').onclick = e => FX.settingsClick(e, $('#fxPrefs'));
+$('#gmCodeBtn').onclick = () => { $('#menu').close(); gmCodeSheet(); };
 $('#closeMenu').onclick = () => $('#menu').close();
 $('#exportBtn').onclick = () => {
   const a = document.createElement('a');

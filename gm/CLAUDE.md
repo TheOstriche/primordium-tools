@@ -39,6 +39,11 @@ All eight features are built. Tabs: Encounter, Combat (grid map and combat in on
 - **Undo:** every combat change goes through `act()` in `js/combat-view.js`, which keeps the combat as it was (up to 50 steps, this visit only). The Undo button and Ctrl+Z restore it. Make new combat changes through `act()` so they can be undone.
 - **Saving:** `Store.saveNow()` never rejects; failures reach `Store.onError` listeners (shown as a banner). Loaded and imported state goes through `shaped()`. A backup restore reads everything before it writes anything. A second open tab triggers a warning.
 
+### Added 2027-01-01 (owner request): Scanning characters
+- **Scan characters** (Encounter tab) opens `js/scanner.js`, a camera window that reads QR codes with `lib/jsQR.js` (jsQR, Apache License 2.0; do not edit it). The sheet's ⋯ → Show QR code makes the code. A scan adds the player or updates them at once, and the window stays open for the next one.
+- A backup file and a scan both end in `takeIn()` in `js/encounter.js`, with what `PrimordiumCharacter.forGM()` gives. If the GM tool should keep something new about a character, add it to `forGM`, `scanText` and `readScan` together and raise the `PRMCHAR1` mark; `node tools/test-scan.js` checks them.
+- A fight in progress keeps the numbers it started with, as with the file import.
+
 ### Added 2026-12-31 (owner request): Ready-made maps
 - **69 maps** in `js/maps.js`, each a short description (ground, layers, floors, pieces, scatter) that `js/map-art.js` paints on a canvas. No image files, so nothing to license or download. The picture is made when needed and always comes out the same; changing a map's `id` changes where its scattered pieces fall. To add one, add an entry; `node gm/tools/test-maps.js` checks it.
 - **Sizes:** standard 30 × 20, large 45 × 30, 1 square = 1M. A new encounter starts at 30 × 20 (was 24 × 16); saved encounters keep their size. Plain grounds (`anySize`) are painted to whatever size is set.
