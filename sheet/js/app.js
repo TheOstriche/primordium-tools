@@ -32,7 +32,7 @@ function stepSkill(k, kind, by) {
   const changed = RAR.filter(r => deck1[r] !== deck0[r]).map(r => `${r} ${deck0[r]} → ${deck1[r]}`);
   if (changed.length) {
     lines.push(`Deck: ${changed.join(', ')}`);
-    if (by > 0 && b.steps.length) lines.push('Choose which cards are promoted under Card assignment on the Sheet tab');
+    if (by > 0 && b.steps.length) lines.push('Choose which cards are promoted under Card assignment on the Gameplay tab');
   }
   if (T.earned - T.spent < 0) lines.push(`Over budget by ${Core.plural(T.spent - T.earned, 'skill point')}`);
   const from = FX.lastTap();
@@ -85,7 +85,11 @@ const ACTS = {
   resumechar() { making = loadDraft(); startCreating(false); },
   dropdraft() { if (confirm('Discard the unfinished character?')) { making = null; saveDraft(); listView(); } },
   editlist() { editList = !editList; listView(); },
-  mode() { current.mode = current.mode === 'combat' ? 'standard' : 'combat'; rerender(); FX.mood(current.mode === 'combat' ? 'combat' : 'calm'); },
+  mode() {   // the Combat switch: off ends the combat, asking first when that would clear something
+    if (current.mode !== 'combat') { current.mode = 'combat'; rerender(); return FX.mood('combat'); }
+    const clears = current.death || current.aug.some(a => a.cat !== 'stack' && !isShards(a));
+    if (!clears || confirm('End combat? Resources, conditions, temporary stat effects, and the death clock are cleared.')) ACTS.endcombat();
+  },
   addaug() { augStep(1); },
   closesheet() { sheet.close(); },
   trroll() { const ex = DICE.poolExpr(tray.pool, tray.mod); if (ex) logRoll('Roll', DICE.roll(ex)); },
@@ -94,7 +98,7 @@ const ACTS = {
   endcombat() {
     FX.mood('calm');
     current.aug = current.aug.filter(a => a.cat === 'stack' || isShards(a));   // stacks stay until treated
-    Object.assign(current, { death: 0, stable: false, potionUsed: false });
+    Object.assign(current, { death: 0, stable: false, potionUsed: false, mode: 'standard' });
     DK.act(deckState(current), deckBuild(current), 'combat');
     toast(['Combat ended', 'Resources, conditions, and temporary stat effects cleared. Stacks remain until treated, and Soul Shards are kept.', 'Once-per-combat card abilities are ready again.']);
     rerender();
@@ -106,7 +110,7 @@ const ACTS = {
     current.breather = true;
     const b = deckBuild(current), ds = deckState(current, b);
     DK.act(ds, b, 'breather');
-    toast(['Breather taken', `+${gain} HP, stacks cleared.`, ds.pick ? 'Choose the cards to keep under Cards.' : 'The top 8 cards of your discard pile went back into your deck.']);
+    toast(['Breather taken', `+${gain} HP, stacks cleared.`, ds.pick ? (folded.has('cards') ? 'Turn on Cards at the top to choose the cards to keep.' : 'Choose the cards to keep under Cards.') : 'The top 8 cards of your discard pile went back into your deck.']);
     rerender();
     FX.mood('breather');
   },
@@ -137,7 +141,7 @@ const TAPS = [
   ['add', d => { tray.pool.push(Number(d.add)); charView(current.id); }],
   ['mod', d => { tray.mod += Number(d.mod); charView(current.id); }],
   ['qroll', d => quickRoll(d.qroll, d.stat)],
-  ['open', d => { enter(); charView(d.open, 'overview'); }],
+  ['open', d => { enter(); charView(d.open, 'gameplay'); }],
   ['delchar', d => {
     const c = db[d.delchar];
     if (confirm(`Delete ${c.name || 'this character'}? This can not be undone unless you have a backup.`)) { delete db[d.delchar]; saveNow(); toast([`Deleted ${c.name || 'character'}`]); }
@@ -182,6 +186,8 @@ const TAPS = [
   }],
   ['edititem', d => { const it = current.items.find(i => i.id === d.edititem); it.equipped ? itemSheet(it.id) : packSheet(it.id); }],
   ['rmitem', d => { const it = current.items.find(i => i.id === d.rmitem); if (confirm(`Remove ${it.name}?`)) { current.items = current.items.filter(i => i !== it); rerender(); } }],
+  ['editnote', d => noteSheet(d.editnote)],
+  ['rmnote', d => { const x = current.noteList.find(y => y.id === d.rmnote); if (confirm(`Remove the note "${x.title}"?`)) { current.noteList = current.noteList.filter(y => y !== x); rerender(); } }],
   ['augcat', d => augStep(2, d.augcat)],
   ['augtype', d => d.augtype === 'Weakened' ? augStep(2, 'weakened') : addAug({ cat: d.cat, type: d.augtype, count: 1 })],
   ['buy', d => buy(d.buy)],
@@ -219,7 +225,7 @@ document.addEventListener('change', e => {
     const tr = D.traits.find(x => x.name === t.value);
     current.traits.push({ ...tr });
     toast([`Trait added: ${tr.name}`, tr.effect, ...(PrimordiumCharacter.traitFx(tr).length ? ['Applied to your stats'] : []),
-      ...(PrimordiumCharacter.traitSkills(tr).length ? ['You have one more skill point for it. Spend it on the Skills tab.'] : [])]);
+      ...(PrimordiumCharacter.traitSkills(tr).length ? ['You have one more skill point for it. Spend it under Skills above.'] : [])]);
     return rerender();
   }
   if (id === 'shopBuyer') { shopVisit.buyer = t.value; return shopView(); }
@@ -231,13 +237,29 @@ document.addEventListener('change', e => {
 });
 
 /* ---------- forms ---------- */
+// An "add" form that was sent starts empty again (typing, in views.js).
+function formSent(id) { $('#' + id).reset(); delete typing[current.id]; }
 const FORMS = {
   newForm() { const c = blank($('#newName').value.trim()); db[c.id] = c; making = null; saveDraft(); saveNow(); enter(); charView(c.id, 'sheet'); },
   createForm: () => finishCreating(),
   itemForm() {
     const name = $('#itemName').value.trim();
     current.items.push({ id: uid(), name, desc: $('#itemDesc').value.trim(), qty: Math.max(1, n($('#itemQty').value)), equipped: false });
-    toast([`Added to pack: ${name}`]);
+    formSent('itemForm');
+    toast([`Added to your inventory: ${name}`]);
+    rerender();
+  },
+  noteForm() {
+    const title = $('#noteTitle').value.trim();
+    current.noteList.push({ id: uid(), title, text: $('#noteText').value.trim() });
+    formSent('noteForm');
+    toast([`Note added: ${title}`]);
+    rerender();
+  },
+  noteEdit(fd, f) {
+    const x = current.noteList.find(y => y.id === f.dataset.id);
+    Object.assign(x, { title: fd.title.trim() || x.title, text: fd.text.trim() });
+    sheet.close();
     rerender();
   },
   statForm: fd => addAug({ cat: 'stat', type: `${STATN[fd.stat]} ${n(fd.amount) > 0 ? '+' : ''}${n(fd.amount)}`, stat: fd.stat, amount: n(fd.amount), source: fd.source }),

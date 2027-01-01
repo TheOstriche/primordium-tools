@@ -9,6 +9,7 @@ const suites = [
   ['Shared core (rule tables, helpers)', 'node', ['tools/test-core.js']],
   ['Character rules (skills granted, HP, armor)', 'node', ['tools/test-character.js']],
   ['Guided character creation (questions, suggested builds, points)', 'node', ['tools/test-creation.js']],
+  ['Saved characters (older versions open with everything they had)', 'node', ['tools/test-sheet.js']],
   ['Stored data (names, values, cross-links)', 'node', ['tools/test-data.js']],
   ['Tactical deck', 'node', ['tools/test-deck.js']],
   ['Items and shops', 'node', ['tools/test-items.js']],

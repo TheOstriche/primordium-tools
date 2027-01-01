@@ -53,7 +53,7 @@ function shopView() {
       ${c ? `<p class="shopmarks"><b>${n(c.marks).toLocaleString()}</b> marks${haggler ? ` · ${esc(SELL.hagglerPerk)}: ${Math.round((1 - SELL.hagglerBuy) * 100)}% off` : ''}</p>` : ''}`
       : `<p class="empty">No characters here. If yours are in the installed app, copy this page's link, open the app, and use ⋯ → Open a shop link. Otherwise create a character first.</p>`}
     ${shop.items.length ? shop.items.map(row).join('') : '<p class="empty">This shop has nothing for sale.</p>'}
-    <p class="note">Purchases go into your pack (Inventory tab), ready to equip. Tell the GM what you bought. Selling: merchants pay ${Math.round(SELL.rate * 100)}% of an item's value${haggler ? `, ${Math.round(SELL.rate * SELL.hagglerSell * 100)}% with ${esc(SELL.hagglerPerk)}` : ''}; ask the GM.</p>
+    <p class="note">Purchases go into your inventory (Gameplay tab), ready to equip. Tell the GM what you bought. Selling: merchants pay ${Math.round(SELL.rate * 100)}% of an item's value${haggler ? `, ${Math.round(SELL.rate * SELL.hagglerSell * 100)}% with ${esc(SELL.hagglerPerk)}` : ''}; ask the GM.</p>
     <button class="btn ghost" data-act="leaveshop">Leave the shop</button>
   </section>`;
 }

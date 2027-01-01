@@ -161,7 +161,7 @@ ${code(json(NPCS))}
   const nameRows = uniq(named.flatMap(g => g.names)).map(n => [`**${n}**`, skillOf(n),
     uniq(named.filter(g => g.names.includes(n)).map(g => g.where.split(' (')[0])).join(', '), what[n] || '']);
   docs['skills.md'] = `${header('Primordium 2.0 skills: every tier, ability, and perk', `${P.skills.length} skills.`, [
-    ['`shared/primordium-data.js` → `skills` (`window.PRIMORDIUM_DATA`)', 'Sheet: Skills tab, abilities and perks a character gains, stat and HP bonuses; GM tool: Reference tab, humanoid NPC attacks; Codex: Skills pages and search'],
+    ['`shared/primordium-data.js` → `skills` (`window.PRIMORDIUM_DATA`)', 'Sheet: Skills on the Sheet tab, abilities and perks a character gains, stat and HP bonuses; GM tool: Reference tab, humanoid NPC attacks; Codex: Skills pages and search'],
     ['`shared/guide-data.js` → `skillNotes`', 'Codex: each skill\'s one-line summary and damage stat letter in the skill list; sheet: the same in guided character creation'],
     ['`sheet/creation-data.js`', 'Sheet: which skills each creation question points to (by name)'],
     ['`shared/tactics-deck.js`', 'The Tactics skill\'s perks change the tactical deck (sheet and Codex)']])}

@@ -14,14 +14,16 @@ This app is part of the `primordium-tools` repository and is published with it (
 ## Using the app
 
 - **Creating a character:** **Create a character** offers three ways to begin. *Answer some questions* asks 9 short questions and suggests three characters, with the reasons. *Choose for yourself* goes straight to the steps. Both walk through race, skills and background traits (on one step, switching freely), starting wealth, equipment with the GM, and a last look, explained in the guides' own words. Skills and traits may be overspent while deciding; both must be back at 0 or more to go on. *Start a blank sheet* is for a character already made on paper. An unfinished character is saved on the phone and waits on the list.
-- **Folding the dice and the cards:** tap the Dice or Cards heading on the Overview to fold that section away, and again to bring it back. The phone remembers.
+- **Dice and Cards switches:** at the top of the Gameplay tab. Switch off what this session does not use, such as the dice when you roll real ones, and it leaves the screen. The phone remembers.
 - **All Primordium tools:** at the top of the ⋯ menu, back to the page where a tool is chosen.
-- **Damage bonus (Overview):** one number for each weapon or magic you have trained, and each weapon you have equipped: damage stat + equipped tier + path tier + what always applies, already multiplied for each rarity. After rolling, hand it out among your strikes. Equip a Magic focus (a wand, staff, orb, or instrument) for its tier to count toward magic.
-- **Overview:** your character at a glance, with a dice tray (tap dice to build a roll, plus Initiative, Speed, Out of combat, and Contest rolls with your stats). In combat it also runs your tactical deck: your hand of 3, pairs, Re-Evaluate, and every mechanic your Tactics tier and path add. Take a breather, Full rest, and End combat also act on the deck. Flip the switch to **Combat** to track current HP, the death clock (with Stabilized and Potion used when you are downed), temporary stat changes, and effects (stacks, resources, conditions, and stat effects added with **+ Add**). Use **End combat**, **Take a breather**, or **Full rest** to clear them.
-- **Sheet:** name, race, level, base stats and HP, card assignment (updated by Tactics; choose which cards each promotion moves), background traits, resistances, and notes.
-- **Inventory:** your pack and equipped items. Equip an item to set it as armor or a weapon, with its material, tier, Condition, and enchantments.
-- **Abilities:** every ability and perk your skills grant, plus what anyone can do without training (an equipped weapon's Tier 0 basic attack, and an unarmed strike) and your own entries.
-- **Skills:** raise or lower each skill's tiers. Each change shows what it added or removed. A path tier can not be raised before its level (5, 8, 11, 14); a saved character already above it keeps its tiers, with a warning.
+- **Damage bonus:** shown with each equipped weapon, and under Equipped for each magic you have trained: damage stat + equipped tier + path tier + what always applies, already multiplied for each rarity. After rolling, hand it out among your strikes. Equip a Magic focus (a wand, staff, orb, or instrument) for its tier to count toward magic.
+- **Gameplay:** everything used during a session, in one scroll. HP, the death clock (with Stabilized and Potion used when you are downed), and temporary stat changes; the dice tray (tap dice to build a roll, plus Initiative, Speed, Out of combat, and Contest rolls with your stats); cards; card assignment (updated by Tactics; choose which cards each promotion moves; tap its heading to fold it); effects (stacks, resources, conditions, and stat effects added with **+ Add**); your abilities and perks; **End combat**, **Take a breather**, and **Full rest**; then equipped items, marks, inventory, and notes.
+- **Combat:** the switch beside Cards. Turning it on brings out your hand of 3, with pairs, Re-Evaluate, and every mechanic your Tactics tier and path add. Turning it off ends the combat, the same as **End combat**, and asks first if that would clear something. HP, stats, and effects can be changed at any time.
+- **Inventory (Gameplay):** equip an item to set it as armor or a weapon, with its material, tier, Condition, and enchantments.
+- **Notes (Gameplay):** give a note a title and its text, then **Add note**. Tap a title to read, edit, or remove it. Notes from before this change are kept as one note called "Earlier notes".
+- **Sheet:** name, race (with its description, appearance, and attributes), level, base stats, health and armor, resistances, skills, and background traits.
+- **Abilities:** every ability and perk your skills grant, plus what anyone can do without training (an equipped weapon's Tier 0 basic attack, and an unarmed strike) and your own entries. A button at the bottom opens the Codex in a new tab.
+- **Skills (Sheet):** raise or lower each skill's tiers. Each change shows what it added or removed. A path tier can not be raised before its level (5, 8, 11, 14); a saved character already above it keeps its tiers, with a warning.
 - **Deleting a character:** tap **Edit** on the character list, or use the button at the bottom of the Sheet tab.
 
 ## Saving and backups
@@ -41,8 +43,8 @@ When you change any file here or anything it loads from `../shared/`, run `node 
   - `js/store.js`: saving, the unfinished character, new characters, upgrading characters saved by older versions, and what is on screen
   - `js/rules.js`: totals (stats, HP, armor, carrying, warnings), stacks, and the deck
   - `js/ui.js`: toasts, form fields, the dice tray log, impact effects on HP
-  - `js/views.js`: the character list and the five tabs
-  - `js/sheets.js`: bottom sheets (add an effect, equip or edit an item)
+  - `js/views.js`: the character list and the three tabs (Gameplay, Sheet, Abilities)
+  - `js/sheets.js`: bottom sheets (add an effect, equip or edit an item, edit a note)
   - `js/shop.js`: a shop opened from the GM's link or QR code: pick who is buying, buy (marks come off, the item goes in the pack; Haggler applies itself)
   - `js/creator.js`: the guided creation's screens
   - `js/app.js`: actions, every tap (the `TAPS` table), forms, and the ⋯ menu

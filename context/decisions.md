@@ -537,3 +537,15 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Decision: The GM tool comes with a large group of ready-made maps with simple backgrounds. 1 square stays 1M. A standard map is 30 × 20 squares, a large one 45 × 30, and a new encounter starts at 30 × 20.
 - Why: The owner asked for the maps and for a good standard size based on similar tools. The sizes are Claude's choice from that research, and the owner can change them: printed battle mats are commonly 24 × 30, online maps commonly 20 × 20 to 30 × 20, and about 50 × 50 is the most that stays quick. 30 × 20 also fits a laptop screen and leaves room for 10M spells, the most common range in the game's data.
 - Alternatives considered: keeping 24 × 16; 50 × 50 as the standard (too small to read on a laptop); free map pictures from the internet (their licenses rarely allow a public repository).
+
+## D-070: The character sheet has three tabs, and Gameplay holds the whole session
+- Date: 2027-01-01 · Session: S-013
+- Status: active
+- Decision: After a playtest, Overview is renamed Gameplay and the sheet has three tabs: Gameplay, Sheet, Abilities.
+  - Gameplay has switches at the top for the dice and the cards, and the cards have the switch that starts combat; the old standard and combat switch is gone. The Damage bonus is shown with the equipped items. Card assignment takes its old place. Under Equipped come marks, then the rest of the inventory, then notes. A note is made and added like an inventory item.
+  - Sheet shows the race's description (height and the rest), and its order ends with Health and armor, Resistances, Skills, Background traits. Skills no longer has its own tab.
+  - Abilities ends with a short explanation and a link that opens the Codex in a new tab.
+- Why: The owner: moving from place to place was difficult in the playtest. The goal is a highly usable phone screen with little clutter, where features are easy to remove and add for each session. Skills belong beside the level, because raising a level means spending a point.
+- Claude's details, which the owner can change: HP, stats, effects and rests now work at any time, since a player using real cards has no combat switch. Turning Combat off ends the combat, and asks first if that would clear something. Card assignment stays when Cards is off, and folds away. A trained weapon that is not equipped no longer shows a Damage bonus. Magic is listed by skill under Equipped. Old notes become one note called "Earlier notes".
+- Alternatives considered: none recorded.
+- Resolves: none. Replaces the folding of the dice and cards in D-033; the rest of D-033 stands.

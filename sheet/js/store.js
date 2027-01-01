@@ -21,7 +21,7 @@ function adopt(data) {
   for (const c of Object.values(data && typeof data === 'object' ? data : {})) {
     if (!c || typeof c !== 'object' || typeof c.name !== 'string') continue;
     c.id = safeId(c.id);
-    for (const list of [c.items, c.aug]) if (Array.isArray(list)) list.forEach(x => { if (x && typeof x === 'object') x.id = safeId(x.id); });
+    for (const list of [c.items, c.aug, c.noteList]) if (Array.isArray(list)) list.forEach(x => { if (x && typeof x === 'object') x.id = safeId(x.id); });
     out[c.id] = c;
   }
   return out;
@@ -66,8 +66,8 @@ function saveDraft() {
 /* ---------- what is on screen ---------- */
 let making = null;               // the draft being created (null when not creating)
 let current = null;              // the open character (null on the list)
-let tab = 'overview';            // its open tab
-// Overview sections folded away ('dice', 'cards'): a choice about this phone's screen, so it is not part of a character.
+let tab = 'gameplay';            // its open tab
+// Gameplay features switched off ('dice', 'cards') and sections folded away ('assignment'): a choice about this phone's screen, so it is not part of a character.
 const FOLD_KEY = 'primordium.sheet.folded.v1';
 const folded = new Set((() => { try { return [].concat(JSON.parse(localStorage.getItem(FOLD_KEY)) || []); } catch (e) { return []; } })());
 function toggleFold(name) {
@@ -75,11 +75,12 @@ function toggleFold(name) {
   try { localStorage.setItem(FOLD_KEY, JSON.stringify([...folded])); } catch (e) { /* still folded until the page closes */ }
 }
 let editList = false;            // the character list shows Delete buttons
-const openGroups = new Set();    // skill groups left open on the Skills tab
+const openGroups = new Set();    // skill groups, perks, and notes left open
 const tray = { pool: [], mod: 0, rolls: [] };   // the dice tray (kept until the page closes)
 
 /* ---------- characters ---------- */
 // A character's fields. aug: active effects (stacks, resources, conditions, stat effects).
+// noteList: [{ id, title, text }].
 // death: phases gone on the death clock; stable: the clock is stopped; potionUsed: brought back by a potion this fight.
 // deck and deckPicks: the tactical deck's state and promotion choices (../shared/tactics-deck.js).
 function blank(name) {
@@ -87,7 +88,7 @@ function blank(name) {
     id: Date.now().toString(36), name, race: '', level: 1, xp: 0, marks: 0, stats: {},
     hpBase: 40, hpOther: 0, hpCur: 40, hpTemp: 0, armorOther: 0, dmgOther: 0, trin: { dmg: '', a: '', b: '' },
     mode: 'standard', aug: [], death: 0, stable: false, potionUsed: false, breather: false, suit: '',
-    items: [], abilities: [], traits: [], resist: '', notes: '', skills: {}
+    items: [], abilities: [], traits: [], resist: '', noteList: [], skills: {}
   };
   STATS.forEach(s => c.stats[s] = 0);
   return c;
@@ -105,6 +106,11 @@ function upgrade(c) {
   c.traits ??= [];
   c.abilities ??= [];
   c.mode ??= 'standard';
+  // Notes were one text (c.notes) until 2027-01: it becomes the first note. The list has its own name, so a phone that
+  // still has the old version can open a newer character without damaging its notes.
+  c.noteList = (Array.isArray(c.noteList) ? c.noteList : []).filter(x => x && typeof x === 'object');
+  if (typeof c.notes === 'string' && c.notes.trim()) c.noteList.push({ id: uid(), title: 'Earlier notes', text: c.notes });
+  delete c.notes;
   if (!c.items) {   // version 1 kept equipment, weapons, and a free-text inventory separately
     c.items = [];
     (c.equip || []).forEach((e, i) => e.item && c.items.push({ id: uid(), name: e.item, desc: '', qty: 1, equipped: true, kind: 'armor',

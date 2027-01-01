@@ -119,7 +119,7 @@ const SCREENS = {
     const pick = x => `<button class="tog ${making.gear.includes(x) ? 'on' : ''}" data-cc="gear" data-v="${esc(x)}" aria-pressed="${making.gear.includes(x)}">${esc(x)}</button>`;
     const line = x => { const d = Make.gearItem(making, x, uid); return `<div class="eq"><b>${esc(d.name)}</b><span>${esc([d.kind === 'armor' && d.slot !== 'Shield' ? `${d.armor} armor` : '', d.desc].filter(Boolean).join(' · '))}</span></div>`; };
     return `<section><h2>Equipment, with your GM</h2><p class="lead">${esc(rule('creation', 'Starting equipment'))}</p>
-        <p class="warnbox soft">Do this part together. Tell your GM about your character first. If you are not with your GM now, go on without it: you can add equipment later on the Inventory tab.</p>
+        <p class="warnbox soft">Do this part together. Tell your GM about your character first. If you are not with your GM now, go on without it: you can add equipment later on the Gameplay tab.</p>
         ${d4HTML('gearRoll')}
         ${w ? `<div class="racebox"><p>${esc(w.gear)}</p></div>` : ''}</section>
       ${w ? `<section><h3>What your GM gives you</h3>
@@ -140,8 +140,8 @@ const SCREENS = {
       ${row('Background', 'kit.traits', (making.traits.length ? Make.traitsOf(making).map(t => `<div class="eq"><b>${esc(t.name)}</b><span>${esc(t.effect)}</span></div>`).join('') : '<p class="note">No background traits.</p>') + (tleft > 0 ? `<p class="note">${say(tleft)} unspent. Traits can only be chosen now.</p>` : ''))}
       ${row('Skills', 'kit.skills', (list.map(s => `<details class="item"><summary><b>${esc(s)}</b><span>Tier ${Make.tierOf(making, s)}</span></summary>${gains(s, 1, Make.tierOf(making, s))}</details>`).join('') || '<p class="note">Nothing trained.</p>') + (left ? `<p class="note">${say(left)} left to spend. You can also do that later on the Skills tab.</p>` : ''))}
       ${damageRows(made, T).length ? `<section class="look"><h3>Damage bonus</h3><p class="note">${esc(rule('damage', 'Using your bonus'))}</p>${damageRows(made, T).map(r => `<div class="dmghead"><b>${esc(r.skill)}</b><strong>+${Core.abilityBonus(r.total, {})}</strong></div>`).join('')}</section>` : ''}
-      ${row('Wealth', 'wealth', w ? `<p>${w.marks} marks</p>` : '<p class="note">Not rolled yet. Add your marks on the Sheet tab when you do.</p>')}
-      ${row('Equipment', 'gear', g && making.gear.length ? `<p>${making.gear.map(esc).join(', ')}</p>` : '<p class="note">Still to settle with your GM. Add it on the Inventory tab when you do.</p>')}
+      ${row('Wealth', 'wealth', w ? `<p>${w.marks} marks</p>` : '<p class="note">Not rolled yet. Add your marks on the Gameplay tab when you do.</p>')}
+      ${row('Equipment', 'gear', g && making.gear.length ? `<p>${making.gear.map(esc).join(', ')}</p>` : '<p class="note">Still to settle with your GM. Add it on the Gameplay tab when you do.</p>')}
       ${settle.length ? `<section class="look"><h3>Settle with your GM</h3><p class="note">The sheet does not apply these by itself.</p>${settle.map(t => `<div class="eq"><b>${esc(t.name)}</b><span>${esc(t.effect)}</span></div>`).join('')}</section>` : ''}`;
   }
 };
@@ -271,8 +271,8 @@ function finishCreating() {
   saveDraft();
   saveNow();
   const from = FX.lastTap();
-  charView(c.id, 'overview');
-  toast([`${c.name} is ready`, 'Your sheet is on the tabs below. Turn on Combat when a fight starts.']);
+  charView(c.id, 'gameplay');
+  toast([`${c.name} is ready`, 'Your sheet is on the tabs below. Turn on Combat under Cards when a fight starts.']);
   FX.sparkle(from, '#eab14c', 30);
 }
 

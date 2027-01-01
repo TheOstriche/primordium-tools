@@ -1,4 +1,4 @@
-// Character sheet bottom sheets: adding an effect, equipping or editing an item.
+// Character sheet bottom sheets: adding an effect, equipping or editing an item, editing a note.
 "use strict";
 
 const sheet = $('#sheet');
@@ -76,6 +76,14 @@ function itemSheet(id) {
     ${k === 'armor' ? armorFields : ''}${k === 'weapon' ? weaponFields : ''}${k ? common : ''}
     ${input('Description', 'desc', it.desc || '')}
     <button class="btn">${it.equipped ? 'Save' : 'Equip'}</button></form>${cancelBtn}`);
+}
+// A note: title and text.
+function noteSheet(id) {
+  const x = current.noteList.find(y => y.id === id);
+  openSheet(`<h2>Edit note</h2><form id="noteEdit" data-id="${x.id}">
+    <label class="field"><span>Title</span><input name="title" value="${esc(x.title)}"></label>
+    <label class="field"><span>Text</span><textarea name="text" rows="8">${esc(x.text)}</textarea></label>
+    <button class="btn">Save</button></form>${cancelBtn}`);
 }
 // An item in the pack: name, description, and how many.
 function packSheet(id) {

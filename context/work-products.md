@@ -12,6 +12,7 @@
   - 2026-12-26 S-003: reworked after the owner's review: introduction, skills and background together, trait limits, wealth and equipment apart; Damage bonus and magic focuses added; offline version primordium-v31.
   - 2026-12-27 S-004: skills and background open straight from race; dice and cards fold; way back to the front page.
   - 2026-12-28 S-005: version brought up to date; no change to the app.
+  - 2027-01-01 S-013: three tabs (Gameplay, Sheet, Abilities), switches for dice and cards, separate notes (D-070); offline version primordium-v41.
 
 ## W-002: Codex
 - Type: build (phone web app)

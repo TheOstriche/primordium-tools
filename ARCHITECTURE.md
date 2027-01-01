@@ -84,7 +84,7 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 |---|---|---|
 | localStorage `primordium.characters.v1` | sheet | every character, `{ id: character }` (also the backup file format the GM tool imports) |
 | localStorage `primordium.draft.v1` | sheet | the character being created, until it is finished (never in backups) |
-| localStorage `primordium.sheet.folded.v1` | sheet | which Overview sections (dice, cards) are folded away on this phone |
+| localStorage `primordium.sheet.folded.v1` | sheet | which Gameplay features (dice, cards) are switched off and whether card assignment is folded, on this phone |
 | localStorage `codex:*` | Codex | last tab, tactics level, roll history, deck (safe to clear) |
 | IndexedDB `primordium-gm`, localStorage `gm-tab` | GM | players, encounters, custom NPC types, shops, the combat in progress, map images |
 | localStorage `primordium.map.draft.v1`, `primordium.map.prefs.v1`; IndexedDB `primordium-map` | map | unsaved map edits (cleared by Save), which layers are shown, and the remembered map folder |

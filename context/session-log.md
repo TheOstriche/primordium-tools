@@ -77,3 +77,9 @@
 - Decisions: D-069 added.
 - Questions: none.
 - Files changed: `gm/` (maps, map art, grid, combat view, store comment, style, page, README, brief, tests), `tools/test.js`, `ARCHITECTURE.md`; context: state v20, decisions, work-products, session-log, manifest.
+
+## S-013 · 2027-01-01 · The sheet after the playtest
+- Summary: Reworked the character sheet after the owner's playtest: three tabs, with everything used in a session on Gameplay, skills and the race's description on Sheet, and a way to the Codex from Abilities. Notes became a list. Characters saved by the live version were opened in the new one: only the notes change form, and nothing is lost. No rule or lore changed.
+- Decisions: D-070 added.
+- Questions: none.
+- Files changed: `sheet/`, `tools/test-sheet.js` (new), `tools/test.js`, `tools/export-handoffs.js`, `ARCHITECTURE.md`; context: state v21, decisions, work-products, session-log, manifest.
