@@ -1,13 +1,12 @@
 // Skill abilities for humanoid NPCs. A humanoid's stat block names a combat skill, skill tier,
 // damage stat, and weapon tier; this turns that into a list of abilities from the Skill Guide
-// data (shared/primordium-data.js) and reads strike dice from each ability's text.
+// data (shared/primordium-data.js), with the strike dice stored beside each ability's text.
 // No screen code here, so tools/test-combat.js can check it.
 // Sources: docs/rules.md (Damage), and the humanoid "Combat skill" text in npc-data.js.
 (function (root) {
   // Shared game constants (rarities, the tactics table, stacks): ../shared/core.js.
   const Core = root.PrimordiumCore || require('../../shared/core.js');
   const RARITIES = Core.RARITIES;
-  const COUNTS = { once: 1, twice: 2, thrice: 3, one: 1, a: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
   // Short names the stat blocks use for skills.
   const ALIASES = { Fire: 'Fire Magic', Frost: 'Frost Magic', Shock: 'Shock Magic', Restoration: 'Restoration Magic',
     Alteration: 'Alteration Magic', Sensory: 'Sensory Magic', 'Soul Rifting': 'Soul Rifting Magic' };
@@ -34,30 +33,39 @@
         }
       }
       const open = /GM's choice|\bany\b/i.test(rest) || !found.length;
-      if (open && /weapon/i.test(rest)) found.push(...weapons);
-      if (open && /magic school|magic/i.test(rest)) found.push(...magic);
+      if (open && /weapon/i.test(rest)) found.push('weapons');
+      if (open && /magic school|magic/i.test(rest)) found.push('magic');
       const list = [...new Set(found)];
-      return list.length ? list : combatSkills.slice();
+      return list.length ? list : ['weapons', 'magic', 'Tactics'];
     }
 
-    // The starting setup for a humanoid: { skill, path, baseTier, pathTier, stat, weaponTier, options }.
-    // A custom NPC type may store its own defaults in npc.skillSetup.
-    function setupFor(npc) {
-      const text = npc.combatSkill || '';
+    // The same as the `combatRules` stored with a built-in humanoid, from a "Combat skill" text typed in the creature
+    // builder (tools/format-data.js also uses it to fill in the stored ones). options may hold 'weapons' and 'magic'.
+    function readCombatSkill(text) {
+      text = String(text || '');
       const tier = text.match(/Skill tier:\s*(Base|Path)\s+Tier\s+(\d+)/i);
       const stat = text.match(/Damage stat:\s*(\d+)/i);
       const wt = text.match(/Weapon tier:\s*(\d+)/i);
       const isPath = tier && /path/i.test(tier[1]);
       const named = text.match(/\(([A-Z][\w ]*?)(?:'s)? Path\)/);   // "Battle Axe (Executioner's Path)"
-      const s = {
-        skill: '', path: '',
+      const r = {
+        options: optionsFromText(text),
         baseTier: tier ? (isPath ? 4 : +tier[2]) : 1,
         pathTier: isPath ? +tier[2] : 0,
         stat: stat ? +stat[1] : 2,
-        weaponTier: wt ? +wt[1] : 0,
-        wantPath: named ? named[1] : '',   // the path the stat block names, used once its skill is chosen
-        options: optionsFromText(text)
+        weaponTier: wt ? +wt[1] : 0
       };
+      if (named) r.wantPath = named[1];   // the path the stat block names, used once its skill is chosen
+      return r;
+    }
+
+    const allOf = options => [...new Set(options.flatMap(o => o === 'weapons' ? weapons : o === 'magic' ? magic : o))];
+
+    // The starting setup for a humanoid: { skill, path, baseTier, pathTier, stat, weaponTier, options }.
+    // A custom NPC type may store its own defaults in npc.skillSetup.
+    function setupFor(npc) {
+      const r = npc.combatRules && Array.isArray(npc.combatRules.options) ? npc.combatRules : readCombatSkill(npc.combatSkill);
+      const s = { skill: '', path: '', baseTier: r.baseTier, pathTier: r.pathTier, stat: r.stat, weaponTier: r.weaponTier, wantPath: r.wantPath || '', options: allOf(r.options) };
       Object.assign(s, JSON.parse(JSON.stringify(npc.skillSetup || {})));
       if (!s.options || !s.options.length) s.options = combatSkills.slice();
       if (!s.skill && s.options.length === 1) s.skill = s.options[0];
@@ -87,10 +95,13 @@
       const add = (list, label) => (list || []).forEach(i => {
         if (i.kind !== 'ability' || RARITIES.indexOf(i.rarity) > top) return;
         const a = { name: i.name, rarity: i.rarity, type: i.type || 'Standard', text: i.usage || i.desc || '', desc: i.desc || '', tier: label };
-        const atk = parseStrikes(a.text);
-        if (atk) {
-          if (!/gains no Damage bonus/i.test(a.text)) atk.bonus = Core.abilityBonus(bonusOf(setup) + (Core.statTwice({ usage: a.text }) ? setup.stat || 0 : 0), a);
-          a.attack = atk;
+        if (i.rules && i.rules.attack) {
+          a.attack = { ...i.rules.attack };
+          if (Core.usesBonus(i)) {
+            const bonus = bonusOf(setup) + (Core.statTwice(i) ? setup.stat || 0 : 0);
+            a.attack.bonus = Core.abilityBonus(bonus, a);
+            if (Core.firstPhaseOnly(i)) a.later = Core.abilityBonus(bonus, {});   // it strikes again in later phases, with this much
+          }
         }
         out.push(a);
       });
@@ -99,7 +110,7 @@
       if (p) {
         for (let t = 1; t <= setup.pathTier; t++) add(p[t], setup.path + ' Tier ' + t);
         const pathBasic = out.some(a => a.tier === setup.path + ' Tier 1' && a.rarity === 'Basic' && a.type === 'Standard');
-        if (pathBasic) return out.filter(a => !(a.tier === 'Tier 0' && /^Basic .*Attack$/.test(a.name)));
+        if (pathBasic) return out.filter(a => !(a.tier === 'Tier 0' && a.rarity === 'Basic' && a.type === 'Standard' && a.attack));
       }
       return out;
     }
@@ -108,34 +119,7 @@
     // rarity and type (Core.abilityBonus); combat-engine.js hands it to the strikes.
     const bonusOf = setup => (setup.stat || 0) + (setup.weaponTier || 0) + (setup.pathTier || 0);
 
-    // Reads "Strike twice with D6", "Strike once with 3D6 + 2", "one strike of D10",
-    // "1 strike 2D20 damage with 4AP" and similar. Returns null when the text has no strike dice.
-    function parseStrikes(text) {
-      const t = String(text || '');
-      let m = t.match(/\bstrikes?\b[^.]{0,60}?\b(once|twice|thrice|(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+times)\b[^.]{0,40}?\bwith\s+(\d*)\s*D(\d+)/i);
-      let strikes, dice, sides, end;
-      if (m) {
-        strikes = m[2] ? (COUNTS[m[2].toLowerCase()] || +m[2]) : COUNTS[m[1].toLowerCase()];
-        dice = +m[3] || 1; sides = +m[4];
-      } else if ((m = t.match(/\b(one|a|two|three|\d+)\s+strikes?\s+(?:of\s+)?(\d*)\s*D(\d+)/i))) {
-        strikes = COUNTS[m[1].toLowerCase()] || +m[1]; dice = +m[2] || 1; sides = +m[3];
-      } else if ((m = t.match(/\b(one|a)\s+(\d*)\s*D(\d+)\s+strike/i))) {
-        strikes = 1; dice = +m[2] || 1; sides = +m[3];
-      } else return null;
-      if (!strikes || !sides) return null;
-      end = m.index + m[0].length;
-      const flat = t.slice(end).match(/^\s*\+\s*(\d+)(?!\s*(?:per|for|D\d))/i);
-      const ap = t.match(/(\d+)\s*AP\b/);
-      const atk = { strikes, dice, sides, flat: flat ? +flat[1] : 0 };
-      if (ap) atk.ap = +ap[1];
-      if (/\bignor\w*\s+(?:all\s+)?armou?r/i.test(t) && !/metal armou?r/i.test(t)) atk.ignoreArmor = true;
-      // Sentences about what happens after a hit (stacks applied, marks) do not make it an area attack.
-      const hits = t.split(/(?<=\.)\s+/).filter(x => !/^(?:Apply one|All entities hit are|On dealing|Upon)/i.test(x)).join(' ');
-      if (/\b(arc|arch|cone|radius|AOE|area attack)\b|\b(?:all|any|every|each|up to \d+) (?:hostile |other )?(?:entit|enem|target)|\bdamages all\b/i.test(hits)) atk.area = true;
-      return atk;
-    }
-
-    return { combatSkills, weapons, magic, optionsFromText, setupFor, choosePath, pathsOf, abilitiesFor, parseStrikes, bonusOf };
+    return { combatSkills, weapons, magic, readCombatSkill, setupFor, choosePath, pathsOf, abilitiesFor, bonusOf };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = make;

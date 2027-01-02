@@ -1,8 +1,7 @@
 # World map: the owner's notes
 
 What the map is for, how faithful the current version is, the names it uses, and the world decisions still open.
-These come from the owner through the Claude project and are kept here word for word; `node tools/export-handoffs.js`
-copies this file into `exports/handoff/map.md`. Change it only when the owner (or a handoff answer) says so.
+These come from the owner and are kept here word for word. Change it only when the owner says so.
 
 ## What the owner wants
 

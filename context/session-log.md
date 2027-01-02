@@ -95,3 +95,9 @@
 - Decisions: D-072 added.
 - Questions: Q-040 and Q-041 added.
 - Files changed: `sheet/` (store, app, views, sw, brief), `shared/primordium-data.js` (layout only), `shared/tactics-deck.js`, `codex/sw.js`, `tools/` (format-data new; data-links, export-handoffs, tests), `ARCHITECTURE.md`; context: state v23, decisions, questions, session-log, manifest.
+
+## S-016 · 2027-01-01 · Structure review, step 3
+- Summary: The apps now use rules stored beside each text instead of reading the text, with a test that compares the two. Every number was the same before and after, except what the owner ruled: the GM tool no longer rolls six creatures' Quick actions as their main action. The handoff exporter is retired. No game text changed. S-015 is on GitHub.
+- Decisions: D-073 to D-075 added.
+- Questions: Q-040 and Q-041 resolved.
+- Files changed: `shared/` (core, character-rules, primordium-data, npc-data, a comment in map-model), `gm/` (skills, combat engine and view, creatures, rules, docs data, tests, brief), `codex/` (data, ui, sw), `sheet/sw.js`, `tools/` (read-rules new; format-data, data-links, build-map comment, tests; export-handoffs removed), `docs/data-formats.md` (new), `map/` (notes, README, brief), `README.md`, `ARCHITECTURE.md`, `CLAUDE.md`, `package.json`; context: charter v7, state v24, knowledge v6, style-voice v3, decisions, questions, work-products, session-log, manifest.

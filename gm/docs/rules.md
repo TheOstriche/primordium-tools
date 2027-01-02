@@ -139,7 +139,7 @@ The three middle columns are for four players. Below Standard is Easy.
 - A Boss's second turn comes at the end of the phase, after everyone else.
 - Stack recovery: one D4 per stack type, each with its own target number.
 - Halving stacks rounds up (5 stacks lose 3). A failed dodge's 1.5x damage rounds down.
-- Until abilities are tagged Quick or Defensive, every enemy ability is treated as Standard.
+- (2027-01-01) Enemy abilities marked Quick are not picked by the tactics roll. An ability with no mark is Standard.
 - Enemies are defeated at 0 HP (no death clock); only players are downed.
 - Stack damage at the end of a phase does not count as a hit on a downed character.
 - Damage order: wards, then armor per strike (less AP), then a failed dodge x1.5, then resistance, then block.

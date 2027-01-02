@@ -17,16 +17,12 @@
   const RARITY_BONUS = { Basic: 1, Common: 1, Uncommon: 1, Rare: 1.5, Epic: 2, Legendary: 3, Mythic: 4 };
   const isHalfBonus = a => a.kind === 'perk' || a.type === 'Quick' || a.type === 'Defensive';
   const abilityBonus = (bonus, a) => Math.max(0, Math.floor((Number(bonus) || 0) * (RARITY_BONUS[a.rarity] || 1) * (isHalfBonus(a) ? 0.5 : 1)));
-  // Whether an ability or perk of a weapon or magic skill strikes with the Damage bonus. A perk does only when it grants a
-  // strike of its own, not when it improves another attack.
-  function usesBonus(i) {
-    const t = i.usage || '';
-    if (/gains no Damage bonus/i.test(t)) return false;
-    return i.kind === 'perk' ? /\bstrike\b[^.]*\b(?:once|twice)\b[^.]*(?:\b|\d)D\d/i.test(t) && !/^The user's Basic/.test(t) : /\bstrikes?\b[^.]*(?:\b|\d)D\d|(?:\b|\d)D\d+\b[^.]*\bstrike/i.test(t);
-  }
-  // Read from the ability's own text: it strikes again in later phases, or counts its stat twice.
-  const firstPhaseOnly = i => /multiplier counts in the first phase only/i.test(i.usage || '');
-  const statTwice = i => /counts twice in the Damage bonus/i.test(i.usage || '');
+  // What an ability or perk does, from the `rules` stored beside its text (docs/data-formats.md), never from the wording:
+  // it strikes with the Damage bonus, strikes again in later phases, or counts its stat twice.
+  const rulesOf = i => i.rules || {};
+  const usesBonus = i => !!rulesOf(i).bonus;
+  const firstPhaseOnly = i => !!rulesOf(i).firstPhaseOnly;
+  const statTwice = i => !!rulesOf(i).statTwice;
   // The rule for one ability in a few words, e.g. "Damage bonus ×2" ('' when it uses none).
   function bonusNote(i) {
     if (!usesBonus(i)) return '';
@@ -41,14 +37,14 @@
   // The highest path tier a character of this level may have (0 below level 5).
   const maxPathTier = level => Object.values(PATH_TIER_LEVELS).filter(l => (Number(level) || 0) >= l).length;
   // What anyone can do with no weapon (owner, 2026-12-30). Its damage stat is Strength, and no weapon tier counts.
-  const UNARMED = { kind: 'ability', name: 'Unarmed Strike', desc: 'An attack with no weapon.', usage: 'Strike once with D6.', type: 'Standard', rarity: 'Basic', skill: 'Unarmed', stat: 'STR' };
+  const UNARMED = { kind: 'ability', name: 'Unarmed Strike', desc: 'An attack with no weapon.', usage: 'Strike once with D6.', type: 'Standard', rarity: 'Basic', skill: 'Unarmed', stat: 'STR',
+    rules: { bonus: true, attack: { strikes: 1, dice: 1, sides: 6, flat: 0 } } };
 
   /* ---------- two weapons (owner, 2026-12-30) ---------- */
   // Weapons that need both hands. Heavy Grip (Warhammer) lets that one be held in one hand.
   const TWO_HANDED = ['Greatsword', 'Battle Axe', 'Warhammer', 'Bow', 'Crossbow'];
-  // Which hand's Damage bonus an ability uses, from its own text: 'off', 'both' (their average), or 'main'.
-  const handOf = i => /\bdual wielding\b|\boff-hand \w+ as well as main-hand\b/i.test(i.usage || '') ? 'both'
-    : /\boff.hand\b/i.test(i.name || '') || /\busing off-hand\b/i.test(i.usage || '') ? 'off' : 'main';
+  // Which hand's Damage bonus an ability uses: 'off', 'both' (their average), or 'main'.
+  const handOf = i => rulesOf(i).hand || 'main';
 
   /* ---------- stats ---------- */
   const STATS = ['STR', 'AGI', 'KNO', 'SPD', 'PER', 'SPE'];   // also the order of race stat arrays

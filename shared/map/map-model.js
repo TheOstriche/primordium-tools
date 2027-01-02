@@ -1,6 +1,6 @@
 // Primordium world map: everything about the map's data that is not drawing. No screen code, so Node can test it
 // (tools/test-map.js) and any app can load it. The map itself is shared/map/primordium-map.json; this file knows
-// its format (see exports/handoff/map.md), checks it, and changes it safely.
+// its format (see docs/data-formats.md), checks it, and changes it safely.
 //
 //   PrimordiumMap.shaped(data, notes)   the one gate for map data from outside (a file, a paste, saved edits)
 //   PrimordiumMap.check(map)            the map's problems: [{ level: 'error'|'warn', kind, id, text }]

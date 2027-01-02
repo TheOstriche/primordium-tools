@@ -728,7 +728,8 @@
     if (!p.ability && p.manual == null) return h('div.section.attack' + (live ? '.live' : ''), parts);
 
     if (p.ability) {
-      parts.push(h('p.small.ability-text', p.ability.tier ? h('span.muted', p.ability.tier + ' · ' + (p.ability.type || 'Standard') + '. ') : null, p.ability.text));
+      parts.push(h('p.small.ability-text', p.ability.tier ? h('span.muted', p.ability.tier + ' · ' + (p.ability.type || 'Standard') + '. ') : null, p.ability.text,
+        p.ability.later != null ? h('strong', ' Damage bonus in later phases: +' + p.ability.later + '.') : null));
     }
     if (p.ability && !p.ability.attack && p.manual == null) {
       parts.push(h('button.primary', {

@@ -28,7 +28,7 @@ Every app follows your device's light or dark setting. The round button at the t
 
 Edit once and every app picks it up. Then run `node tools/stamp-offline.js`: it raises the version in `sheet/sw.js` and `codex/sw.js` where needed, so installed phones download the new files.
 
-To change a rule, the lore or the data, ask Claude in the Primordium project in Claude Code: the decision is recorded in `context/`, applied to the data and the apps, and left in this folder for you to review, commit and push with GitHub Desktop. For the exact format of any data, run `node tools/export-handoffs.js`. It writes `exports/handoff/`: one file each for creatures, skills, races and traits, the shared rule tables, items, the world map, the Codex's rules text, and the GM tool's rulings and scaling. Each holds the current data, its exact format and rules, and how Claude Code brings a change in.
+To change a rule, the lore or the data, ask Claude in the Primordium project in Claude Code: the decision is recorded in `context/`, applied to the data and the apps, and left in this folder for you to review, commit and push with GitHub Desktop. What every stored field means is in `docs/data-formats.md`.
 
 ## The world map
 

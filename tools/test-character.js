@@ -67,6 +67,13 @@ check(D.skills.filter(s => s.group === 'Physical' && s.name !== 'Shield').every(
 check(C.damageBonus(sheet({ items: [held('Mace', 2)] }), 'Mace', 'STR').total === 3, 'an untrained weapon gets the normal Damage bonus');
 check(C.damageBonus(sheet({ items: [held('Mace', 2)], traits: [{ effect: '+1 Damage bonus with all physical weapons.' }], dmgOther: 1 }), 'Unarmed', 'STR').total === 2 && Core.usesBonus(Core.UNARMED), 'an unarmed strike uses Strength, with no weapon tier or weapon trait');
 
+// Traits work from their stored rules. A character's own copy may hold only an old text, or damaged rules.
+const T = name => D.traits.find(t => t.name === name), gains = t => JSON.stringify(C.traitRules(t));
+check(gains({ ...T('Nimble'), rules: undefined }) === gains(T('Nimble')) && C.traitFx(T('Nimble'))[0].stat === 'AGI', 'a saved copy without rules works like the trait it is a copy of');
+check(C.traitFx({ name: 'Sonic', effect: '+3 Speed' })[0].add === 3, 'a trait that no longer exists still gives what it says');
+check(C.traitFx({ name: 'Nimble', effect: 'Worded in another way', rules: T('Nimble').rules })[0].add === 1, 'a copy saved with rules does not depend on its wording');
+check([5, 'x', [], { effects: 5, startSkills: 3, bonus: 'x' }, { effects: [null, { stat: 'XXX', add: 1 }], startSkills: [null, 'constructor'], bonus: { add: 'x', skills: 5 } }].every(rules => gains({ name: 'Odd', effect: '', rules }) === gains({ effect: '' })), 'damaged rules in a saved copy count for nothing');
+
 // Path tiers above the character's level are pointed out, never removed.
 const early = { Sword: { base: 4, path: path0, ptier: 2 } };
 check(C.pathProblems(sheet({ level: 7, skills: early })).join() === `Sword: ${path0} Tier 2 needs level 8.` && !C.pathProblems(sheet({ level: 8, skills: early })).length, 'a path tier above the level is a problem until the level is reached');

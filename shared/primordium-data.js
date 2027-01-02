@@ -6,60 +6,60 @@ window.PRIMORDIUM_DATA = {
    "name": "Sword", "group": "Physical", "intro": "A weapon built and wielded with balance and skill, the first choice of the duelist and the soldier.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Sword Attack","desc":"Basic Sword attack consisting of two strikes.","usage":"Strike twice with D6.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"Sword Off Hand Attack","desc":"While wielding a sword in off-hand, strike once with it.","usage":"Strike once with D6.","type":"Quick","rarity":"Common"}
+     {"kind":"ability","name":"Basic Sword Attack","desc":"Basic Sword attack consisting of two strikes.","usage":"Strike twice with D6.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0}}},
+     {"kind":"ability","name":"Sword Off Hand Attack","desc":"While wielding a sword in off-hand, strike once with it.","usage":"Strike once with D6.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0},"hand":"off"}}
     ],
     "1": [
-     {"kind":"ability","name":"Guarding Slash","desc":"Sword attack that sacrifices damage for positioning. Attack twice then deflect damage from your opponents next attack. Works better with a shield.","usage":"Strike twice with D4. Roll 3D4 (3D6 with shield), deflect up to that much damage from the target's next attack against you.","type":"Standard","rarity":"Common"}
+     {"kind":"ability","name":"Guarding Slash","desc":"Sword attack that sacrifices damage for positioning. Attack twice then deflect damage from your opponents next attack. Works better with a shield.","usage":"Strike twice with D4. Roll 3D4 (3D6 with shield), deflect up to that much damage from the target's next attack against you.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":4,"flat":0}}}
     ],
     "2": [
-     {"kind":"ability","name":"Wind Strike","desc":"Swing sword in long swipes to hit multiple enemies within melee range.","usage":"Strike twice with D6 dealing damage to up to 3 targets within melee range.","type":"Standard","rarity":"Rare"},
-     {"kind":"ability","name":"Return Blows","desc":"When a single enemy attacks with a melee weapon, use a sword to deflect damage and then strike back once.","usage":"Roll 4D6 and deflect that much damage. Follow deflection up with one D6 strike against target.","type":"Defensive","rarity":"Rare"}
+     {"kind":"ability","name":"Wind Strike","desc":"Swing sword in long swipes to hit multiple enemies within melee range.","usage":"Strike twice with D6 dealing damage to up to 3 targets within melee range.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"area":true}}},
+     {"kind":"ability","name":"Return Blows","desc":"When a single enemy attacks with a melee weapon, use a sword to deflect damage and then strike back once.","usage":"Roll 4D6 and deflect that much damage. Follow deflection up with one D6 strike against target.","type":"Defensive","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0}}}
     ],
     "3": [
-     {"kind":"ability","name":"Mocking Strikes","desc":"Attack with weak strikes against a single target aiming to insult and enrage them rather than deal damage.","usage":"Strike a single target three times with D4. Targets below the user's level target user for 3 phases.","type":"Standard","rarity":"Uncommon"},
-     {"kind":"ability","name":"Swordsman's Fury","desc":"Attack a single target with two powerful strikes.","usage":"Strike a single target twice with D10.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Mocking Strikes","desc":"Attack with weak strikes against a single target aiming to insult and enrage them rather than deal damage.","usage":"Strike a single target three times with D4. Targets below the user's level target user for 3 phases.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}},
+     {"kind":"ability","name":"Swordsman's Fury","desc":"Attack a single target with two powerful strikes.","usage":"Strike a single target twice with D10.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Precision Weapon","desc":"Gain an advantage when in melee range of only one enemy. Strikes are focused and precise, frequently hitting critically.","usage":"If only one enemy is within melee range, roll 1D10 with each attack. On rolls of 9 or 10 critically hit for 50% more damage."},
      {"kind":"perk","name":"Practiced Sword Attack","desc":"Hours of drills make even your simplest swings land harder.","usage":"The user's Basic Sword Attack strikes twice with D6+2 instead of D6."}
     ],
     "4": [
      {"kind":"ability","name":"Duel","desc":"Challenge a target to a duel. User and target fight exclusively with each other as demands their honor. In case honor fails, magic binds their combat deeply wounding any that interfere.","usage":"Target an entity that you are in combat against and challenge them to duel. For 3 phases user and target can only attack each other directly. If they break these rules or another attempts to interfere the duel ends and 3D10 is dealt to them ignoring physical armor and resistances. If user kills target, they may recast Duel as a quick ability within 3 phases.","type":"Quick","rarity":"Epic"},
-     {"kind":"ability","name":"Chaos Onslaught","desc":"Attack with focus and precision over and over until a missed blow breaks the user's focus.","usage":"Strike with D6 until user rolls a 1 on attack.","type":"Standard","rarity":"Epic"}
+     {"kind":"ability","name":"Chaos Onslaught","desc":"Attack with focus and precision over and over until a missed blow breaks the user's focus.","usage":"Strike with D6 until user rolls a 1 on attack.","type":"Standard","rarity":"Epic","rules":{"bonus":true}}
     ]
    },
    "paths": {
     "Duelist": {
      "1": [
       {"kind":"perk","name":"Perfect Parry","desc":"The swiftness of the sword leads to easy deflection of attacks in the midst of raging battle.","usage":"Once per phase deflect all damage of one rare or lower physical attack made against the user."},
-      {"kind":"ability","name":"Duelist's Strike","desc":"Two precise cuts against a single foe, leaving you poised to answer theirs.","usage":"Strike twice with D10 against a single target. User gains +2 to their next block or dodge roll this phase.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Duelist's Strike","desc":"Two precise cuts against a single foe, leaving you poised to answer theirs.","usage":"Strike twice with D10 against a single target. User gains +2 to their next block or dodge roll this phase.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Blurred Blade","desc":"Attack like lightning with the blade, too quick to dodge or block.","usage":"Strike three times with D8. Attack can not be blocked or dodged.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Blurred Blade","desc":"Attack like lightning with the blade, too quick to dodge or block.","usage":"Strike three times with D8. Attack can not be blocked or dodged.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":0}}},
       {"kind":"perk","name":"Rage of Honor","desc":"When surrounded by dishonorable thugs, rage overtakes the duelist as they ruthlessly tear through their enemies.","usage":"If three or more enemies are actively targeting the user, they may use two Standard abilities per turn until fewer than three enemies are targeting them. Does not stack with other effects that double abilities."}
      ],
      "3": [
-      {"kind":"ability","name":"Cross Cut Execution","desc":"Slashing twice against a target creating an X shaped wound then once spearing straight for its center for massive damage.","usage":"Strike twice with D12. If both strikes deal damage, strike once with D20. If all strikes deal damage, increase it by 100%.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Debilitating Thrust","desc":"Attack with a precise thrust targeting muscles to either slow or weaken an opponent.","usage":"Strike once with D20. Upon dealing damage, reduce the target's strength or agility by ¼ of dealt damage for 3 phases.","type":"Standard","rarity":"Uncommon"}
+      {"kind":"ability","name":"Cross Cut Execution","desc":"Slashing twice against a target creating an X shaped wound then once spearing straight for its center for massive damage.","usage":"Strike twice with D12. If both strikes deal damage, strike once with D20. If all strikes deal damage, increase it by 100%.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0}}},
+      {"kind":"ability","name":"Debilitating Thrust","desc":"Attack with a precise thrust targeting muscles to either slow or weaken an opponent.","usage":"Strike once with D20. Upon dealing damage, reduce the target's strength or agility by ¼ of dealt damage for 3 phases.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Dahn’s Challenge","desc":"Invoking the souls of the Dahn as witness, challenge an opponent to a duel worthy of their attention. Power courses through the duelist as they stare down their legacy.","usage":"Target and user are locked into Dahn’s Challenge until one of them flees or is incapacitated or killed. The user gains +2 to all stats, temporary HP equal to 50% of their maximum HP, and may use two Standard abilities per turn for the duration. If either attempts to flee they are struck with one strike 4D20 and the challenge ends. The same applies to any outside entity that interferes with the challenge.","type":"Quick","rarity":"Mythic"},
+      {"kind":"ability","name":"Dahn’s Challenge","desc":"Invoking the souls of the Dahn as witness, challenge an opponent to a duel worthy of their attention. Power courses through the duelist as they stare down their legacy.","usage":"Target and user are locked into Dahn’s Challenge until one of them flees or is incapacitated or killed. The user gains +2 to all stats, temporary HP equal to 50% of their maximum HP, and may use two Standard abilities per turn for the duration. If either attempts to flee they are struck with one strike 4D20 and the challenge ends. The same applies to any outside entity that interferes with the challenge.","type":"Quick","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":4,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Honor Bound Duelist","desc":"When defeating an enemy in honorable combat the duelist is empowered for their next opponent.","usage":"Upon dealing all of an opponent's damage and defeating them, heal for 5D4 and gain one point to two stats for the duration of combat."}
      ]
     },
     "Soldier": {
      "1": [
       {"kind":"perk","name":"Shoulder to Shoulder","desc":"Fighting alongside allies to hold the line.","usage":"If within 2M of a friendly entity, the user and that entity gain +1 temporary Damage bonus and +2 armor. Only one ally may benefit at a time."},
-      {"kind":"ability","name":"Soldier's Strike","desc":"Disciplined cuts that keep the line together.","usage":"Strike twice with D10. Strikes may target different enemies within reach. Allies within 2M of the user gain +1 to block rolls until the user's next turn.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Soldier's Strike","desc":"Disciplined cuts that keep the line together.","usage":"Strike twice with D10. Strikes may target different enemies within reach. Allies within 2M of the user gain +1 to block rolls until the user's next turn.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Break the Lines","desc":"Charge forward alongside allies throwing enemies back and creating a hole in the enemy line.","usage":"Move up to 8M in a straight line with up to two friendly entities. Strike once with D6 to any enemies in the line. Friendly entities strike once with D6 to any enemies in their line.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Break the Lines","desc":"Charge forward alongside allies throwing enemies back and creating a hole in the enemy line.","usage":"Move up to 8M in a straight line with up to two friendly entities. Strike once with D6 to any enemies in the line. Friendly entities strike once with D6 to any enemies in their line.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0,"area":true}}},
       {"kind":"perk","name":"Trained Resilience","desc":"Time on the battlefield has led to quick recovery to keep yourself and others upright and steadfast against the storm.","usage":"Once per phase may roll to recover for another entity in direct contact with user. Additionally user may roll two recovery rolls per phase for self. The starting successful recovery roll is now 3+ (compared to standard only recovering on 4 for first phase)."}
      ],
      "3": [
       {"kind":"ability","name":"Take Command","desc":"Order allies to prepare and attack.","usage":"All friendly player characters within 5M draw one card and can hold onto the card or play it as a quick ability.","type":"Quick","rarity":"Epic"}
      ],
      "4": [
-      {"kind":"ability","name":"Vidrikai's Wind Razor","desc":"Harness the power of Vidrikai as your blade shapes the air around it into a great and powerful blade striking far and tearing through everything in its way.","usage":"Strike three times with D20 against all entities in a 5M, 45 degree arc in front of the user.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Vidrikai's Wind Razor","desc":"Harness the power of Vidrikai as your blade shapes the air around it into a great and powerful blade striking far and tearing through everything in its way.","usage":"Strike three times with D20 against all entities in a 5M, 45 degree arc in front of the user.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":20,"flat":0,"area":true}}},
       {"kind":"perk","name":"Iron Will","desc":"Upon falling in battle, rise and redouble your efforts. Fight till the last breath.","usage":"If brought below 0 HP, instantly regain 20% health, gain 50% damage resistance, and 50% damage bonus. This lasts for 5 phases and can only be used once per combat."}
      ]
     }
@@ -69,60 +69,60 @@ window.PRIMORDIUM_DATA = {
    "name": "Dagger", "group": "Physical", "intro": "The Assassin’s weapon of choice, focusing on precise attacks from the shadows. Also an extremely effective off-hand weapon.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Dagger Attack","desc":"Basic Dagger attack consisting of three strikes.","usage":"Strike three times with D4.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"Dagger Off-Hand Attack","desc":"While wielding a dagger in off-hand, strike twice with it.","usage":"Strike twice with D4.","type":"Quick","rarity":"Common"}
+     {"kind":"ability","name":"Basic Dagger Attack","desc":"Basic Dagger attack consisting of three strikes.","usage":"Strike three times with D4.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}},
+     {"kind":"ability","name":"Dagger Off-Hand Attack","desc":"While wielding a dagger in off-hand, strike twice with it.","usage":"Strike twice with D4.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":4,"flat":0},"hand":"off"}}
     ],
     "1": [
-     {"kind":"ability","name":"Fang Strike","desc":"Powerful single stab with dagger great for sneak attacks.","usage":"Strike once with D12.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Fang Strike","desc":"Powerful single stab with dagger great for sneak attacks.","usage":"Strike once with D12.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Night Dagger","desc":"Take advantage of targets defenses being down by sneaking up to them for higher damage.","usage":"Sneak Attacks with daggers deal 50% more damage after the Damage bonus."}
     ],
     "2": [
-     {"kind":"ability","name":"Whistling Dagger","desc":"Throw a dagger swiftly at a target.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 80% at 5M and is reduced by 20% per additional 5M. On success, strike once with D8. Dagger is removed from inventory when thrown.","type":"Quick","rarity":"Common"},
-     {"kind":"perk","name":"Evasive Retaliation","desc":"While dodging around heavy handed strikes, swiftly slash the target in retaliation with a dagger.","usage":"Upon successfully dodging an attack from an entity, user may strike once with D6 if they have a dagger in their main or off hand."}
+     {"kind":"ability","name":"Whistling Dagger","desc":"Throw a dagger swiftly at a target.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 80% at 5M and is reduced by 20% per additional 5M. On success, strike once with D8. Dagger is removed from inventory when thrown.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":8,"flat":0}}},
+     {"kind":"perk","name":"Evasive Retaliation","desc":"While dodging around heavy handed strikes, swiftly slash the target in retaliation with a dagger.","usage":"Upon successfully dodging an attack from an entity, user may strike once with D6 if they have a dagger in their main or off hand.","rules":{"bonus":true}}
     ],
     "3": [
-     {"kind":"ability","name":"Venom Strike","desc":"Attack with a powerful stab aiming for vital areas to poison.","usage":"Strike once with D12. Any applied poison on a dagger has its effect increased by 100% (Either duration or damage, not both.)","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Venom Strike","desc":"Attack with a powerful stab aiming for vital areas to poison.","usage":"Strike once with D12. Any applied poison on a dagger has its effect increased by 100% (Either duration or damage, not both.)","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Precise","desc":"While in the heat of combat remain perfectly calm, seeing exactly where you will strike before you move.","usage":"Upon seeing the results of a strike user may reroll it and take the second roll instead of the first. Must wait three phases to use perk again."},
      {"kind":"perk","name":"Practiced Dagger Attack","desc":"Your blade finds one more gap than it used to.","usage":"The user's Basic Dagger Attack strikes four times with D4 instead of three."}
     ],
     "4": [
-     {"kind":"ability","name":"River Onslaught","desc":"Attack with rapid flowing cuts against an opponent relying on users skill and blade quality to deal damage.","usage":"Strike six times with D4.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"River Onslaught","desc":"Attack with rapid flowing cuts against an opponent relying on users skill and blade quality to deal damage.","usage":"Strike six times with D4.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":6,"dice":1,"sides":4,"flat":0}}},
      {"kind":"ability","name":"Misdirection","desc":"Quick misdirection of attack to avoid target blocking or dodging an attack.","usage":"Prevent block or dodge attempt from target against user.","type":"Quick","rarity":"Rare"}
     ]
    },
    "paths": {
     "Blade Dancer": {
      "1": [
-      {"kind":"ability","name":"Dancing Blades","desc":"Cuts woven between steps.","usage":"Strike three times with D6. Strikes may target different enemies. User may move up to 2M between strikes without triggering movement reactions.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Dancing Blades","desc":"Cuts woven between steps.","usage":"Strike three times with D6. Strikes may target different enemies. User may move up to 2M between strikes without triggering movement reactions.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Unexpected Blade","desc":"Attack with off-hand dagger too fast to be dodged or blocked.","usage":"Strike twice with D8+3 using off-hand dagger.","type":"Quick","rarity":"Uncommon"},
-      {"kind":"ability","name":"Sprinting Strike","desc":"Attack everything in a straight line while sprinting through the conflict.","usage":"Make one movement in a straight line. Strike all targets within melee range of the line once with D10 and once with D6 if using an off-hand dagger as well as main-hand dagger. Just strike with D10 if only using a main-hand dagger.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Unexpected Blade","desc":"Attack with off-hand dagger too fast to be dodged or blocked.","usage":"Strike twice with D8+3 using off-hand dagger.","type":"Quick","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":3},"hand":"off"}},
+      {"kind":"ability","name":"Sprinting Strike","desc":"Attack everything in a straight line while sprinting through the conflict.","usage":"Make one movement in a straight line. Strike all targets within melee range of the line once with D10 and once with D6 if using an off-hand dagger as well as main-hand dagger. Just strike with D10 if only using a main-hand dagger.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true},"hand":"both"}},
       {"kind":"perk","name":"Dance of Defiance","desc":"Dodge and weave through every attack.","usage":"User may dodge any number of attacks in one phase, but receives a -1 on each dodge roll after the first."}
      ],
      "3": [
-      {"kind":"ability","name":"Death Knell","desc":"Attack harnessing speed and agility with the dagger’s edge to rapidly strike up to 5 targets within the user's movement range. Each receives one powerful strike.","usage":"Strike five times with D12. Can be on the same target or targets that can be hit within a single movement.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Blade Dash","desc":"Quickly cover distance while dodging past all those in your way.","usage":"Dash up to 10M in nearly an instant. Can not be targeted until dash is completed. Strike once with D8 on a single target that is within melee range of the path taken.","type":"Quick","rarity":"Common"}
+      {"kind":"ability","name":"Death Knell","desc":"Attack harnessing speed and agility with the dagger’s edge to rapidly strike up to 5 targets within the user's movement range. Each receives one powerful strike.","usage":"Strike five times with D12. Can be on the same target or targets that can be hit within a single movement.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":5,"dice":1,"sides":12,"flat":0}}},
+      {"kind":"ability","name":"Blade Dash","desc":"Quickly cover distance while dodging past all those in your way.","usage":"Dash up to 10M in nearly an instant. Can not be targeted until dash is completed. Strike once with D8 on a single target that is within melee range of the path taken.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":8,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Primordial Bladestorm","desc":"Become a blur of unrelenting death slicing anything and everything within your reach only stopping when your enemies are a fine red mist.","usage":"For 3 phases strike three times with D8 to all targets within melee range of your path. During this time only AOE damage can harm the user. On the second and third phases additional abilities may be used. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Primordial Bladestorm","desc":"Become a blur of unrelenting death slicing anything and everything within your reach only stopping when your enemies are a fine red mist.","usage":"For 3 phases strike three times with D8 to all targets within melee range of your path. During this time only AOE damage can harm the user. On the second and third phases additional abilities may be used. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":0,"area":true},"firstPhaseOnly":true}},
       {"kind":"perk","name":"Untouchable","desc":"Dodge every attack with razor focus.","usage":"While at full health gain +10 to dodge rolls."}
      ]
     },
     "Assassin": {
      "1": [
       {"kind":"perk","name":"Shroud of Darkness","desc":"Always sticking to the shadows to deliver surprising and deadly attacks.","usage":"Sneak Attacks with daggers now deal 100% more damage after the Damage bonus. This replaces the 50% boost from the Night Dagger perk."},
-      {"kind":"ability","name":"Assassin's Edge","desc":"Precise stabs aimed at the places armor does not cover.","usage":"Strike three times with D6 against a single target. Against a target unaware of the user, the first strike ignores armor.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Assassin's Edge","desc":"Precise stabs aimed at the places armor does not cover.","usage":"Strike three times with D6 against a single target. Against a target unaware of the user, the first strike ignores armor.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0,"ignoreArmor":true}}}
      ],
      "2": [
-      {"kind":"ability","name":"Assassin’s Strike","desc":"Attack with a single extremely powerful stab.","usage":"Strike once with D20.","type":"Standard","rarity":"Common"},
+      {"kind":"ability","name":"Assassin’s Strike","desc":"Attack with a single extremely powerful stab.","usage":"Strike once with D20.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Pristine Canvas","desc":"Striving for a clean kill, deal increased damage to targets who have not yet been injured.","usage":"Enemies at full health take 50% more damage from user’s abilities."}
      ],
      "3": [
       {"kind":"ability","name":"Return to Shadows","desc":"Use misdirection and agility to sneak back into the shadows.","usage":"Re-roll sneak check with +8 bonus.","type":"Standard","rarity":"Epic"}
      ],
      "4": [
-      {"kind":"ability","name":"Avranahn’s Shadow Strike","desc":"With Avranahn as witness attack with blade wreathed in shadow and death ignoring armor and severing a target's very soul.","usage":"Strike twice with D20 ignoring armor. Sneak attack bonuses from the Dagger skill apply as normal.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Avranahn’s Shadow Strike","desc":"With Avranahn as witness attack with blade wreathed in shadow and death ignoring armor and severing a target's very soul.","usage":"Strike twice with D20 ignoring armor. Sneak attack bonuses from the Dagger skill apply as normal.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":20,"flat":0,"ignoreArmor":true}}},
       {"kind":"perk","name":"Master Assassin","desc":"After so much time practicing perfectly striking from the shadows, mastery has finally been achieved and damage is increased for attacks from stealth.","usage":"Sneak Attacks with daggers now deal 200% more damage after the Damage bonus. This replaces the 100% boost from the Shroud of Darkness perk."}
      ]
     }
@@ -132,60 +132,60 @@ window.PRIMORDIUM_DATA = {
    "name": "One Handed Axe", "group": "Physical", "intro": "Powerful weapon for hacking and gashing deep causing bleeding and brutal destruction in every battle it faces",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic One Handed Axe Attack","desc":"Basic One Handed Axe attack consisting of two strikes.","usage":"Strike twice with D6.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"One Handed Axe Off-Hand Attack","desc":"While wielding a one handed axe in off-hand, strike once with it.","usage":"Strike once with D6.","type":"Quick","rarity":"Common"}
+     {"kind":"ability","name":"Basic One Handed Axe Attack","desc":"Basic One Handed Axe attack consisting of two strikes.","usage":"Strike twice with D6.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0}}},
+     {"kind":"ability","name":"One Handed Axe Off-Hand Attack","desc":"While wielding a one handed axe in off-hand, strike once with it.","usage":"Strike once with D6.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0},"hand":"off"}}
     ],
     "1": [
-     {"kind":"ability","name":"Brutal Chop","desc":"Attack with powerful chopping strikes to make targets bleed.","usage":"Strike twice with D6. Apply one bleed stack if 6+ damage is dealt to the target.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Whistling Axe","desc":"Quickly hurl one handed axe at a target.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with D10. Axe is removed from inventory when thrown.","type":"Quick","rarity":"Common"}
+     {"kind":"ability","name":"Brutal Chop","desc":"Attack with powerful chopping strikes to make targets bleed.","usage":"Strike twice with D6. Apply one bleed stack if 6+ damage is dealt to the target.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0}}},
+     {"kind":"ability","name":"Whistling Axe","desc":"Quickly hurl one handed axe at a target.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with D10. Axe is removed from inventory when thrown.","type":"Quick","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
     ],
     "2": [
-     {"kind":"ability","name":"Bear Claws","desc":"Attack with axes held near the head to rapidly punch them into enemies.","usage":"Strike four times with D4. Apply one bleed stack per 6 damage dealt to the target.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Bear Claws","desc":"Attack with axes held near the head to rapidly punch them into enemies.","usage":"Strike four times with D4. Apply one bleed stack per 6 damage dealt to the target.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":4,"flat":0}}},
      {"kind":"perk","name":"Blood Form","desc":"The rage and blood of battle brings a constant flow of power.","usage":"Upon killing an entity with a one handed axe, heal 1D6."}
     ],
     "3": [
-     {"kind":"ability","name":"Blood Fury","desc":"Attack with powerful strikes that sacrifice defence in favor of heavy bleeding.","usage":"Strike twice with D10. Apply one bleed stack per strike dealing 8+ damage to the target. User can not use defense abilities on the next enemy phase.","type":"Standard","rarity":"Rare"},
-     {"kind":"ability","name":"Butcher Strike","desc":"Attack with a single attack meant to cut deep and jagged causing extreme bleeding.","usage":"Strike once with D12. Apply one bleed stack and an additional bleed stack per 8 damage dealt to the target.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Blood Fury","desc":"Attack with powerful strikes that sacrifice defence in favor of heavy bleeding.","usage":"Strike twice with D10. Apply one bleed stack per strike dealing 8+ damage to the target. User can not use defense abilities on the next enemy phase.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}},
+     {"kind":"ability","name":"Butcher Strike","desc":"Attack with a single attack meant to cut deep and jagged causing extreme bleeding.","usage":"Strike once with D12. Apply one bleed stack and an additional bleed stack per 8 damage dealt to the target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Practiced One Handed Axe Attack","desc":"Your chops start opening wounds that stay open.","usage":"The user's Basic One Handed Axe Attack strikes twice with D6+1 instead of D6, and applies one bleed stack if it deals 10 or more damage to the target."}
     ],
     "4": [
-     {"kind":"ability","name":"Flying Rage","desc":"Powerful throw of one handed axe to lodge in the target and cause lasting bleeding.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with D12. Apply one bleed stack per 5 damage dealt to the target. Axe is removed from inventory when thrown.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Lumberman’s Onslaught","desc":"Attack with two axes and all the rage built up through the heat of combat striking until their rage wanes.","usage":"Strike until two strikes do not deal damage with D8, up to a maximum of 6 strikes. Must be dual wielding axes and alternate which axe is used each strike.","type":"Standard","rarity":"Epic"}
+     {"kind":"ability","name":"Flying Rage","desc":"Powerful throw of one handed axe to lodge in the target and cause lasting bleeding.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with D12. Apply one bleed stack per 5 damage dealt to the target. Axe is removed from inventory when thrown.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
+     {"kind":"ability","name":"Lumberman’s Onslaught","desc":"Attack with two axes and all the rage built up through the heat of combat striking until their rage wanes.","usage":"Strike until two strikes do not deal damage with D8, up to a maximum of 6 strikes. Must be dual wielding axes and alternate which axe is used each strike.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"hand":"both"}}
     ]
    },
    "paths": {
     "Bloodletter": {
      "1": [
       {"kind":"perk","name":"Tang of Blood","desc":"Strike with more power against anything that bleeds.","usage":"Gain a +1 temporary Damage bonus per bleed stack an entity has."},
-      {"kind":"ability","name":"Bloodletting Chop","desc":"Chops aimed at wounds that are already open.","usage":"Strike twice with D8. Apply one bleed stack per 8 damage dealt to the target, and one more if the target was already bleeding.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Bloodletting Chop","desc":"Chops aimed at wounds that are already open.","usage":"Strike twice with D8. Apply one bleed stack per 8 damage dealt to the target, and one more if the target was already bleeding.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Blood Reckoning","desc":"Attack with jagged cuts through all enemies within your reach.","usage":"Strike twice with D12+2 to all entities within melee range. Apply one bleed stack per 8 damage dealt.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Blood Reckoning","desc":"Attack with jagged cuts through all enemies within your reach.","usage":"Strike twice with D12+2 to all entities within melee range. Apply one bleed stack per 8 damage dealt.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":2,"area":true}}},
       {"kind":"perk","name":"Crimson Shield","desc":"Gain power from the blood of enemies creating blood wards that protect you from harm.","usage":"User is warded for 4 HP per bleed stack active on entities. This ward is generated when bleed stacks deal damage to entities. (For example, if 6 bleed stacks trigger, ward blocks 24 damage for that phase)"}
      ],
      "3": [
-      {"kind":"ability","name":"Blood Petals","desc":"Sweeping attack with the one handed axe to cause bleeding and damage to all entities within its range.","usage":"Strike twice with D12. All entities within 2M of user are struck. Apply one bleed stack and an additional bleed stack per 7 damage dealt to targets.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Sanguine Roar","desc":"Basic attack with a terrifying roar that resonates with the wounds caused by your axe causing them to get worse.","usage":"Strike twice with D8. Apply one bleed stack per 6 damage dealt to the target. Apply one bleed stack to all entities in range of your roar that are bleeding from user’s attacks.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Blood Petals","desc":"Sweeping attack with the one handed axe to cause bleeding and damage to all entities within its range.","usage":"Strike twice with D12. All entities within 2M of user are struck. Apply one bleed stack and an additional bleed stack per 7 damage dealt to targets.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0,"area":true}}},
+      {"kind":"ability","name":"Sanguine Roar","desc":"Basic attack with a terrifying roar that resonates with the wounds caused by your axe causing them to get worse.","usage":"Strike twice with D8. Apply one bleed stack per 6 damage dealt to the target. Apply one bleed stack to all entities in range of your roar that are bleeding from user’s attacks.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Blood Reaping","desc":"Call for blood to pour from your enemies wounds, then strike a single target with power stolen from the blood of your enemies.","usage":"Apply two bleed stacks to any target within 25M that is below full HP. Strike once with 2D20 + 5 per bleed stack you caused currently applied to enemies within 25M.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Blood Reaping","desc":"Call for blood to pour from your enemies wounds, then strike a single target with power stolen from the blood of your enemies.","usage":"Apply two bleed stacks to any target within 25M that is below full HP. Strike once with 2D20 + 5 per bleed stack you caused currently applied to enemies within 25M.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0,"area":true}}},
       {"kind":"perk","name":"Blood Fuel","desc":"Heal for every enemy that bleeds from your axe.","usage":"When an entity rolls for damage from bleed stacks the user afflicted, roll once per stack with D4 and heal that much."}
      ]
     },
     "Berserker": {
      "1": [
       {"kind":"perk","name":"Rage of Generations","desc":"Few weapons can funnel rage better than the axe. User now gains stacks of rage for every attack they make with the one handed axe.","usage":"Upon making an attack with a one handed axe, user gains one stack of rage. Rage can be expended on certain Berserker abilities or for +1 strength for 2 phases per stack. (For example using 3 stacks would provide +3 strength for 2 phases.) Expending Rage for strength counts as a quick ability."},
-      {"kind":"ability","name":"Raging Chop","desc":"Two furious chops that stoke your rage.","usage":"Strike twice with D8. Apply one bleed stack per 8 damage dealt to the target. Gain 1 rage if both strikes deal damage.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Raging Chop","desc":"Two furious chops that stoke your rage.","usage":"Strike twice with D8. Apply one bleed stack per 8 damage dealt to the target. Gain 1 rage if both strikes deal damage.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Berserker’s Charge","desc":"Attack in a straight line with shoulder lowered to push all entities to the end of the charge before slashing the group with axes.","usage":"Roll for movement or take a standard movement. Strike once with D6 for each entity impacted during charge. They are pushed with the user unless they succeed in a strength check against the user. Strike all entities in melee range twice with D10.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Berserker’s Charge","desc":"Attack in a straight line with shoulder lowered to push all entities to the end of the charge before slashing the group with axes.","usage":"Roll for movement or take a standard movement. Strike once with D6 for each entity impacted during charge. They are pushed with the user unless they succeed in a strength check against the user. Strike all entities in melee range twice with D10.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0,"area":true}}}
      ],
      "3": [
       {"kind":"ability","name":"Frenzy","desc":"Harness rage to go into a frenzy moving rapidly and attacking ruthlessly.","usage":"Expend 2 rage stacks. User may use an additional standard ability this phase and move twice as much.","type":"Quick","rarity":"Uncommon"},
-      {"kind":"ability","name":"Unyielding Rage","desc":"Devastating attack with rage poured into it.","usage":"Strike once per 3 rage stacks expended with D20.","type":"Standard","rarity":"Uncommon"}
+      {"kind":"ability","name":"Unyielding Rage","desc":"Devastating attack with rage poured into it.","usage":"Strike once per 3 rage stacks expended with D20.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"World Cleaver","desc":"Harnessing immense rage, strike with god like power shattering the ground beneath your targets feet and smiting anyone who would dare stand in your axes way.","usage":"Expend 15 rage. Strike once with 2D20+20. Strike once with D20+20 to all entities in a 90 degree 5M long arc from initial target.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"World Cleaver","desc":"Harnessing immense rage, strike with god like power shattering the ground beneath your targets feet and smiting anyone who would dare stand in your axes way.","usage":"Expend 15 rage. Strike once with 2D20+20. Strike once with D20+20 to all entities in a 90 degree 5M long arc from initial target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":20,"area":true}}},
       {"kind":"perk","name":"Permanent Rage","desc":"Constantly build rage as combat continues.","usage":"Gain one stack of rage at the beginning of every other phase."}
      ]
     }
@@ -195,23 +195,23 @@ window.PRIMORDIUM_DATA = {
    "name": "Mace", "group": "Physical", "intro": "Brutal tool capable of smashing through anything and anyone in its way. Effectively destroy weapons and armor or disorient and cripple enemies.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Mace Attack","desc":"Basic mace attack consisting of two strikes.","usage":"Strike twice with D6. Apply 2AP to strikes.","type":"Standard","rarity":"Basic"}
+     {"kind":"ability","name":"Basic Mace Attack","desc":"Basic mace attack consisting of two strikes.","usage":"Strike twice with D6. Apply 2AP to strikes.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"ap":2}}}
     ],
     "1": [
-     {"kind":"ability","name":"Fracturing Strikes","desc":"Attack aimed to bruise and crack opponent’s armor.","usage":"Strike twice with D6. Apply 3AP to strikes. Roll 1D4 against the target's armor.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Brutal Clobbering","desc":"Heavy hits aiming to reduce opponents coordination and speed.","usage":"Strike twice with D6. Apply 3AP to strikes. Upon dealing damage apply -2 agility and speed to the target for their next phase.","type":"Standard","rarity":"Uncommon"}
+     {"kind":"ability","name":"Fracturing Strikes","desc":"Attack aimed to bruise and crack opponent’s armor.","usage":"Strike twice with D6. Apply 3AP to strikes. Roll 1D4 against the target's armor.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"ap":3}}},
+     {"kind":"ability","name":"Brutal Clobbering","desc":"Heavy hits aiming to reduce opponents coordination and speed.","usage":"Strike twice with D6. Apply 3AP to strikes. Upon dealing damage apply -2 agility and speed to the target for their next phase.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"ap":3}}}
     ],
     "2": [
-     {"kind":"ability","name":"Gladiator’s Attack","desc":"Standard attacks looking for an opening to damage an opponent’s weapon.","usage":"Strike twice with D8. Apply 3AP to strikes. Roll 1D6 against the target’s weapon.","type":"Standard","rarity":"Rare"},
-     {"kind":"perk","name":"Gladiator’s Advantage","desc":"Never let your opponent catch their breath by striking while they waver.","usage":"If in melee range of an entity with reduced agility or speed user may strike once with D6. Apply 3AP to strike."}
+     {"kind":"ability","name":"Gladiator’s Attack","desc":"Standard attacks looking for an opening to damage an opponent’s weapon.","usage":"Strike twice with D8. Apply 3AP to strikes. Roll 1D6 against the target’s weapon.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0,"ap":3}}},
+     {"kind":"perk","name":"Gladiator’s Advantage","desc":"Never let your opponent catch their breath by striking while they waver.","usage":"If in melee range of an entity with reduced agility or speed user may strike once with D6. Apply 3AP to strike.","rules":{"bonus":true}}
     ],
     "3": [
-     {"kind":"ability","name":"Dizzying Impact","desc":"Attack with precise disorienting strikes that deal less damage, but give lingering reduction to speed and coordination.","usage":"Strike twice with D6. Apply 3AP to strikes. Upon dealing damage apply -4 agility and speed to the target for 1D4 phases.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Dizzying Impact","desc":"Attack with precise disorienting strikes that deal less damage, but give lingering reduction to speed and coordination.","usage":"Strike twice with D6. Apply 3AP to strikes. Upon dealing damage apply -4 agility and speed to the target for 1D4 phases.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"ap":3}}},
      {"kind":"perk","name":"Steel Inquisition","desc":"Magic is simply a tool for those too weak to counter steel. Ruthlessly crush through magic armor and wards.","usage":"Armor penetration (AP) is doubled against magic armor. Mace strikes against wards deal 100% more damage."},
      {"kind":"perk","name":"Practiced Mace Attack","desc":"Heavier swings with the same control.","usage":"The user's Basic Mace Attack strikes twice with D6+2 instead of D6, still applying 2AP."}
     ],
     "4": [
-     {"kind":"ability","name":"Kraken’s Fury","desc":"Brutal onslaught of heavy attacks to both opponent and opponent’s armor.","usage":"Strike three times with D8. Apply 3AP to strikes. Roll 2D4 against the target’s armor.","type":"Standard","rarity":"Epic"},
+     {"kind":"ability","name":"Kraken’s Fury","desc":"Brutal onslaught of heavy attacks to both opponent and opponent’s armor.","usage":"Strike three times with D8. Apply 3AP to strikes. Roll 2D4 against the target’s armor.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":0,"ap":3}}},
      {"kind":"ability","name":"Mocking Deflection","desc":"Deflect weapon attack with mace causing severe damage to opponent’s weapon.","usage":"Roll 4D10 and deflect that much damage. Roll 3D4 against the target’s weapon.","type":"Defensive","rarity":"Epic"}
     ]
    },
@@ -219,35 +219,35 @@ window.PRIMORDIUM_DATA = {
     "Inquisitor": {
      "1": [
       {"kind":"perk","name":"Permanent Silence","desc":"Silencing temporarily is simply not enough, deal additional damage to weakened, silenced and disoriented entities.","usage":"Gain a +2 temporary Damage bonus to weakened, silenced or disoriented entities."},
-      {"kind":"ability","name":"Inquisitor's Blow","desc":"Heavy blows that keep the faithless reeling.","usage":"Strike twice with D8. Apply 5AP to strikes. If the target is silenced, disoriented, or weakened, extend one of those effects by 1 phase.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Inquisitor's Blow","desc":"Heavy blows that keep the faithless reeling.","usage":"Strike twice with D8. Apply 5AP to strikes. If the target is silenced, disoriented, or weakened, extend one of those effects by 1 phase.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0,"ap":5}}}
      ],
      "2": [
-      {"kind":"ability","name":"Silence Heretic","desc":"Attack with such a heavy hit they struggle to form coherent thoughts.","usage":"Strike once with D20. Apply 5AP to strike. Upon dealing physical damage apply disoriented to the target for 3 phases.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Silence Heretic","desc":"Attack with such a heavy hit they struggle to form coherent thoughts.","usage":"Strike once with D20. Apply 5AP to strike. Upon dealing physical damage apply disoriented to the target for 3 phases.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":5}}},
       {"kind":"perk","name":"Fist of the Inquisition","desc":"Magic is simply a petty flame to extinguish.","usage":"Gain 10 physical armor against magic damage."}
      ],
      "3": [
-      {"kind":"ability","name":"Hymn of Steel","desc":"Attack an armored target with damage resonating to others disorienting them.","usage":"Strike twice with D12. Apply 5AP to strikes. If the target is armored, deal an additional D10 to all targets within 5M of the initial target. Upon dealing damage apply -2 agility and speed to targets for 1D4 phases.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Blasphemer’s Judgment","desc":"Attack consisting of multiple strikes to different targets weakening them.","usage":"Strike three times with D8. Apply 5AP to strikes. Upon dealing physical damage to a character, apply -2 to two stats of the user's choice for 3 phases. Can not stack on a single target.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Hymn of Steel","desc":"Attack an armored target with damage resonating to others disorienting them.","usage":"Strike twice with D12. Apply 5AP to strikes. If the target is armored, deal an additional D10 to all targets within 5M of the initial target. Upon dealing damage apply -2 agility and speed to targets for 1D4 phases.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0,"ap":5,"area":true}}},
+      {"kind":"ability","name":"Blasphemer’s Judgment","desc":"Attack consisting of multiple strikes to different targets weakening them.","usage":"Strike three times with D8. Apply 5AP to strikes. Upon dealing physical damage to a character, apply -2 to two stats of the user's choice for 3 phases. Can not stack on a single target.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":0,"ap":5}}}
      ],
      "4": [
-      {"kind":"ability","name":"Hammer of the Chosen","desc":"Slam your mace into the ground creating a shockwave of silencing power damaging all those not under the inquisitor’s protection.","usage":"Strike once with 2D20+10. Apply 10AP to strike. Damages all targets within 5M. Upon dealing physical damage, silence, disorient, and apply -2 speed and agility to target for 3 phases.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Hammer of the Chosen","desc":"Slam your mace into the ground creating a shockwave of silencing power damaging all those not under the inquisitor’s protection.","usage":"Strike once with 2D20+10. Apply 10AP to strike. Damages all targets within 5M. Upon dealing physical damage, silence, disorient, and apply -2 speed and agility to target for 3 phases.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":10,"ap":10,"area":true}}},
       {"kind":"perk","name":"Doctrine of Steel","desc":"Attacks against silenced, disoriented, and weakened targets extend the time they suffer those effects.","usage":"Striking a target that is silenced, disoriented, or weakened with a mace extends the duration of those effects by one phase."}
      ]
     },
     "Gladiator": {
      "1": [
       {"kind":"perk","name":"Harnessed Material","desc":"As your mace shatters armor, weapons, and shields it carries some of the damaged material with it solidifying the maces durability.","usage":"Any time the user damages an opponent’s armor, weapons, or shield, gain 1D2 durability to mace. Durability can go over base durability with this perk."},
-      {"kind":"ability","name":"Gladiator's Blow","desc":"Heavy blows that punish whatever the target is wearing.","usage":"Strike twice with D8. Apply 5AP to strikes. Roll 1D4 against the target's armor or weapon.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Gladiator's Blow","desc":"Heavy blows that punish whatever the target is wearing.","usage":"Strike twice with D8. Apply 5AP to strikes. Roll 1D4 against the target's armor or weapon.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0,"ap":5}}}
      ],
      "2": [
-      {"kind":"ability","name":"Guard Breaker","desc":"Attack focused on damaging opponents shield or armor while dealing average damage to target.","usage":"Strike twice with D8. Apply 5AP to strikes. If blocked, deal the entirety of damage to the shield directly, otherwise roll 2D4 against the target’s armor.","type":"Standard","rarity":"Uncommon"},
+      {"kind":"ability","name":"Guard Breaker","desc":"Attack focused on damaging opponents shield or armor while dealing average damage to target.","usage":"Strike twice with D8. Apply 5AP to strikes. If blocked, deal the entirety of damage to the shield directly, otherwise roll 2D4 against the target’s armor.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0,"ap":5}}},
       {"kind":"perk","name":"Shattering Satisfaction","desc":"The ring of metal shattering to your mace provides a boost in confidence and purpose.","usage":"Whenever an opponent’s equipment is destroyed by the user's mace, gain 12 HP until the end of combat. (Amount gained this way is removed at the end of combat)"}
      ],
      "3": [
-      {"kind":"ability","name":"Echo of Weakness","desc":"Strike multiple enemies with low damaging attacks intended to weaken their armor.","usage":"Strike four times with D4. Apply 5AP to strikes. All entities hit are marked and if an ability deals damage within 3 phases the mark detonates. Against a target wearing armor, each mark deals 2D4 damage to their armor. Against a target with no worn armor, each mark strikes once with D6 with 5AP. Can be stacked on one target, but each mark must be detonated by a separate ability.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Echo of Weakness","desc":"Strike multiple enemies with low damaging attacks intended to weaken their armor.","usage":"Strike four times with D4. Apply 5AP to strikes. All entities hit are marked and if an ability deals damage within 3 phases the mark detonates. Against a target wearing armor, each mark deals 2D4 damage to their armor. Against a target with no worn armor, each mark strikes once with D6 with 5AP. Can be stacked on one target, but each mark must be detonated by a separate ability.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":4,"flat":0,"ap":5}}}
      ],
      "4": [
-      {"kind":"ability","name":"Champion’s Ultimatum","desc":"Brutal attack with strikes resonating through the target’s equipment often shattering it and damaging the equipment of all those nearby.","usage":"Strike twice with 2D20. Apply 10AP to strikes. Damage is dealt to the target and the target’s equipped armor, weapons, and shields. All hostile entities within 5M of the target take one strike with D12 as damage and durability damage to all equipped armor, weapons, and shields.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Champion’s Ultimatum","desc":"Brutal attack with strikes resonating through the target’s equipment often shattering it and damaging the equipment of all those nearby.","usage":"Strike twice with 2D20. Apply 10AP to strikes. Damage is dealt to the target and the target’s equipped armor, weapons, and shields. All hostile entities within 5M of the target take one strike with D12 as damage and durability damage to all equipped armor, weapons, and shields.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":2,"dice":2,"sides":20,"flat":0,"ap":10,"area":true}}},
       {"kind":"perk","name":"Arena Champion","desc":"Your feats of gladiatorial prowess have resulted in inspiration from all those who fight by your side.","usage":"All friendly player entities within sight of the user, including the user, gain +15 HP, +1 temporary Damage bonus, and +2 to armor. Additionally, the user gains +5 HP and +1 to armor for every friendly entity gaining inspiration from the user."}
      ]
     }
@@ -257,23 +257,23 @@ window.PRIMORDIUM_DATA = {
    "name": "Spear", "group": "Physical", "intro": "Versatile tool that is the centerpiece of most armies. Used to great effect in conjunction with a shield, or as a brutal polearm capable of keeping enemies at bay.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Spear Attack","desc":"Basic spear attack consisting of three strikes.","usage":"Strike three times with D4.","type":"Standard","rarity":"Basic"}
+     {"kind":"ability","name":"Basic Spear Attack","desc":"Basic spear attack consisting of three strikes.","usage":"Strike three times with D4.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}}
     ],
     "1": [
-     {"kind":"ability","name":"Sharp Assault","desc":"Attack leveraging the reach of the spear to push a target back.","usage":"Strike twice with D6. If both strikes land, push the target back 2M.","type":"Standard","rarity":"Common"},
-     {"kind":"perk","name":"Dangerous Reach","desc":"When an enemy moves into your reach, strike fast to punish them entering your range.","usage":"When a character enters the user's reach, strike once with D6."}
+     {"kind":"ability","name":"Sharp Assault","desc":"Attack leveraging the reach of the spear to push a target back.","usage":"Strike twice with D6. If both strikes land, push the target back 2M.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0}}},
+     {"kind":"perk","name":"Dangerous Reach","desc":"When an enemy moves into your reach, strike fast to punish them entering your range.","usage":"When a character enters the user's reach, strike once with D6.","rules":{"bonus":true}}
     ],
     "2": [
-     {"kind":"ability","name":"Whistling Spear","desc":"Hurl the spear at a distant target, trading the reach of the spear for range.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with 2D8. Apply 2AP to strike. Spear is removed from inventory when thrown.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Swinging Glaive","desc":"Attack consisting of wide swipes with the spears bladed tip to hurt multiple enemies.","usage":"Strike twice with D6. Damage up to 3 targets within the user's reach.","type":"Standard","rarity":"Rare"}
+     {"kind":"ability","name":"Whistling Spear","desc":"Hurl the spear at a distant target, trading the reach of the spear for range.","usage":"Roll 1D10 for accuracy check. Base Accuracy is 70% at 5M and is reduced by 20% per additional 5M. On success, strike once with 2D8. Apply 2AP to strike. Spear is removed from inventory when thrown.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":8,"flat":0,"ap":2}}},
+     {"kind":"ability","name":"Swinging Glaive","desc":"Attack consisting of wide swipes with the spears bladed tip to hurt multiple enemies.","usage":"Strike twice with D6. Damage up to 3 targets within the user's reach.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":6,"flat":0,"area":true}}}
     ],
     "3": [
-     {"kind":"ability","name":"Weakening Jabs","desc":"Targeted attack focusing on weakening enemies.","usage":"Strike three times with D6. Upon dealing physical damage apply -1 to a stat of the user's choice for 2 phases. Can stack on a single target.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Weakening Jabs","desc":"Targeted attack focusing on weakening enemies.","usage":"Strike three times with D6. Upon dealing physical damage apply -1 to a stat of the user's choice for 2 phases. Can stack on a single target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}},
      {"kind":"perk","name":"Strike True","desc":"Attacks with the spear are precise and ruthless.","usage":"Attacks with the spear gain +2 temporary Damage bonus to targets that are weakened, disoriented, frozen, fleeing, paralyzed, or enraged."},
      {"kind":"perk","name":"Practiced Spear Attack","desc":"Quicker recovery between thrusts.","usage":"The user's Basic Spear Attack strikes three times with D4+1 instead of D4."}
     ],
     "4": [
-     {"kind":"ability","name":"Battlefield Sweep","desc":"Graceful wide sweeping attack damaging everything in reach.","usage":"Strike three times with D8+2. Damage up to 3 targets within reach.","type":"Standard","rarity":"Epic"},
+     {"kind":"ability","name":"Battlefield Sweep","desc":"Graceful wide sweeping attack damaging everything in reach.","usage":"Strike three times with D8+2. Damage up to 3 targets within reach.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":2,"area":true}}},
      {"kind":"perk","name":"Keep Back","desc":"Keep out of enemies reach with relentless spear attacks.","usage":"Whenever an attack with the spear does damage, the target must roll strength against the dealt damage. If damage is higher than strength check they are pushed back 2M."}
     ]
    },
@@ -281,35 +281,35 @@ window.PRIMORDIUM_DATA = {
     "Dragoon": {
      "1": [
       {"kind":"perk","name":"Direct Charge","desc":"Move faster while charging in a straight line.","usage":"Gain a +4 to speed when moving in a straight line. Bonus applies to attacks that deal extra damage based on speed as long as the attack is done in a straight line."},
-      {"kind":"ability","name":"Dragoon's Thrust","desc":"Thrusts driven by momentum.","usage":"Strike three times with D6. If the user charged this turn, the first strike gains AP equal to the user's Speed.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Dragoon's Thrust","desc":"Thrusts driven by momentum.","usage":"Strike three times with D6. If the user charged this turn, the first strike gains AP equal to the user's Speed.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Charging Impalement","desc":"Charge forward with your speed as a tool to strike with extreme power.","usage":"Strike once with D20. Attack gains AP and a temporary Damage bonus equal to one speed roll (if player speed = 5 and they roll an 8, the attack would gain 5+8 to both).","type":"Standard","rarity":"Uncommon"},
-      {"kind":"perk","name":"Path Clearer","desc":"Strike all those that would stand in your way.","usage":"When you move each entity within your range through the movement can be struck. Strike once with D6 to each entity."}
+      {"kind":"ability","name":"Charging Impalement","desc":"Charge forward with your speed as a tool to strike with extreme power.","usage":"Strike once with D20. Attack gains AP and a temporary Damage bonus equal to one speed roll (if player speed = 5 and they roll an 8, the attack would gain 5+8 to both).","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
+      {"kind":"perk","name":"Path Clearer","desc":"Strike all those that would stand in your way.","usage":"When you move each entity within your range through the movement can be struck. Strike once with D6 to each entity.","rules":{"bonus":true}}
      ],
      "3": [
-      {"kind":"ability","name":"Nahn Piercer","desc":"Strike with full focus and force piercing deep and true and giving lingering weakness to whatever you hit.","usage":"Strike once with 2D20. Apply 5AP to strike. Damage all characters in a 2M straight line. Apply -4 to a stat of user’s choice for 4 phases.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Piercing Lance","desc":"Either attack while charging forward to pierce several enemies or throw your spear while running to transfer your speed to the attack.","usage":"Strike once with D20+5. Attack gains AP and a temporary Damage bonus equal to one speed roll (if player speed = 5 and they roll an 8, the attack would gain 5+8 to both). If used as a ranged attack all of the above remains true but also roll 1D10 for accuracy check. Base Accuracy is 90% at 10M and is reduced by 20% per additional 5M.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Nahn Piercer","desc":"Strike with full focus and force piercing deep and true and giving lingering weakness to whatever you hit.","usage":"Strike once with 2D20. Apply 5AP to strike. Damage all characters in a 2M straight line. Apply -4 to a stat of user’s choice for 4 phases.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0,"ap":5}}},
+      {"kind":"ability","name":"Piercing Lance","desc":"Either attack while charging forward to pierce several enemies or throw your spear while running to transfer your speed to the attack.","usage":"Strike once with D20+5. Attack gains AP and a temporary Damage bonus equal to one speed roll (if player speed = 5 and they roll an 8, the attack would gain 5+8 to both). If used as a ranged attack all of the above remains true but also roll 1D10 for accuracy check. Base Accuracy is 90% at 10M and is reduced by 20% per additional 5M.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5}}}
      ],
      "4": [
-      {"kind":"ability","name":"Heaven’s Fall","desc":"Perform a powerful leaping strike covering great distance to deliver immense damage to a single target.","usage":"Leap up to the distance of 2 speed rolls. Strike once with 2D20. Attack gains AP and a temporary Damage bonus equal to the combined speed rolls. Strike once with D10 to all entities that are within 3M of the leapt line.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Heaven’s Fall","desc":"Perform a powerful leaping strike covering great distance to deliver immense damage to a single target.","usage":"Leap up to the distance of 2 speed rolls. Strike once with 2D20. Attack gains AP and a temporary Damage bonus equal to the combined speed rolls. Strike once with D10 to all entities that are within 3M of the leapt line.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0,"area":true}}},
       {"kind":"perk","name":"Thunderous Path","desc":"Leave an echo along the line you charge causing friendly entities to move down it faster and enemies to slow while near it.","usage":"Friendly entities gain +4 to speed rolls if they will move across the most recent line that the user took for movement. Enemies that cross the path have speed reduced by 4."}
      ]
     },
     "Sentinel": {
      "1": [
       {"kind":"perk","name":"Weapon of the People","desc":"Spears are cheap but extremely effective tools that have become a symbol of the people, inspiring those behind their lines.","usage":"Provide a +1 temporary Damage bonus to all friendly characters within 10M."},
-      {"kind":"ability","name":"Sentinel's Thrust","desc":"Measured thrusts that keep enemies at the end of your spear.","usage":"Strike three times with D6. If the first strike deals damage, push the target back 1M.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Sentinel's Thrust","desc":"Measured thrusts that keep enemies at the end of your spear.","usage":"Strike three times with D6. If the first strike deals damage, push the target back 1M.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Intercepting Thrust","desc":"Intercept an attack intended for an ally and strike back potentially preventing the attack.","usage":"Strike once with D10. Target must roll strength check against user’s roll (with Damage bonus). If damage is higher the attack fails. If the target succeeds, the user is targeted for the intercepted attack.","type":"Defensive","rarity":"Rare"},
+      {"kind":"ability","name":"Intercepting Thrust","desc":"Intercept an attack intended for an ally and strike back potentially preventing the attack.","usage":"Strike once with D10. Target must roll strength check against user’s roll (with Damage bonus). If damage is higher the attack fails. If the target succeeds, the user is targeted for the intercepted attack.","type":"Defensive","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
       {"kind":"perk","name":"Unyielding Line","desc":"Only the most powerful push can move a braced sentinel.","usage":"Any ability Rare or lower that would move the user no longer moves them. Epic and higher abilities that would move the user are half as effective."}
      ],
      "3": [
-      {"kind":"ability","name":"Sweeping Whirlwind","desc":"Sweep in an arc causing a massive push of wind beyond the reach of your spear pushing enemies back.","usage":"Strike once with D20+5 to all enemies in reach in a 180° arc. All entities in a 180° arc extending 5M roll strength against users strike, if the strength roll fails, entity is pushed back 2M.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Sweeping Whirlwind","desc":"Sweep in an arc causing a massive push of wind beyond the reach of your spear pushing enemies back.","usage":"Strike once with D20+5 to all enemies in reach in a 180° arc. All entities in a 180° arc extending 5M roll strength against users strike, if the strength roll fails, entity is pushed back 2M.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Ancestral Lance","desc":"Call upon the strength of all those who came before you drawing strength from generations of unbreaking spearmen to shatter the enemy lines.","usage":"Strike once with 3D20+10. Apply 5AP to strike. Strike is extended by ancestral spearmen to hit all entities in a 3M wide 5M long area.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Ancestral Lance","desc":"Call upon the strength of all those who came before you drawing strength from generations of unbreaking spearmen to shatter the enemy lines.","usage":"Strike once with 3D20+10. Apply 5AP to strike. Strike is extended by ancestral spearmen to hit all entities in a 3M wide 5M long area.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":10,"ap":5,"area":true}}},
       {"kind":"perk","name":"Unbreaking Spear","desc":"As long as there is something to fight for, you can still get up and continue on.","usage":"As long as at least one friendly character remains in action (above 0HP) whenever you are brought below 1HP you recover to 1HP at the beginning of your next phase."}
      ]
     }
@@ -319,23 +319,23 @@ window.PRIMORDIUM_DATA = {
    "name": "Greatsword", "group": "Physical", "intro": "Powerful two-handed sword used to great effect by Paladins and Knights. Hitting powerfully with good reach while still remaining reasonably maneuverable.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Greatsword Attack","desc":"Basic greatsword attack consisting of one strike.","usage":"Strike once with D12.","type":"Standard","rarity":"Basic"}
+     {"kind":"ability","name":"Basic Greatsword Attack","desc":"Basic greatsword attack consisting of one strike.","usage":"Strike once with D12.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
     ],
     "1": [
-     {"kind":"ability","name":"Sweeping Strike","desc":"The greatsword excels with sweeping powerful strikes against multiple enemies.","usage":"Strike once with D10 to up to 3 enemies within melee range of the user.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Sweeping Strike","desc":"The greatsword excels with sweeping powerful strikes against multiple enemies.","usage":"Strike once with D10 to up to 3 enemies within melee range of the user.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}},
      {"kind":"perk","name":"Stone Stance","desc":"The greatsword is capable of effective defense deflecting melee weapon strikes.","usage":"After making an attack on your phase you may deflect 2D6 damage from an enemies melee weapon attack against you on their phase."}
     ],
     "2": [
-     {"kind":"ability","name":"Knight’s Thrust","desc":"Powerful direct thrust of the greatsword.","usage":"Strike once with D20.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Knight’s Thrust","desc":"Powerful direct thrust of the greatsword.","usage":"Strike once with D20.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"ability","name":"Paladin’s Defense","desc":"Deflect a spell cast against you.","usage":"Deflect an Epic or lower spell targeting the user. Deflection is not controlled and may end up deflected to an undesirable location.","type":"Defensive","rarity":"Rare"}
     ],
     "3": [
-     {"kind":"ability","name":"River Stance","desc":"Compounding attack that brings the user more and more into the flow of combat.","usage":"Strike once with D10. Strike an additional time for each use River Stance has within a combat encounter. Maximum of three strikes with D10.","type":"Standard","rarity":"Common"},
+     {"kind":"ability","name":"River Stance","desc":"Compounding attack that brings the user more and more into the flow of combat.","usage":"Strike once with D10. Strike an additional time for each use River Stance has within a combat encounter. Maximum of three strikes with D10.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Awe Inspiring Weapon","desc":"The greatsword is a symbol as much as a weapon with those who master it immortalized in legend.","usage":"When the user kills an enemy, all friendly characters within view range gain +1 temporary Damage bonus for their next ability."},
      {"kind":"perk","name":"Practiced Greatsword Attack","desc":"Your swings carry more weight behind them.","usage":"The user's Basic Greatsword Attack strikes once with D12+D4 instead of D12."}
     ],
     "4": [
-     {"kind":"ability","name":"Uppercutting Blow","desc":"Swing upwards from low stance to deal impressive damage to an enemy.","usage":"Strike once with D20+5.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Uppercutting Blow","desc":"Swing upwards from low stance to deal impressive damage to an enemy.","usage":"Strike once with D20+5.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5}}},
      {"kind":"ability","name":"Return Spell","desc":"Deflecting is good but reflecting a spell directly back at the caster is better.","usage":"Reflect an Epic or lower spell back at the caster or another target.","type":"Defensive","rarity":"Epic"}
     ]
    },
@@ -343,35 +343,35 @@ window.PRIMORDIUM_DATA = {
     "Knight": {
      "1": [
       {"kind":"perk","name":"Oath of Steel","desc":"Your weapons and armor work in tandem with your expertise to give yourself more protection and keep them in better condition through careful use.","usage":"Gain +1 armor multiplied by the average tier of the user’s equipped armor. Additionally user’s weapons and armor have 50% higher base condition."},
-      {"kind":"ability","name":"Knight's Cleave","desc":"Two broad swings that cover your allies.","usage":"Strike twice with D12. Strikes may target different enemies within reach.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Knight's Cleave","desc":"Two broad swings that cover your allies.","usage":"Strike twice with D12. Strikes may target different enemies within reach.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Aggressive Parry","desc":"Strike against an opponent’s attack to either reduce damage or overpower their attack.","usage":"Strike once with D20+10. If strike damage total is higher than the incoming attack, deal damage to the enemy. If strike damage total is lower than the incoming attack, reduce damage from attack by rolled strike.","type":"Defensive","rarity":"Rare"},
+      {"kind":"ability","name":"Aggressive Parry","desc":"Strike against an opponent’s attack to either reduce damage or overpower their attack.","usage":"Strike once with D20+10. If strike damage total is higher than the incoming attack, deal damage to the enemy. If strike damage total is lower than the incoming attack, reduce damage from attack by rolled strike.","type":"Defensive","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":10}}},
       {"kind":"perk","name":"Threshold of Steel","desc":"Upon taking critical damage, stand strong and keep fighting. If this is your last stand, make it count.","usage":"Upon taking damage that would reduce the user below 1HP, instead refuse to drop below 1HP for 3 phases. Perk can only activate once per day."}
      ],
      "3": [
-      {"kind":"ability","name":"Spiral Cleaver","desc":"Attack in a sweep around you cutting all enemies deeply.","usage":"Strike once with 2D20+10. Strike hits all enemies within 2M radius of the user.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Tempered Wrath","desc":"Single Strike empowered by the number of enemies surrounding you.","usage":"Strike once with D20 +5 per enemy that has attacked the user within the last phase.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Spiral Cleaver","desc":"Attack in a sweep around you cutting all enemies deeply.","usage":"Strike once with 2D20+10. Strike hits all enemies within 2M radius of the user.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":10,"area":true}}},
+      {"kind":"ability","name":"Tempered Wrath","desc":"Single Strike empowered by the number of enemies surrounding you.","usage":"Strike once with D20 +5 per enemy that has attacked the user within the last phase.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"King’s Guard Vortex","desc":"Swing your Greatsword in a mighty relentless vortex pulling enemies into their demise.","usage":"Strike once with 2D12. Damages all enemies within 2M. All enemies within 5M are pulled 2M closer (but not overlapping another character). While performing King’s Guard Vortex armor is increased by 4 and the user is immune to actions that would prevent continuation of the attack. May perform this ability for 3 phases continuously. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"King’s Guard Vortex","desc":"Swing your Greatsword in a mighty relentless vortex pulling enemies into their demise.","usage":"Strike once with 2D12. Damages all enemies within 2M. All enemies within 5M are pulled 2M closer (but not overlapping another character). While performing King’s Guard Vortex armor is increased by 4 and the user is immune to actions that would prevent continuation of the attack. May perform this ability for 3 phases continuously. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":12,"flat":0,"area":true},"firstPhaseOnly":true}},
       {"kind":"perk","name":"Knight’s Burden","desc":"Bond to a target character, you take damage on their behalf.","usage":"As long as the user is above 0HP they absorb all damage dealt to a selected character. Damage is received as if it hits them directly. This does not absorb stacks or other debuffs, though damage from stacks would be absorbed. User may change bonded character once per day."}
      ]
     },
     "Paladin": {
      "1": [
       {"kind":"perk","name":"Purging Aura","desc":"Unholy creatures fear the Paladin for good reason as they receive increased damage from their attacks.","usage":"Undead, Unholy, and Demonic characters receive 50% more damage from the user's greatsword abilities."},
-      {"kind":"ability","name":"Radiant Strike","desc":"Two strikes, the second carried by holy light.","usage":"Strike twice with D12. The second strike deals radiant damage and ignores physical armor against undead, unholy, and demonic targets.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Radiant Strike","desc":"Two strikes, the second carried by holy light.","usage":"Strike twice with D12. The second strike deals radiant damage and ignores physical armor against undead, unholy, and demonic targets.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Sanctified Strike","desc":"Attack with a mighty overhead swing cleaving with both sword and radiant power.","usage":"Strike once with D20 on a single target and strike once with D12 extending 5M in a straight line dealing radiant damage.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Sanctified Strike","desc":"Attack with a mighty overhead swing cleaving with both sword and radiant power.","usage":"Strike once with D20 on a single target and strike once with D12 extending 5M in a straight line dealing radiant damage.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Judgement’s Gaze","desc":"When an enemy casts a spell the Paladin’s gaze silences them.","usage":"When an enemy within 10M of the user uses a spell they must roll knowledge against the user's roll of D10+8. If they fail they are silenced for their next phase."}
      ],
      "3": [
-      {"kind":"ability","name":"Nahn’s Cleaver","desc":"Greatsword strike in a wide arc dealing physical and radiant damage while silencing all those struck.","usage":"Strike once with D20+5 and strike once with D12 radiant damage ignoring physical armor. Strikes hit all enemies in 2M 180° arc. All damaged characters are silenced for 2 phases.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Nahn’s Cleaver","desc":"Greatsword strike in a wide arc dealing physical and radiant damage while silencing all those struck.","usage":"Strike once with D20+5 and strike once with D12 radiant damage ignoring physical armor. Strikes hit all enemies in 2M 180° arc. All damaged characters are silenced for 2 phases.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Nexriad’s Wrath","desc":"Calling upon Nexriad to bring judgement’s wrath down upon your enemies in the form of swords of light plunging from the heavens.","usage":"Strike once with D20. Targeted Enemy then receives their level divided by 2 (rounded up) strikes with D12 radiant damage ignoring physical armor.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Nexriad’s Wrath","desc":"Calling upon Nexriad to bring judgement’s wrath down upon your enemies in the form of swords of light plunging from the heavens.","usage":"Strike once with D20. Targeted Enemy then receives their level divided by 2 (rounded up) strikes with D12 radiant damage ignoring physical armor.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Paladin’s Ward","desc":"A magical ward constantly replenishes and protects you.","usage":"While wielding a greatsword the user produces a ward with 25HP. The ward regenerates 10HP every phase to the maximum of 25HP."}
      ]
     }
@@ -381,58 +381,58 @@ window.PRIMORDIUM_DATA = {
    "name": "Battle Axe", "group": "Physical", "intro": "Heavy two-handed axe used by Executioners and Marauders. The Battle Axe at its core is a weapon of killing often ignoring physical risks in favor of causing extreme damage.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Battle Axe Attack","desc":"Basic battle axe attack consisting of one strike.","usage":"Strike once with D12.","type":"Standard","rarity":"Basic"}
+     {"kind":"ability","name":"Basic Battle Axe Attack","desc":"Basic battle axe attack consisting of one strike.","usage":"Strike once with D12.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
     ],
     "1": [
-     {"kind":"ability","name":"Grave Strike","desc":"Attack cutting deep to cause bleeding.","usage":"Strike once with D12. Apply one bleed stack per 6 damage dealt to the target.","type":"Standard","rarity":"Common"},
+     {"kind":"ability","name":"Grave Strike","desc":"Attack cutting deep to cause bleeding.","usage":"Strike once with D12. Apply one bleed stack per 6 damage dealt to the target.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Blood Focus","desc":"The tang of blood sharpens your senses.","usage":"If the user rolls a 1 on a battle axe strike against a bleeding target they may re-roll. Can only be used once per phase."}
     ],
     "2": [
-     {"kind":"ability","name":"Leaping Chop","desc":"Leap from above and come down brutally upon your enemy.","usage":"Strike once with D12 +1D6 per 2.5M fallen before striking. Apply one bleed stack per 12 damage dealt to the target.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Leaping Chop","desc":"Leap from above and come down brutally upon your enemy.","usage":"Strike once with D12 +1D6 per 2.5M fallen before striking. Apply one bleed stack per 12 damage dealt to the target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Crippling Bleed","desc":"Bleeding caused by your battle axe cripple their target.","usage":"Apply -1 to agility and strength to enemies with at least one bleed stack caused by your battle axe."}
     ],
     "3": [
-     {"kind":"ability","name":"Jagged Gash","desc":"Strike to cause bleeding over immediate damage.","usage":"Strike once with D10. Upon dealing damage to the target, apply 1D3 bleed stacks to the target.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Jagged Gash","desc":"Strike to cause bleeding over immediate damage.","usage":"Strike once with D10. Upon dealing damage to the target, apply 1D3 bleed stacks to the target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Pain Invigoration","desc":"Harness the pain of attacks against you to retaliate against your enemies.","usage":"Gain +1 temporary Damage bonus for user’s next phase per damaging attack against user. Stacks up to max of +3 temporary Damage bonus."},
      {"kind":"perk","name":"Practiced Battle Axe Attack","desc":"Your heavy chops start leaving deep wounds.","usage":"The user's Basic Battle Axe Attack applies one bleed stack if it deals 12 or more damage to the target."}
     ],
     "4": [
-     {"kind":"ability","name":"Cleaving Blows","desc":"Attack rapidly in a flurry of heavy cleaving blows.","usage":"Strike twice with D12. Apply one bleed stack per 12 damage dealt to the target.","type":"Standard","rarity":"Epic"}
+     {"kind":"ability","name":"Cleaving Blows","desc":"Attack rapidly in a flurry of heavy cleaving blows.","usage":"Strike twice with D12. Apply one bleed stack per 12 damage dealt to the target.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0}}}
     ]
    },
    "paths": {
     "Barbarian": {
      "1": [
       {"kind":"perk","name":"Bottomless Fury","desc":"When you take damage from multiple enemies, let it fuel your retaliation.","usage":"Gain a stack of fury for every attack that targets the user. Fury can be expended on certain Barbarian abilities or for +1 armor for 1 phase per stack. (For example using 3 stacks would provide +3 armor for the next phase.) Expending fury for armor counts as a quick ability."},
-      {"kind":"ability","name":"Barbarian's Chop","desc":"A heavy chop thrown with reckless fury.","usage":"Strike once with D12+D4. Apply one bleed stack per 10 damage dealt. Gain 1 fury if it deals damage.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Barbarian's Chop","desc":"A heavy chop thrown with reckless fury.","usage":"Strike once with D12+D4. Apply one bleed stack per 10 damage dealt. Gain 1 fury if it deals damage.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Blood for Blood","desc":"Throw yourself at an enemy hard enough to damage yourself and make an example of them.","usage":"Expend 2 fury. Strike once with D12+D6. Apply one bleed stack per 8 damage dealt to the target.","type":"Standard","rarity":"Common"},
+      {"kind":"ability","name":"Blood for Blood","desc":"Throw yourself at an enemy hard enough to damage yourself and make an example of them.","usage":"Expend 2 fury. Strike once with D12+D6. Apply one bleed stack per 8 damage dealt to the target.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
       {"kind":"perk","name":"Ramping Fury","desc":"Your fury compounds upon itself.","usage":"Gain one stack of fury for every 5 stacks of fury held at the end of your phase."}
      ],
      "3": [
-      {"kind":"ability","name":"Reckless Swing","desc":"Swing your axe around with reckless power dealing damage and bleeding to all enemies in range.","usage":"Strike once with D20+10. Strike hits all enemies within 2M radius of the user. Apply one bleed stack per 8 damage dealt to the targets.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Barbarian’s Gambit","desc":"Make a risky strike against an opponent that will deal significant damage, but potentially greatly injure yourself in the act.","usage":"Roll D10 with no modifiers against target’s D10 roll of the same nature. If the target rolls higher they strike once with a basic attack. If the user rolls higher they strike once with 2D20+5, +1D20 per 5 fury expended. Apply one bleed stack per 10 damage dealt to the target.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Reckless Swing","desc":"Swing your axe around with reckless power dealing damage and bleeding to all enemies in range.","usage":"Strike once with D20+10. Strike hits all enemies within 2M radius of the user. Apply one bleed stack per 8 damage dealt to the targets.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":10,"area":true}}},
+      {"kind":"ability","name":"Barbarian’s Gambit","desc":"Make a risky strike against an opponent that will deal significant damage, but potentially greatly injure yourself in the act.","usage":"Roll D10 with no modifiers against target’s D10 roll of the same nature. If the target rolls higher they strike once with a basic attack. If the user rolls higher they strike once with 2D20+5, +1D20 per 5 fury expended. Apply one bleed stack per 10 damage dealt to the target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":5}}}
      ],
      "4": [
-      {"kind":"ability","name":"Legacy of War","desc":"Swing your axe in a ruthless, brutal arc tearing everyone within reach apart, including yourself.","usage":"Expend 25 Fury and 50% of current HP. Strike once with 4D20+30. All enemies within reach are hit. Apply one bleed stack per 10 damage dealt to a target.","type":"Standard","rarity":"Epic"},
+      {"kind":"ability","name":"Legacy of War","desc":"Swing your axe in a ruthless, brutal arc tearing everyone within reach apart, including yourself.","usage":"Expend 25 Fury and 50% of current HP. Strike once with 4D20+30. All enemies within reach are hit. Apply one bleed stack per 10 damage dealt to a target.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":4,"sides":20,"flat":30,"area":true}}},
       {"kind":"perk","name":"Invigorating Bloodshed","desc":"Fury makes your wounds feel like nothing.","usage":"Fury expended to provide armor also provides 5HP until the end of combat. This HP pool is utilized after the primary HP pool."}
      ]
     },
     "Executioner": {
      "1": [
       {"kind":"perk","name":"Brutal Follow Up","desc":"When your first strike doesn't finish the job follow up quickly with an additional attack.","usage":"When you reduce a target’s health below 25% but above 0 with your battle axe you may immediately use your battle axe basic attack as a quick ability."},
-      {"kind":"ability","name":"Executioner's Chop","desc":"A heavy chop aimed to finish what is already failing.","usage":"Strike once with D12+D4. Apply one bleed stack per 10 damage dealt. Gain +2 temporary Damage bonus against targets below 50% HP.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Executioner's Chop","desc":"A heavy chop aimed to finish what is already failing.","usage":"Strike once with D12+D4. Apply one bleed stack per 10 damage dealt. Gain +2 temporary Damage bonus against targets below 50% HP.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
      ],
      "2": [
       {"kind":"ability","name":"Mark for Execution","desc":"Point to your next target marking them for execution.","usage":"User’s attacks against marked target gain +2 temporary Damage bonus. If user kills marked target they may mark a new target as a quick ability.","type":"Quick","rarity":"Rare"},
       {"kind":"perk","name":"Mercy Kill","desc":"Finishing bleeding enemies results in a healing effect.","usage":"User heals 1D12 whenever an enemy with a bleed stack caused by the user dies."}
      ],
      "3": [
-      {"kind":"ability","name":"Cull the Weak","desc":"Attack with incredible speed as you strike weak enemies and leave a path of carnage as you kill them one by one.","usage":"Strike once with D20 +5. If this kills the target, move up to 5M for free and use the ability again. Loops until a strike does not kill a target.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Cull the Weak","desc":"Attack with incredible speed as you strike weak enemies and leave a path of carnage as you kill them one by one.","usage":"Strike once with D20 +5. If this kills the target, move up to 5M for free and use the ability again. Loops until a strike does not kill a target.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5}}}
      ],
      "4": [
-      {"kind":"ability","name":"Ashlands Execution","desc":"Summon all of the bleeding caused by your axe to strike with immense power on a single target.","usage":"Strike once with 2D20 +5 per bleed stack on target. Additionally, every bleed stack the user has caused on enemies within 25M, besides the target, immediately deals its damage (1D4 per stack). These stacks remain and still resolve at the end of the phase. All damage dealt this way is also dealt to the initial target as bleeding damage.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Ashlands Execution","desc":"Summon all of the bleeding caused by your axe to strike with immense power on a single target.","usage":"Strike once with 2D20 +5 per bleed stack on target. Additionally, every bleed stack the user has caused on enemies within 25M, besides the target, immediately deals its damage (1D4 per stack). These stacks remain and still resolve at the end of the phase. All damage dealt this way is also dealt to the initial target as bleeding damage.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Finishing Blow","desc":"Deal more damage against low health enemies in order to finish them off.","usage":"User deals 50% more damage with battleaxe against targets under 50% HP."}
      ]
     }
@@ -442,23 +442,23 @@ window.PRIMORDIUM_DATA = {
    "name": "Warhammer", "group": "Physical", "intro": "Heavy warhammer used by Warlords and Juggernauts. The warhammer is excellent at strategically breaking armor and weakening targets as well as blunt force high damage.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Warhammer Attack","desc":"Basic warhammer attack consisting of one strike.","usage":"Strike once with D10. Apply 5AP to strike.","type":"Standard","rarity":"Basic"}
+     {"kind":"ability","name":"Basic Warhammer Attack","desc":"Basic warhammer attack consisting of one strike.","usage":"Strike once with D10. Apply 5AP to strike.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"ap":5}}}
     ],
     "1": [
-     {"kind":"ability","name":"Crushing Strike","desc":"Heavy attack gaining extra damage based on armor penetration.","usage":"Strike once with D10. Apply 5AP to strike. AP exceeding the target's armor is dealt as extra damage.","type":"Standard","rarity":"Common"},
+     {"kind":"ability","name":"Crushing Strike","desc":"Heavy attack gaining extra damage based on armor penetration.","usage":"Strike once with D10. Apply 5AP to strike. AP exceeding the target's armor is dealt as extra damage.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"ap":5}}},
      {"kind":"perk","name":"Tool of Destruction","desc":"The Warhammer is a perfect tool for heavy strikes crushing through armor.","usage":"Warhammer strikes always deal 50% of their AP as damage to armor condition."}
     ],
     "2": [
-     {"kind":"ability","name":"Decimating Strike","desc":"Powerful single swing with warhammer dealing high damage.","usage":"Strike once with D12+D6. Apply 5AP to strike.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Decimating Strike","desc":"Powerful single swing with warhammer dealing high damage.","usage":"Strike once with D12+D6. Apply 5AP to strike.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0,"ap":5}}},
      {"kind":"perk","name":"Purpose of Steel","desc":"Your potential is one of destruction, you gain a bonus against crafted armor.","usage":"Gain +1 temporary Damage bonus against targets wearing crafted armor."}
     ],
     "3": [
-     {"kind":"ability","name":"Echoing Impact","desc":"Single strike that empowers the next warhammer attack against the target.","usage":"Strike once with D12. Apply 5AP to strike. The user's next strike against the target within 3 phases deals additional damage equal to 50% of the damage dealt.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Echoing Impact","desc":"Single strike that empowers the next warhammer attack against the target.","usage":"Strike once with D12. Apply 5AP to strike. The user's next strike against the target within 3 phases deals additional damage equal to 50% of the damage dealt.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0,"ap":5}}},
      {"kind":"perk","name":"Practiced Warhammer Attack","desc":"Every swing hits like a falling stone.","usage":"The user's Basic Warhammer Attack strikes once with D10+D4 instead of D10, still applying 5AP."}
     ],
     "4": [
-     {"kind":"ability","name":"Shell Breaker","desc":"Single strike dealing as much damage to the target’s armor as the target.","usage":"Strike once with D20. Apply 5AP to strike. Damage is applied to the target and target’s armor.","type":"Standard","rarity":"Epic"},
-     {"kind":"ability","name":"Ground Pound","desc":"Slam your hammer down dealing damage to all enemies around you.","usage":"Strike once with D12. Apply 5AP to strike. Damage is applied to up to 3 entities within 2M radius of the user.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Shell Breaker","desc":"Single strike dealing as much damage to the target’s armor as the target.","usage":"Strike once with D20. Apply 5AP to strike. Damage is applied to the target and target’s armor.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":5}}},
+     {"kind":"ability","name":"Ground Pound","desc":"Slam your hammer down dealing damage to all enemies around you.","usage":"Strike once with D12. Apply 5AP to strike. Damage is applied to up to 3 entities within 2M radius of the user.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0,"ap":5,"area":true}}},
      {"kind":"perk","name":"Disorienting Impact","desc":"Keep them dizzy and struggling to recover.","usage":"Warhammer attacks from user have a 50% chance to disorient targets under level 6 for 3 phases."}
     ]
    },
@@ -466,35 +466,35 @@ window.PRIMORDIUM_DATA = {
     "Warlord": {
      "1": [
       {"kind":"perk","name":"Rallying Bell","desc":"The ring of your hammer against armor is an inspiring sound that increases the resolve of allies.","usage":"Whenever you damage a target’s armor all allies within 10M receive +1 temporary Damage bonus on any attack they use in their next phase."},
-      {"kind":"ability","name":"Warlord's Blow","desc":"A crushing blow that opens the way for your allies.","usage":"Strike once with D20. Apply 8AP to strike. Allies gain 2AP against the target until the user's next turn.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Warlord's Blow","desc":"A crushing blow that opens the way for your allies.","usage":"Strike once with D20. Apply 8AP to strike. Allies gain 2AP against the target until the user's next turn.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":8}}}
      ],
      "2": [
-      {"kind":"ability","name":"Arc of Destruction","desc":"Swing in a wide arc damaging enemies and their armor while throwing them back.","usage":"Strike once with D20+5. Apply 8AP to strike. Strike hits all enemies in a 2M 180° arc. All enemies must roll strength against the user. Upon failure they are thrown back one meter per difference in strength roll.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Arc of Destruction","desc":"Swing in a wide arc damaging enemies and their armor while throwing them back.","usage":"Strike once with D20+5. Apply 8AP to strike. Strike hits all enemies in a 2M 180° arc. All enemies must roll strength against the user. Upon failure they are thrown back one meter per difference in strength roll.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5,"ap":8,"area":true}}},
       {"kind":"perk","name":"Crumbling Defenses","desc":"Enemies that have had their armor damaged by you receive increased damage as you continue to shatter their defenses.","usage":"Strikes against a target wearing armor the user has previously damaged always deal at least 2 damage."}
      ],
      "3": [
-      {"kind":"ability","name":"Sundering Hammerfall","desc":"Attack with all your strength against a target to shatter them and any armor they were wearing.","usage":"Strike once with 2D20+10. Apply 10 AP to strike. Strength counts twice in the Damage bonus. Damage is dealt to the target and their equipped armor. If their armor breaks, it explodes striking once with D12 damage to all enemies within 5M.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Commanding Impact","desc":"Targeting strike that creates an opening and inspires allies strikes against an enemy.","usage":"Strike once with D20. Apply 8AP to strike. All allies also receive 8AP against the target for the next 2 phases.","type":"Standard","rarity":"Common"}
+      {"kind":"ability","name":"Sundering Hammerfall","desc":"Attack with all your strength against a target to shatter them and any armor they were wearing.","usage":"Strike once with 2D20+10. Apply 10 AP to strike. Strength counts twice in the Damage bonus. Damage is dealt to the target and their equipped armor. If their armor breaks, it explodes striking once with D12 damage to all enemies within 5M.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":10,"ap":10,"area":true},"statTwice":true}},
+      {"kind":"ability","name":"Commanding Impact","desc":"Targeting strike that creates an opening and inspires allies strikes against an enemy.","usage":"Strike once with D20. Apply 8AP to strike. All allies also receive 8AP against the target for the next 2 phases.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":8}}}
      ],
      "4": [
-      {"kind":"ability","name":"Warlord’s Decree","desc":"Swing your hammer with a mighty war cry striking an enemy hard enough to create a shockwave damaging enemies in a massive cone of destruction.","usage":"Strike once with 3D20. Strike ignores all armor. All enemies within 5M are impacted by the strike. An additional 50% of strike damage is dealt against the targets’ armor. Friendly characters are not impacted.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Warlord’s Decree","desc":"Swing your hammer with a mighty war cry striking an enemy hard enough to create a shockwave damaging enemies in a massive cone of destruction.","usage":"Strike once with 3D20. Strike ignores all armor. All enemies within 5M are impacted by the strike. An additional 50% of strike damage is dealt against the targets’ armor. Friendly characters are not impacted.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":0,"ignoreArmor":true,"area":true}}},
       {"kind":"perk","name":"Ear Ringing Power","desc":"Your strikes are backed by such power that they disorient all but the strongest of foes.","usage":"Warhammer attacks from user have a 100% chance to disorient targets under level 6 for 3 phases, 50% chance to disorient targets under level 18 for 2 phases, and 25% chance to disorient targets under level 30 for 2 phases."}
      ]
     },
     "Juggernaut": {
      "1": [
       {"kind":"perk","name":"Unstoppable","desc":"When moving your raw power throws nearly anything back.","usage":"Roll strength against targets movement would cause the user to contact. Upon success they are thrown back one meter per difference in strength roll."},
-      {"kind":"ability","name":"Juggernaut's Blow","desc":"A crushing blow carried by your whole weight.","usage":"Strike once with D20. Apply 8AP to strike. If the target is Average size or smaller, push them back 2M.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Juggernaut's Blow","desc":"A crushing blow carried by your whole weight.","usage":"Strike once with D20. Apply 8AP to strike. If the target is Average size or smaller, push them back 2M.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":8}}}
      ],
      "2": [
-      {"kind":"ability","name":"Battering Ram","desc":"Charge forward crashing through enemies before smashing your target.","usage":"Move up to 10M in a straight line. Strike once with D12. Apply 5AP to strike. Damage is applied to all enemies within line. Additionally strike once with D20+5. Apply 8AP. This strike only targets one enemy at the end of the movement.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Battering Ram","desc":"Charge forward crashing through enemies before smashing your target.","usage":"Move up to 10M in a straight line. Strike once with D12. Apply 5AP to strike. Damage is applied to all enemies within line. Additionally strike once with D20+5. Apply 8AP. This strike only targets one enemy at the end of the movement.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0,"ap":5,"area":true}}},
       {"kind":"perk","name":"Heavy Grip","desc":"Your strength is astounding giving you the capacity to wield a warhammer as a one-handed weapon.","usage":"The user may wield a warhammer one-handed. If wielded two-handed gain +1 Damage bonus."}
      ],
      "3": [
-      {"kind":"ability","name":"World Splitter Leap","desc":"Leap a great distance before slamming your hammer down to split the world beneath you and damage anything unlucky enough to be nearby.","usage":"Leap up to 10M. Strike once with 2D20. Apply 8AP to strike. Damage everything within 5M of impact. Roll strength against all damaged characters. Upon success they are thrown back one meter per difference in strength roll.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"World Splitter Leap","desc":"Leap a great distance before slamming your hammer down to split the world beneath you and damage anything unlucky enough to be nearby.","usage":"Leap up to 10M. Strike once with 2D20. Apply 8AP to strike. Damage everything within 5M of impact. Roll strength against all damaged characters. Upon success they are thrown back one meter per difference in strength roll.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0,"ap":8}}}
      ],
      "4": [
-      {"kind":"ability","name":"Hammer of Kato","desc":"Charge forth with the resilience and unyielding power of Kato. As long as you have footing, move through anything that stands in your way. Finish your charge by smashing down with all of your unyielding power making the stone beneath your target shudder.","usage":"Move up to 3X your standard movement. Strike once with D20 to every enemy that enters your reach (max of once per enemy or target as strikes can target walls to crash through them). Apply 8AP to each strike. Strike once against a single target for 3D20. Apply 10AP to strike. The ground around them cracks and engulfs them. They must succeed a strength check of 18 to escape.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Hammer of Kato","desc":"Charge forth with the resilience and unyielding power of Kato. As long as you have footing, move through anything that stands in your way. Finish your charge by smashing down with all of your unyielding power making the stone beneath your target shudder.","usage":"Move up to 3X your standard movement. Strike once with D20 to every enemy that enters your reach (max of once per enemy or target as strikes can target walls to crash through them). Apply 8AP to each strike. Strike once against a single target for 3D20. Apply 10AP to strike. The ground around them cracks and engulfs them. They must succeed a strength check of 18 to escape.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":8,"area":true}}},
       {"kind":"perk","name":"Juggernaut’s Endurance","desc":"Your base HP is increased based on the tier of warhammer you use.","usage":"Gain 10 base HP per tier of warhammer used. (For example, a Tier 3 Glacius hammer would increase base HP by 30)"}
      ]
     }
@@ -504,25 +504,25 @@ window.PRIMORDIUM_DATA = {
    "name": "Bow", "group": "Physical", "intro": "The bow is a versatile ranged weapon used by Marksman and Rangers. It is extremely good at high power critical damage at range as well as rapid fire to control the battlefield.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Bow Attack","desc":"Basic bow attack consisting of one strike with decent range.","usage":"Strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow.","type":"Standard","rarity":"Basic"},
+     {"kind":"ability","name":"Basic Bow Attack","desc":"Basic bow attack consisting of one strike with decent range.","usage":"Strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Base Bow Accuracy","desc":"This is the base accuracy of your bow strikes. This perk improves at different tiers increasing accuracy and overriding the previous perk of the same name.","usage":"When making a bow strike roll 1D10 for accuracy. User has 50% accuracy at 10M. Accuracy decreases by 10% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ],
     "1": [
-     {"kind":"ability","name":"Double Shot","desc":"Quickly fire two arrows from your bow in rapid succession.","usage":"Strike twice with D10. Strikes are ranged with base accuracy. Expends 2 arrows.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Double Shot","desc":"Quickly fire two arrows from your bow in rapid succession.","usage":"Strike twice with D10. Strikes are ranged with base accuracy. Expends 2 arrows.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Base Bow Accuracy","desc":"This is the base accuracy of your bow strikes.","usage":"When making a bow strike roll 1D10 for accuracy. User has 60% accuracy at 10M. Accuracy decreases by 10% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ],
     "2": [
-     {"kind":"ability","name":"Mark Target","desc":"Fire an arrow marking a target for allies.","usage":"Strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow. Upon damaging the target, all allies gain +2 temporary Damage bonus against the marked target on their next attack against them within 3 phases.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Targeted Shot","desc":"Fire an arrow with expert precision to critical hit.","usage":"Strike once with D10. Strike is ranged with base accuracy. Strike critically hits for double damage. (Can still critical hit with accuracy) Expends 1 arrow.","type":"Standard","rarity":"Uncommon"}
+     {"kind":"ability","name":"Mark Target","desc":"Fire an arrow marking a target for allies.","usage":"Strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow. Upon damaging the target, all allies gain +2 temporary Damage bonus against the marked target on their next attack against them within 3 phases.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
+     {"kind":"ability","name":"Targeted Shot","desc":"Fire an arrow with expert precision to critical hit.","usage":"Strike once with D10. Strike is ranged with base accuracy. Strike critically hits for double damage. (Can still critical hit with accuracy) Expends 1 arrow.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
     ],
     "3": [
-     {"kind":"ability","name":"Overdraw Shot","desc":"Slightly more powerful shot at the cost of bow condition.","usage":"Strike once with D12. Strike is ranged with base accuracy. D12 is rolled for both damage and accuracy. For accuracy it is treated as if it is a D10 where the rolled number is considered out of 10 for accuracy. Rolls of 10-12 critical hit. Expends 1 arrow. Damages bow condition by 1.","type":"Standard","rarity":"Basic"},
+     {"kind":"ability","name":"Overdraw Shot","desc":"Slightly more powerful shot at the cost of bow condition.","usage":"Strike once with D12. Strike is ranged with base accuracy. D12 is rolled for both damage and accuracy. For accuracy it is treated as if it is a D10 where the rolled number is considered out of 10 for accuracy. Rolls of 10-12 critical hit. Expends 1 arrow. Damages bow condition by 1.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Base Bow Accuracy","desc":"This is the base accuracy of your bow strikes.","usage":"When making a bow strike roll 1D10 for accuracy. User has 70% accuracy at 10M. Accuracy decreases by 10% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."},
      {"kind":"perk","name":"Practiced Bow Attack","desc":"A stronger draw on every shot.","usage":"The user's Basic Bow Attack strikes once with D10+D4 instead of D10."}
     ],
     "4": [
-     {"kind":"ability","name":"Piercing Shot","desc":"Fire an arrow that pierces multiple targets.","usage":"Strike once with D10+3. Strike is ranged with base accuracy. Strike pierces up to 3 targets in a straight line dealing damage to each of them. Expends 1 arrow.","type":"Standard","rarity":"Uncommon"},
-     {"kind":"ability","name":"Volley Shot","desc":"Rapidly fire 3 arrows.","usage":"Strike three times with D10. Strikes are ranged with base accuracy. Expends 3 arrows.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Piercing Shot","desc":"Fire an arrow that pierces multiple targets.","usage":"Strike once with D10+3. Strike is ranged with base accuracy. Strike pierces up to 3 targets in a straight line dealing damage to each of them. Expends 1 arrow.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":3,"area":true}}},
+     {"kind":"ability","name":"Volley Shot","desc":"Rapidly fire 3 arrows.","usage":"Strike three times with D10. Strikes are ranged with base accuracy. Expends 3 arrows.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":10,"flat":0}}},
      {"kind":"perk","name":"Base Bow Accuracy","desc":"This is the base accuracy of your bow strikes.","usage":"When making a bow strike roll 1D10 for accuracy. User has 90% accuracy at 10M. Accuracy decreases by 10% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ]
    },
@@ -530,35 +530,35 @@ window.PRIMORDIUM_DATA = {
     "Marksman": {
      "1": [
       {"kind":"perk","name":"Marksman’s Precision","desc":"Staying calm increases your accuracy and damage.","usage":"User may roll accuracy twice and take the higher roll. Critical hits are now achieved on accuracy of 9+."},
-      {"kind":"ability","name":"Marksman's Shot","desc":"A single heavy draw that lands harder than two quick ones.","usage":"Strike once with D20. Strike is ranged with base accuracy. Expends 1 arrow.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Marksman's Shot","desc":"A single heavy draw that lands harder than two quick ones.","usage":"Strike once with D20. Strike is ranged with base accuracy. Expends 1 arrow.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Death Mark","desc":"Mark a target for death guaranteeing your next strike against them will critically hit.","usage":"Strike once with D20. Strike is ranged with base accuracy. The user's next strike on target deals double damage. (Can still critical hit with accuracy) Expends 1 arrow.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Death Mark","desc":"Mark a target for death guaranteeing your next strike against them will critically hit.","usage":"Strike once with D20. Strike is ranged with base accuracy. The user's next strike on target deals double damage. (Can still critical hit with accuracy) Expends 1 arrow.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "3": [
-      {"kind":"ability","name":"Perfect Shot","desc":"Draw your bow and fire a perfect shot to deal extreme ranged damage.","usage":"Strike once with 2D20. Strike is ranged with 100% accuracy and range of up to 50M. Strike is guaranteed to be a critical hit. Expends 1 arrow.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Sniper’s Reward","desc":"Remain still and perfectly precise for a single methodical shot dealing high damage at extreme range.","usage":"User can not move for this phase. Strike once with D20+4. Base accuracy is extended to 50M rather than 10M. If user did not move in the previous phase, instead strike once with 2D20 and guarantee a critical hit. Expends 1 arrow.","type":"Standard","rarity":"Epic"},
+      {"kind":"ability","name":"Perfect Shot","desc":"Draw your bow and fire a perfect shot to deal extreme ranged damage.","usage":"Strike once with 2D20. Strike is ranged with 100% accuracy and range of up to 50M. Strike is guaranteed to be a critical hit. Expends 1 arrow.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0}}},
+      {"kind":"ability","name":"Sniper’s Reward","desc":"Remain still and perfectly precise for a single methodical shot dealing high damage at extreme range.","usage":"User can not move for this phase. Strike once with D20+4. Base accuracy is extended to 50M rather than 10M. If user did not move in the previous phase, instead strike once with 2D20 and guarantee a critical hit. Expends 1 arrow.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":4}}},
       {"kind":"ability","name":"Minor Adjustment","desc":"Breathe deep and see where your shot will land before making a minor adjustment to your aim.","usage":"Upon rolling a strike with a bow, the user may use this ability to reroll. Rerolled damage replaces original damage.","type":"Quick","rarity":"Rare"}
      ],
      "4": [
-      {"kind":"ability","name":"Dahn Shard Execution","desc":"Your arrow is engulfed in power as it travels piercing the air faster than sight can see to land perfectly and execute (or at least gravely wound) your enemy.","usage":"Strike once with 2D20. Strike is ranged with 100% accuracy and range of up to 100M. Shot is a guaranteed critical hit. Deal 50% more after the Damage bonus and critical damage if the target is under 50% HP. Expends 1 arrow.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Dahn Shard Execution","desc":"Your arrow is engulfed in power as it travels piercing the air faster than sight can see to land perfectly and execute (or at least gravely wound) your enemy.","usage":"Strike once with 2D20. Strike is ranged with 100% accuracy and range of up to 100M. Shot is a guaranteed critical hit. Deal 50% more after the Damage bonus and critical damage if the target is under 50% HP. Expends 1 arrow.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Sniper’s Critical","desc":"Your critical hits do even more damage.","usage":"Critical hit bow damage increased from 100% to 150% damage bonus."}
      ]
     },
     "Ranger": {
      "1": [
       {"kind":"perk","name":"Thrill of the Hunt","desc":"Landing a bow shot invigorates you causing you to speed up.","usage":"After dealing damage with a bow shot, the user gains +5 speed until their next phase."},
-      {"kind":"ability","name":"Ranger's Volley","desc":"Two quick arrows for two targets.","usage":"Strike twice with D10. Strikes are ranged with base accuracy and may target different enemies. Expends 2 arrows.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Ranger's Volley","desc":"Two quick arrows for two targets.","usage":"Strike twice with D10. Strikes are ranged with base accuracy and may target different enemies. Expends 2 arrows.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Ranger Barrage","desc":"Fire with unrivaled speed loosing 4 arrows in rapid succession.","usage":"Strike four times with D10. Strikes are ranged with base accuracy. Expends 4 arrows.","type":"Standard","rarity":"Rare"},
-      {"kind":"perk","name":"Reflexive Shot","desc":"When an enemy moves into range you can fire a single shot at them.","usage":"When an enemy moves within 10M range from the user they may strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow."}
+      {"kind":"ability","name":"Ranger Barrage","desc":"Fire with unrivaled speed loosing 4 arrows in rapid succession.","usage":"Strike four times with D10. Strikes are ranged with base accuracy. Expends 4 arrows.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":10,"flat":0}}},
+      {"kind":"perk","name":"Reflexive Shot","desc":"When an enemy moves into range you can fire a single shot at them.","usage":"When an enemy moves within 10M range from the user they may strike once with D10. Strike is ranged with base accuracy. Expends 1 arrow.","rules":{"bonus":true}}
      ],
      "3": [
-      {"kind":"ability","name":"Arrow Storm","desc":"Fire three arrows that magically split into a barrage of shrapnel raining down on an area.","usage":"Strike three times with D10. Damages all targets in a 3M radius from a point within 20M of the user. User must have a clear line of sight on the target area. Expends 3 arrows.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Arrow Storm","desc":"Fire three arrows that magically split into a barrage of shrapnel raining down on an area.","usage":"Strike three times with D10. Damages all targets in a 3M radius from a point within 20M of the user. User must have a clear line of sight on the target area. Expends 3 arrows.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":10,"flat":0,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Venarian’s Arrow","desc":"Venarian, Nahn of the Hunt, blesses your arrow to strike multiple targets in a row.","usage":"Strike ten times with D10. Strike has a 20M range per strike and perfect accuracy. Arrow travels from target to target. 10% chance for each strike to critical hit. May strike a target multiple times. Expends 1 arrow.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Venarian’s Arrow","desc":"Venarian, Nahn of the Hunt, blesses your arrow to strike multiple targets in a row.","usage":"Strike ten times with D10. Strike has a 20M range per strike and perfect accuracy. Arrow travels from target to target. 10% chance for each strike to critical hit. May strike a target multiple times. Expends 1 arrow.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":10,"dice":1,"sides":10,"flat":0}}},
       {"kind":"perk","name":"Splitting Arrow","desc":"A phantom copy of your arrow deals damage to an additional target.","usage":"Deal 50% damage to an additional target within 5M of initial target of fired arrow. Does not expend an additional arrow. (applies to each strike of Venarian’s Arrow)"}
      ]
     }
@@ -568,16 +568,16 @@ window.PRIMORDIUM_DATA = {
    "name": "Crossbow", "group": "Physical", "intro": "The Crossbow is a heavy ranged weapon used by Machinists and Artillerists. Crossbows are slow firing but deal high damage and are capable of piercing armor and disorienting targets.",
    "base": {
     "0": [
-     {"kind":"ability","name":"Basic Crossbow Attack","desc":"Basic crossbow attack consisting of one strike with decent range.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Expends 1 bolt.","type":"Standard","rarity":"Basic"},
+     {"kind":"ability","name":"Basic Crossbow Attack","desc":"Basic crossbow attack consisting of one strike with decent range.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Expends 1 bolt.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"ability","name":"Reload Crossbow","desc":"Crossbows need to be reloaded between shots.","usage":"Reload a Crossbow with one bolt.","type":"Standard","rarity":"Basic"},
      {"kind":"perk","name":"Base Crossbow Accuracy","desc":"This is the base accuracy of your crossbow strikes. This perk improves at different tiers increasing accuracy and overriding the previous perk of the same name.","usage":"When making a crossbow strike roll 1D10 for accuracy. User has 70% accuracy at 10M. Accuracy decreases by 20% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ],
     "1": [
-     {"kind":"ability","name":"Rapid Reload","desc":"Fire and reload rapidly.","usage":"Strike once with D20. Strike is ranged with base accuracy. Expends 1 bolt. Additionally, reload the crossbow. (reload can happen before or after strike but crossbow must be loaded before strike)","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Rapid Reload","desc":"Fire and reload rapidly.","usage":"Strike once with D20. Strike is ranged with base accuracy. Expends 1 bolt. Additionally, reload the crossbow. (reload can happen before or after strike but crossbow must be loaded before strike)","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"perk","name":"Base Crossbow Accuracy","desc":"This is the base accuracy of your crossbow strikes.","usage":"When making a crossbow strike roll 1D10 for accuracy. User has 80% accuracy at 10M. Accuracy decreases by 20% per additional 5M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ],
     "2": [
-     {"kind":"ability","name":"Crack Armor","desc":"Fire a bolt marking a target for allies.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Upon dealing damage mark target. Friendly characters gain 3AP for 3 phases against marked target. Expends 1 bolt.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Crack Armor","desc":"Fire a bolt marking a target for allies.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Upon dealing damage mark target. Friendly characters gain 3AP for 3 phases against marked target. Expends 1 bolt.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":3}}},
      {"kind":"perk","name":"Armor Piercing Bolts","desc":"Bolts fired from the crossbow impact hard enough to pierce armor.","usage":"All crossbow strikes gain 3AP."}
     ],
     "3": [
@@ -586,8 +586,8 @@ window.PRIMORDIUM_DATA = {
      {"kind":"perk","name":"Practiced Crossbow Attack","desc":"A cleaner, harder release.","usage":"The user's Basic Crossbow Attack strikes once with D20+D4 instead of D20."}
     ],
     "4": [
-     {"kind":"ability","name":"Kinetic Bolt","desc":"Fire a heavy shot that disorients targets.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Upon dealing damage, the impacted target is disoriented for 2 phases. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Rare"},
-     {"kind":"ability","name":"Double Shot","desc":"Fire, Reload, Fire.","usage":"Reload and strike once with D20, then reload and strike once with D20. Strikes are ranged with base accuracy. The crossbow ends in the same loaded or unloaded state it started in. Expends 2 bolts.","type":"Standard","rarity":"Epic"},
+     {"kind":"ability","name":"Kinetic Bolt","desc":"Fire a heavy shot that disorients targets.","usage":"Requires loaded crossbow. Strike once with D20. Strike is ranged with base accuracy. Upon dealing damage, the impacted target is disoriented for 2 phases. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
+     {"kind":"ability","name":"Double Shot","desc":"Fire, Reload, Fire.","usage":"Reload and strike once with D20, then reload and strike once with D20. Strikes are ranged with base accuracy. The crossbow ends in the same loaded or unloaded state it started in. Expends 2 bolts.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"perk","name":"Base Crossbow Accuracy","desc":"This is the base accuracy of your crossbow strikes.","usage":"When making a crossbow strike roll 1D10 for accuracy. User has 90% accuracy at 10M. Accuracy decreases by 10% per additional 10M. Natural rolls of 10 on accuracy are critical hits dealing double damage."}
     ]
    },
@@ -595,32 +595,32 @@ window.PRIMORDIUM_DATA = {
     "Machinist": {
      "1": [
       {"kind":"perk","name":"Modular Bolts","desc":"While out of combat you may augment bolts in three different ways to improve their versatility.","usage":"Three types of bolts, Piercing, Impact, and Tethered. Piercing Bolts deal damage to up to one additional target in a straight line from the initial shot as long as damage was dealt to the previous target. Impact Bolts gain +5 armor penetration. Tethered Bolts require a length of rope attached to the crossbow and the bolt; on a hit, the rope anchors whatever was struck to the user, letting the user pull, climb, or hold it (a Strength contest breaks free)."},
-      {"kind":"ability","name":"Machinist's Bolt","desc":"A fast, efficient shot from a tuned crossbow.","usage":"Strike once with D20. Strike is ranged with base accuracy. Reload after firing. Expends 1 bolt.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Machinist's Bolt","desc":"A fast, efficient shot from a tuned crossbow.","usage":"Strike once with D20. Strike is ranged with base accuracy. Reload after firing. Expends 1 bolt.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Overcranked Shot","desc":"Overcrank your crossbow firing a powerful bolt but damaging your crossbow.","usage":"Strike once with 3D20. Crossbow takes 1D4 damage to condition. Strike is ranged with base accuracy. Expends 1 bolt.","type":"Standard","rarity":"Uncommon"},
+      {"kind":"ability","name":"Overcranked Shot","desc":"Overcrank your crossbow firing a powerful bolt but damaging your crossbow.","usage":"Strike once with 3D20. Crossbow takes 1D4 damage to condition. Strike is ranged with base accuracy. Expends 1 bolt.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Augmented Crossbow","desc":"Improve your crossbow to be more powerful.","usage":"Your crossbows gain +2 to their tier while you are using them."}
      ],
      "3": [
-      {"kind":"ability","name":"Breaching Bolt","desc":"Prepare a special bolt loaded with power to punch straight through armor and cover to take down your target.","usage":"Strike once with 3D20. Strike is ranged for 25M and punches through any material at or below the tier of the crossbow bolt used. 90% accurate per target. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Speed Loader Rapid Fire","desc":"Use a prepared 3 bolt speed loader to rapid fire at targets.","usage":"Strike three times with D12. Strike is ranged with base accuracy. Expends 3 bolts. Bolts must be pre-prepared into speed loaders in groups of 3.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Breaching Bolt","desc":"Prepare a special bolt loaded with power to punch straight through armor and cover to take down your target.","usage":"Strike once with 3D20. Strike is ranged for 25M and punches through any material at or below the tier of the crossbow bolt used. 90% accurate per target. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":0}}},
+      {"kind":"ability","name":"Speed Loader Rapid Fire","desc":"Use a prepared 3 bolt speed loader to rapid fire at targets.","usage":"Strike three times with D12. Strike is ranged with base accuracy. Expends 3 bolts. Bolts must be pre-prepared into speed loaders in groups of 3.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":12,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Railshot","desc":"Fire a bolt powered by a magical rail system launching a nearly unstoppable bolt.","usage":"Strike once with 3D20. Strike fires 50M in a straight line and can not be stopped by less than 20M of stone. The first target hit is also impacted by a shockwave dealing an additional 1D20. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Railshot","desc":"Fire a bolt powered by a magical rail system launching a nearly unstoppable bolt.","usage":"Strike once with 3D20. Strike fires 50M in a straight line and can not be stopped by less than 20M of stone. The first target hit is also impacted by a shockwave dealing an additional 1D20. Expends 1 bolt. Crossbow is reloaded after the strike.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":0}}},
       {"kind":"ability","name":"Mechanical Savant","desc":"Tinker with your crossbow between shots.","usage":"Decrease the rarity of one chosen machinist ability by one tier until it is next use. Does not stack.","type":"Quick","rarity":"Rare"}
      ]
     },
     "Heavy Infantry": {
      "1": [
       {"kind":"perk","name":"Heavy Weapon Expert","desc":"Your consistent use of the crossbow has ensured you understand its limits perfectly allowing shots to be reloaded under greater tension.","usage":"User adds 50% of their Strength, rounded down, to their crossbow Damage bonus. For example, if a user has 2 agility, 4 strength, and a tier 2 crossbow their Damage bonus would go from 4 to 6 (before path tiers)."},
-      {"kind":"ability","name":"Heavy Bolt","desc":"A heavy, steady shot from a braced stance.","usage":"Strike once with D20. Strike is ranged with base accuracy. Reload after firing. While braced, the strike gains 2AP. Expends 1 bolt.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Heavy Bolt","desc":"A heavy, steady shot from a braced stance.","usage":"Strike once with D20. Strike is ranged with base accuracy. Reload after firing. While braced, the strike gains 2AP. Expends 1 bolt.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"ap":2}}}
      ],
      "2": [
       {"kind":"ability","name":"Heavy Brace","desc":"Trained form allows you to reload and fire the crossbow faster at the cost of movement speed.","usage":"User is able to reload after each basic crossbow shot. User’s speed and agility rolls are reduced by 50% while braced. Heavy Brace can be ended at any time during the user's turn.","type":"Standard","rarity":"Uncommon"},
       {"kind":"perk","name":"Armored Artillery","desc":"As a heavy infantry you can take hits as hard as you can give. Power flows through your honed armor further powering each shot you make.","usage":"User gains 50% of their armor tier as part of their crossbow Damage bonus. For example having tier 4 armor would increase the user’s crossbow Damage bonus by 2."}
      ],
      "3": [
-      {"kind":"ability","name":"Fortified Siege Engine","desc":"Brace and fire a bolt with enough force to tear through an entire line of enemies.","usage":"User must be braced. Strike once with D20+5 to every enemy in a 20M straight line. Crossbow is reloaded after the strike. Expends 1 bolt.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Fortified Siege Engine","desc":"Brace and fire a bolt with enough force to tear through an entire line of enemies.","usage":"User must be braced. Strike once with D20+5 to every enemy in a 20M straight line. Crossbow is reloaded after the strike. Expends 1 bolt.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":5,"area":true}}}
      ],
      "4": [
       {"kind":"ability","name":"Unyielding Siege","desc":"Stand Firm and unyielding firing for maximum damage over and over.","usage":"Every strike with the crossbow for the next 4 phases can be rolled twice and the greater number used. Accuracy must still be rolled. Until Unyielding Siege ends, the user can not be reduced below 1 HP or prevented from using an ability each phase.","type":"Quick","rarity":"Mythic"},
@@ -640,7 +640,7 @@ window.PRIMORDIUM_DATA = {
     ],
     "2": [
      {"kind":"ability","name":"Arrow Deflection","desc":"Quickly block a ranged attack.","usage":"Block 1D20 from a single ranged attack. Fails on rolls of 1.","type":"Defensive","rarity":"Uncommon"},
-     {"kind":"ability","name":"Shield Bash","desc":"Bash forward with your shield as an enemy attacks.","usage":"Make a strength roll against the target’s strength. On a win, prevent their attack and strike once with D10. On a failure, strike once with D10.","type":"Defensive","rarity":"Rare"}
+     {"kind":"ability","name":"Shield Bash","desc":"Bash forward with your shield as an enemy attacks.","usage":"Make a strength roll against the target’s strength. On a win, prevent their attack and strike once with D10. On a failure, strike once with D10.","type":"Defensive","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
     ],
     "3": [
      {"kind":"ability","name":"Brace","desc":"Brace yourself in a defensive stance with your shield.","usage":"Increase armor rating by equivalent armor rating of shield for one phase.","type":"Defensive","rarity":"Common"},
@@ -670,18 +670,18 @@ window.PRIMORDIUM_DATA = {
     },
     "Shieldbreaker": {
      "1": [
-      {"kind":"ability","name":"Shield Strike","desc":"Use the edge and weight of your shield as a weapon.","usage":"Strike once with D8. If the strike deals damage, push the target back 1M.","type":"Standard","rarity":"Basic"},
+      {"kind":"ability","name":"Shield Strike","desc":"Use the edge and weight of your shield as a weapon.","usage":"Strike once with D8. If the strike deals damage, push the target back 1M.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":8,"flat":0}}},
       {"kind":"perk","name":"Weighted Rim","desc":"A heavier shield hits harder.","usage":"Shield strikes add the shield's tier to the Damage bonus, as a weapon would."}
      ],
      "2": [
-      {"kind":"ability","name":"Shield Charge","desc":"Lower your shield and drive into the enemy.","usage":"Charge a target. Strike once with D10, then roll a Strength contest against the target. If the user wins, push the target back 1M per point of difference.","type":"Standard","rarity":"Uncommon"},
-      {"kind":"perk","name":"Riposte","desc":"Every blocked blow leaves an opening.","usage":"Once per phase, after a successful block, the user may strike the attacker once with D6 using their shield."}
+      {"kind":"ability","name":"Shield Charge","desc":"Lower your shield and drive into the enemy.","usage":"Charge a target. Strike once with D10, then roll a Strength contest against the target. If the user wins, push the target back 1M per point of difference.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
+      {"kind":"perk","name":"Riposte","desc":"Every blocked blow leaves an opening.","usage":"Once per phase, after a successful block, the user may strike the attacker once with D6 using their shield.","rules":{"bonus":true}}
      ],
      "3": [
-      {"kind":"ability","name":"Crushing Bash","desc":"Two heavy shield blows that leave the target reeling.","usage":"Strike twice with D10. If either strike deals damage, the target is disoriented for 1 phase.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Crushing Bash","desc":"Two heavy shield blows that leave the target reeling.","usage":"Strike twice with D10. If either strike deals damage, the target is disoriented for 1 phase.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Breaker's Fury","desc":"A relentless storm of shield blows that drives everything back.","usage":"Strike four times with D12. Each strike that deals damage pushes its target back 1M. Targets struck are disoriented for 2 phases.","type":"Standard","rarity":"Mythic"}
+      {"kind":"ability","name":"Breaker's Fury","desc":"A relentless storm of shield blows that drives everything back.","usage":"Strike four times with D12. Each strike that deals damage pushes its target back 1M. Targets struck are disoriented for 2 phases.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":12,"flat":0}}}
      ]
     }
    }
@@ -691,21 +691,21 @@ window.PRIMORDIUM_DATA = {
    "base": {
     "0": [],
     "1": [
-     {"kind":"ability","name":"Flames","desc":"Stream of flames from caster damaging the first target hit.","usage":"Strike three times with D4. 5M range. Attacks dealing 10 or more damage apply 1 flame stack.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"Firebolt","desc":"Small fiery missile.","usage":"Strike once with D12. 10M range. Attacks dealing 6 or more damage apply 1 flame stack.","type":"Standard","rarity":"Uncommon"}
+     {"kind":"ability","name":"Flames","desc":"Stream of flames from caster damaging the first target hit.","usage":"Strike three times with D4. 5M range. Attacks dealing 10 or more damage apply 1 flame stack.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}},
+     {"kind":"ability","name":"Firebolt","desc":"Small fiery missile.","usage":"Strike once with D12. 10M range. Attacks dealing 6 or more damage apply 1 flame stack.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
     ],
     "2": [
-     {"kind":"ability","name":"Flaming Presence","desc":"Channel flame causing entities in melee range to take fire damage.","usage":"For 2 phases deal one strike with D6 to any enemy within melee range (1M). Attacks dealing 6 or more damage apply 1 flame stack.","type":"Standard","rarity":"Uncommon"},
-     {"kind":"ability","name":"Fireball","desc":"Launch an unstable ball of flame that detonates into a fiery explosion.","usage":"Launch fireball in a straight line up to 10M. When it makes contact with a barrier it detonates. Strike once with D10 affecting all entities within 2M AOE. Entities that take 10 or more damage receive 1 flame stack.","type":"Standard","rarity":"Rare"}
+     {"kind":"ability","name":"Flaming Presence","desc":"Channel flame causing entities in melee range to take fire damage.","usage":"For 2 phases deal one strike with D6 to any enemy within melee range (1M). Attacks dealing 6 or more damage apply 1 flame stack.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true}},
+     {"kind":"ability","name":"Fireball","desc":"Launch an unstable ball of flame that detonates into a fiery explosion.","usage":"Launch fireball in a straight line up to 10M. When it makes contact with a barrier it detonates. Strike once with D10 affecting all entities within 2M AOE. Entities that take 10 or more damage receive 1 flame stack.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}}
     ],
     "3": [
-     {"kind":"ability","name":"Scorching Blast","desc":"Powerful blast of flames.","usage":"Strike once with 2D8. 10M range. Attacks dealing 10 or more apply 1 flame stack. Attacks dealing 16 or more apply 2 flame stacks.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Scorching Blast","desc":"Powerful blast of flames.","usage":"Strike once with 2D8. 10M range. Attacks dealing 10 or more apply 1 flame stack. Attacks dealing 16 or more apply 2 flame stacks.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":8,"flat":0}}},
      {"kind":"perk","name":"Practiced Flames","desc":"Your flames burn longer and wider.","usage":"The user's Flames strikes four times with D4 instead of three."}
     ],
     "4": [
-     {"kind":"ability","name":"Wall of Fire","desc":"Create a wall of flames that burns enemies and blocks visibility.","usage":"Create a 1M wide 6M long 2M tall wall of fire either in a straight line in front of you or a horizontal line 2M in front of you. Entities within the zone take one strike of D10 fire damage and get 1 flame stack if damage exceeds 6.","type":"Standard","rarity":"Epic"},
+     {"kind":"ability","name":"Wall of Fire","desc":"Create a wall of flames that burns enemies and blocks visibility.","usage":"Create a 1M wide 6M long 2M tall wall of fire either in a straight line in front of you or a horizontal line 2M in front of you. Entities within the zone take one strike of D10 fire damage and get 1 flame stack if damage exceeds 6.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
      {"kind":"ability","name":"Ember","desc":"Mark a target with an ember that will burst into a large flame upon being struck by another flame spell.","usage":"Mark a target within 10M for 2 phases with an ember. If another flame spell deals damage to the target while marked, apply D4 flame stacks.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Incinerate","desc":"Superheated fire missile that burns hot and fast dealing high damage upfront rather than over time.","usage":"Strike once with D20. 10M range. Rolls of 14-18 are increased by 50%. Rolls of 19-20 are increased by 100%.","type":"Standard","rarity":"Epic"},
+     {"kind":"ability","name":"Incinerate","desc":"Superheated fire missile that burns hot and fast dealing high damage upfront rather than over time.","usage":"Strike once with D20. 10M range. Rolls of 14-18 are increased by 50%. Rolls of 19-20 are increased by 100%.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"perk","name":"Master of Fire","desc":"Flame marks your soul providing protection from its all-engulfing power.","usage":"Gain fire resistance reducing damage from heat and fire by 50%."}
     ]
    },
@@ -713,35 +713,35 @@ window.PRIMORDIUM_DATA = {
     "Anarchist": {
      "1": [
       {"kind":"perk","name":"Heating Up","desc":"Compounding flame stacks begin to heat through armor providing armor penetration.","usage":"Gain 1AP with fire spells per flame stack currently applied to a target."},
-      {"kind":"ability","name":"Unyielding Flames","desc":"Powerful continuous flames that set enemies alight.","usage":"Strike three times with D6. 5M range. Apply 1 flame stack per 8 damage dealt.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Unyielding Flames","desc":"Powerful continuous flames that set enemies alight.","usage":"Strike three times with D6. 5M range. Apply 1 flame stack per 8 damage dealt.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Molten Spray","desc":"Spray flaming molten liquid that sticks to what it contacts burning it over time.","usage":"Strike once with D20 to all entities in a 5M 60 degree arch in targeted direction. Attacks dealing damage apply 1 flame stack per phase for 3 phases.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Molten Spray","desc":"Spray flaming molten liquid that sticks to what it contacts burning it over time.","usage":"Strike once with D20 to all entities in a 5M 60 degree arch in targeted direction. Attacks dealing damage apply 1 flame stack per phase for 3 phases.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"area":true}}}
      ],
      "3": [
-      {"kind":"ability","name":"Dragon Fire","desc":"Produce a stream of powerful flames burning everything in its path.","usage":"Strike six times with D6. Strikes hit all entities within a 5M 60 degree arch in targeted direction. Apply 1 flame stack per 6 damage dealt.","type":"Standard","rarity":"Legendary"},
+      {"kind":"ability","name":"Dragon Fire","desc":"Produce a stream of powerful flames burning everything in its path.","usage":"Strike six times with D6. Strikes hit all entities within a 5M 60 degree arch in targeted direction. Apply 1 flame stack per 6 damage dealt.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":6,"dice":1,"sides":6,"flat":0,"area":true}}},
       {"kind":"ability","name":"Feed the Fire","desc":"Focus your flames that are currently applied to a target making them burn longer and harder.","usage":"Increase flame stacks on target by 25% rounded up and reset their recovery so they require a roll of 4 to recover this phase.","type":"Standard","rarity":"Rare"},
-      {"kind":"ability","name":"Shattered Flame","desc":"Launch a massive flaming ball that explodes at will spraying flames over everything in a massive area.","usage":"Launch a massive fireball in a 20M straight line that detonates on contact or when the caster wills it to detonate. Strike once with 3D10 affecting all entities within 6M AOE of detonation. Applies 1 flame stack per 10 damage dealt to any affected entity.","type":"Standard","rarity":"Legendary"}
+      {"kind":"ability","name":"Shattered Flame","desc":"Launch a massive flaming ball that explodes at will spraying flames over everything in a massive area.","usage":"Launch a massive fireball in a 20M straight line that detonates on contact or when the caster wills it to detonate. Strike once with 3D10 affecting all entities within 6M AOE of detonation. Applies 1 flame stack per 10 damage dealt to any affected entity.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":10,"flat":0,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"All Consuming Flame","desc":"Pull power from every flame creating a well of immense heat and power that explodes out from you decimating everything in front of you in a wave of unrelenting white hot flame.","usage":"Strike once in 10M 90 degree arch with D20 plus 1D6 per flame stack within 20M of the user. If an affected entity already has flame stacks, increase them by 50% rounded up (minimum of two), if not apply 2 flame stacks.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"All Consuming Flame","desc":"Pull power from every flame creating a well of immense heat and power that explodes out from you decimating everything in front of you in a wave of unrelenting white hot flame.","usage":"Strike once in 10M 90 degree arch with D20 plus 1D6 per flame stack within 20M of the user. If an affected entity already has flame stacks, increase them by 50% rounded up (minimum of two), if not apply 2 flame stacks.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0,"area":true}}},
       {"kind":"perk","name":"Wildfire","desc":"Your flames burn so hot they spread from enemy to enemy.","usage":"Any entity that has 4 flame stacks from the user has a 50% chance to apply 1 flame stack to entities within 5M. This is targeted, the user is guiding the fire and can prevent it from spreading to friendly entities."}
      ]
     },
     "Incineration Mage": {
      "1": [
       {"kind":"perk","name":"Cauterize","desc":"Your flames burn so hot, there is nothing left to heal.","usage":"After the user damages an entity with a flame spell (not a flame stack) any healing they receive is reduced by 50% for 3 phases."},
-      {"kind":"ability","name":"Searing Bolt","desc":"A focused bolt of white hot flame.","usage":"Strike once with D12+D6. 15M range. Rolls of 14 or more deal 50% more damage.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Searing Bolt","desc":"A focused bolt of white hot flame.","usage":"Strike once with D12+D6. 15M range. Rolls of 14 or more deal 50% more damage.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Superheated Firebolt","desc":"Small Super Heated fiery missile.","usage":"Strike once with D20. 10M range. Rolls of 18+ are doubled.","type":"Standard","rarity":"Common"},
+      {"kind":"ability","name":"Superheated Firebolt","desc":"Small Super Heated fiery missile.","usage":"Strike once with D20. 10M range. Rolls of 18+ are doubled.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
       {"kind":"perk","name":"Scorching Executioner","desc":"Your flames char to the core dealing extra damage to weakened enemies.","usage":"Gain a +4 temporary Damage bonus to targets below 30% HP."}
      ],
      "3": [
-      {"kind":"ability","name":"Incinerating Barrage","desc":"Unleash a rapid barrage of superheated fire missiles.","usage":"Strike three times with D20. 15M range. Rolls of 14-18 are increased by 50%. Rolls of 19-20 are increased by 100%.","type":"Standard","rarity":"Legendary"}
+      {"kind":"ability","name":"Incinerating Barrage","desc":"Unleash a rapid barrage of superheated fire missiles.","usage":"Strike three times with D20. 15M range. Rolls of 14-18 are increased by 50%. Rolls of 19-20 are increased by 100%.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":20,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Beam of Incineration","desc":"Project a continual beam of focused incinerating heat as long as you can remain channeling it.","usage":"Strike once with 3D10. 25M range. Rolls of 20-27 are increased by 50%. Rolls of 28+ are increased by 100%. As long as the user is not incapacitated and does not move, they may continue to cast every phase without using another card. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Beam of Incineration","desc":"Project a continual beam of focused incinerating heat as long as you can remain channeling it.","usage":"Strike once with 3D10. 25M range. Rolls of 20-27 are increased by 50%. Rolls of 28+ are increased by 100%. As long as the user is not incapacitated and does not move, they may continue to cast every phase without using another card. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":10,"flat":0},"firstPhaseOnly":true}},
       {"kind":"perk","name":"Kinetic Flames","desc":"Your flames don't just hold heat, they are focused so perfectly that standard resistance is meaningless.","usage":"The user's fire magic ignores 50% of any resistance to flame/heat. This means entities with fire resistance receive no damage reduction and fire immunity still receive 50% damage."}
      ]
     }
@@ -752,22 +752,22 @@ window.PRIMORDIUM_DATA = {
    "base": {
     "0": [],
     "1": [
-     {"kind":"ability","name":"Frost","desc":"Stream of frost from caster damaging the first target hit.","usage":"Strike three times with D4. 5M range. Apply 1 frozen stack to the target if all three strikes are used on a single target.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"Ice Spike","desc":"Small sharpened spike of ice launched at a target.","usage":"Strike once with D10. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Uncommon"}
+     {"kind":"ability","name":"Frost","desc":"Stream of frost from caster damaging the first target hit.","usage":"Strike three times with D4. 5M range. Apply 1 frozen stack to the target if all three strikes are used on a single target.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}},
+     {"kind":"ability","name":"Ice Spike","desc":"Small sharpened spike of ice launched at a target.","usage":"Strike once with D10. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
     ],
     "2": [
      {"kind":"ability","name":"Freezing Mist","desc":"Create a zone of freezing mist slowly freezing anything within it.","usage":"Create a zone with 2.5M radius somewhere you have visibility within 10M for 3 phases. All entities in this zone gain 1 frozen stack per phase.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Ice Bomb","desc":"Launch a dense ball of ice that detonates into a freezing blast.","usage":"Launch an Ice Ball in a straight line up to 10M. Strike once with D10 and 6AP on impact as physical damage. Strike once with D4 in 2M AOE and apply 1 frozen stack to affected entities.","type":"Standard","rarity":"Rare"}
+     {"kind":"ability","name":"Ice Bomb","desc":"Launch a dense ball of ice that detonates into a freezing blast.","usage":"Launch an Ice Ball in a straight line up to 10M. Strike once with D10 and 6AP on impact as physical damage. Strike once with D4 in 2M AOE and apply 1 frozen stack to affected entities.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"ap":6,"area":true}}}
     ],
     "3": [
-     {"kind":"ability","name":"Icy Spear","desc":"Single sharp thin spear of ice able to penetrate enemies.","usage":"Strike once with D12. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to an entity behind the initial target. Deals physical damage.","type":"Standard","rarity":"Uncommon"},
-     {"kind":"ability","name":"Icy Blast","desc":"Project a large blast of cold dealing damage and freezing everything caught in the blast.","usage":"Blast of cold in 90 degree arc extending 5M in front of the user. Strike once with D12 and apply 1 frozen stack to all entities in the blast.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Icy Spear","desc":"Single sharp thin spear of ice able to penetrate enemies.","usage":"Strike once with D12. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to an entity behind the initial target. Deals physical damage.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0}}},
+     {"kind":"ability","name":"Icy Blast","desc":"Project a large blast of cold dealing damage and freezing everything caught in the blast.","usage":"Blast of cold in 90 degree arc extending 5M in front of the user. Strike once with D12 and apply 1 frozen stack to all entities in the blast.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0,"area":true}}},
      {"kind":"perk","name":"Practiced Frost","desc":"Your stream of frost bites deeper.","usage":"The user's Frost strikes four times with D4 instead of three, and applies 1 frozen stack if three or more strikes hit a single target."}
     ],
     "4": [
-     {"kind":"ability","name":"Shard Blast","desc":"Project Ice spikes in all directions around yourself impaling enemies near you.","usage":"Strike once with D12+3 in 2M AOE around the user. Apply 1 frozen stack to all affected entities.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Blizzard","desc":"Project a freezing wind in a massive area freezing and damaging enemies within it.","usage":"Cast a storm of freezing wind and snow in 180 degree arc extending 4M from the user. Strike once with D10 and apply 3 frozen stacks to all entities within the blizzard.","type":"Standard","rarity":"Epic"},
-     {"kind":"ability","name":"Icy Volley","desc":"Volley of three icy spears shredding lightly armored enemies.","usage":"Strike three times with D12. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to an entity behind the initial target. Deals physical damage.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Shard Blast","desc":"Project Ice spikes in all directions around yourself impaling enemies near you.","usage":"Strike once with D12+3 in 2M AOE around the user. Apply 1 frozen stack to all affected entities.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":3,"area":true}}},
+     {"kind":"ability","name":"Blizzard","desc":"Project a freezing wind in a massive area freezing and damaging enemies within it.","usage":"Cast a storm of freezing wind and snow in 180 degree arc extending 4M from the user. Strike once with D10 and apply 3 frozen stacks to all entities within the blizzard.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}},
+     {"kind":"ability","name":"Icy Volley","desc":"Volley of three icy spears shredding lightly armored enemies.","usage":"Strike three times with D12. 10M range. Attacks that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to an entity behind the initial target. Deals physical damage.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":12,"flat":0}}},
      {"kind":"perk","name":"Unbothered","desc":"Frost settles into your soul, leaving you untouched by even the most bitter cold.","usage":"Gain frost resistance reducing frost damage by 50% and gaining immunity to frozen stacks."}
     ]
    },
@@ -775,36 +775,36 @@ window.PRIMORDIUM_DATA = {
     "Cryomancer": {
      "1": [
       {"kind":"perk","name":"Deep Freeze","desc":"Non-magic armor has reduced effectiveness against your frost.","usage":"Spells that utilize frost for damage (not projectile frost spells) only receive 50% reduced damage from armor and frost stacks are determined based on pre-mitigation damage."},
-      {"kind":"ability","name":"Biting Frost","desc":"A biting cold that cuts deep and clings to whatever it strikes.","usage":"Strike twice with D10. 5M range. Apply 1 frozen stack to the target.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Biting Frost","desc":"A biting cold that cuts deep and clings to whatever it strikes.","usage":"Strike twice with D10. 5M range. Apply 1 frozen stack to the target.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":10,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Cold Snap","desc":"Cause Frozen Stacks to shatter on a target causing damage based on how many stacks they have.","usage":"Strike once with D6 per frozen stack applied to a target ignoring all non-magic armor. 10M range. Immediately acts as a recovery for target reducing stacks by 50% but also resetting their recovery roll.","type":"Standard","rarity":"Common"},
+      {"kind":"ability","name":"Cold Snap","desc":"Cause Frozen Stacks to shatter on a target causing damage based on how many stacks they have.","usage":"Strike once with D6 per frozen stack applied to a target ignoring all non-magic armor. 10M range. Immediately acts as a recovery for target reducing stacks by 50% but also resetting their recovery roll.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":6,"flat":0}}},
       {"kind":"perk","name":"Creeping Cold","desc":"You emanate a permanent freezing Aura able to target nearby enemies.","usage":"Apply 1 frozen stack to any entity within 2M of the user."}
      ],
      "3": [
-      {"kind":"ability","name":"Frozen Tornado","desc":"Produce a large spinning vortex of freezing air and shards of ice capable of catching enemies within its gale and dragging them in its destructive path.","usage":"Project a 2M wide tornado in a direction which it will spin for 10M. Strike any entity caught in the tornado 4 times with D6 physical damage and apply 2 frozen stacks. They must roll a strength roll against the user's knowledge roll. If they fail, they are swept up in the tornado to the end of the path and receive 4 additional frozen stacks.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Mass Freeze","desc":"Blast pure frost in a large area increasing frozen stacks and damaging all those caught by the blast.","usage":"Blast of cold in 90 degree arc extending 10M in front of the user. Strike once with 3D6 and increase all frozen stacks on affected entities by 50% rounded up or apply 2 frozen stacks, whichever is higher.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Frozen Tornado","desc":"Produce a large spinning vortex of freezing air and shards of ice capable of catching enemies within its gale and dragging them in its destructive path.","usage":"Project a 2M wide tornado in a direction which it will spin for 10M. Strike any entity caught in the tornado 4 times with D6 physical damage and apply 2 frozen stacks. They must roll a strength roll against the user's knowledge roll. If they fail, they are swept up in the tornado to the end of the path and receive 4 additional frozen stacks.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":6,"flat":0,"area":true}}},
+      {"kind":"ability","name":"Mass Freeze","desc":"Blast pure frost in a large area increasing frozen stacks and damaging all those caught by the blast.","usage":"Blast of cold in 90 degree arc extending 10M in front of the user. Strike once with 3D6 and increase all frozen stacks on affected entities by 50% rounded up or apply 2 frozen stacks, whichever is higher.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":6,"flat":0,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Eternal Winter","desc":"Create a continual massive storm of extreme bone chilling cold that expands and becomes more powerful over time.","usage":"Strike once with 2D10 and apply 1 frozen stack to all entities within 4M of caster in whatever arch around themselves they choose (this means they can cast this just in front of them, all around them, or some in-between arch). As long as the user is not incapacitated and does not move, they may continue to cast every phase with increasing effects without using another card. Each phase increase the number of D10 rolled by 1, applied frozen stacks by 1, and the radius by 2M up to a maximum of 5D10, 4 frozen stacks, and 10M radius at 5 sustained phases. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
-      {"kind":"ability","name":"Freezing Detonation","desc":"Cause Frozen Stacks to shatter on all enemies near you causing damage based on how many stacks they have.","usage":"Strike once with D4 per frozen stack applied to a target ignoring all non-magic armor. Affects all targets you choose within 10M.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Eternal Winter","desc":"Create a continual massive storm of extreme bone chilling cold that expands and becomes more powerful over time.","usage":"Strike once with 2D10 and apply 1 frozen stack to all entities within 4M of caster in whatever arch around themselves they choose (this means they can cast this just in front of them, all around them, or some in-between arch). As long as the user is not incapacitated and does not move, they may continue to cast every phase with increasing effects without using another card. Each phase increase the number of D10 rolled by 1, applied frozen stacks by 1, and the radius by 2M up to a maximum of 5D10, 4 frozen stacks, and 10M radius at 5 sustained phases. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":10,"flat":0,"area":true},"firstPhaseOnly":true}},
+      {"kind":"ability","name":"Freezing Detonation","desc":"Cause Frozen Stacks to shatter on all enemies near you causing damage based on how many stacks they have.","usage":"Strike once with D4 per frozen stack applied to a target ignoring all non-magic armor. Affects all targets you choose within 10M.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":4,"flat":0,"area":true}}},
       {"kind":"perk","name":"Slow Thaw","desc":"Your frost thaws slowly, holding its grip long after it lands.","usage":"When an entity recovers from frozen stacks applied by the user, it removes 1 frozen stack instead of 50%."}
      ]
     },
     "Cryolancer": {
      "1": [
       {"kind":"perk","name":"Hardened Ice","desc":"Your projectile frost spells are hardened making them pierce armor much more effectively.","usage":"User’s projectile frost spells gain 3AP."},
-      {"kind":"ability","name":"Frost Shard","desc":"Twin shards of hardened ice.","usage":"Strike twice with D8. 10M range. Strikes that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Frost Shard","desc":"Twin shards of hardened ice.","usage":"Strike twice with D8. 10M range. Strikes that would deal 8 or more damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":8,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Shatter Lance","desc":"Ice spear that penetrates enemies and shrapnels those behind the initial target.","usage":"Strike once with 3D6 and 4AP. 10M range. Attacks that would deal 12 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to any entity in 90 degree 3M arch behind the initial target. Deals physical damage.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Shatter Lance","desc":"Ice spear that penetrates enemies and shrapnels those behind the initial target.","usage":"Strike once with 3D6 and 4AP. 10M range. Attacks that would deal 12 or more damage after the Damage bonus and reductions deal 50% more damage and pierce the target dealing 50% damage to any entity in 90 degree 3M arch behind the initial target. Deals physical damage.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":6,"flat":0,"ap":4,"area":true}}},
       {"kind":"perk","name":"Piercing Cold","desc":"Your critical hits freeze as well as pierce slowing enemies.","usage":"Any critically hitting projectile frost ability (marked critical from dealing damage over the marked threshold) also applies 1 frozen stack. (note only one frost stack can be applied per target per attack.)"}
      ],
      "3": [
-      {"kind":"ability","name":"Shard Storm","desc":"Create a rain of ice shards covering an area and dealing damage to anyone caught in the icy downpour.","usage":"Strike 6 times with D6 to all entities within a 2.5M AOE of a selected area you can see or sense within 15M. Strikes that would deal 6+ damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Epic"}
+      {"kind":"ability","name":"Shard Storm","desc":"Create a rain of ice shards covering an area and dealing damage to anyone caught in the icy downpour.","usage":"Strike 6 times with D6 to all entities within a 2.5M AOE of a selected area you can see or sense within 15M. Strikes that would deal 6+ damage after the Damage bonus and reductions deal 50% more damage. Deals physical damage.","type":"Standard","rarity":"Epic","rules":{"bonus":true,"attack":{"strikes":6,"dice":1,"sides":6,"flat":0,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Glacial Spear","desc":"Create a single massive projectile of ice 2M long and 1M wide sharpened to a perfect point then launch it at a target smashing through whatever and whoever is in its path.","usage":"Form the projectile in a space it will fit within 10M of the user at 2M long and 1M wide. Then launch it in a straight 10M line in any direction. Strike once with 3D20 and 10AP against the first target impacted. They roll strength against 1D20 plus the user's Knowledge. If they lose they are pinned and fly backwards the full distance of the line before the projectile detonates. On detonation strike once with D20 and apply 1 frozen stack in AOE of 3M. Deals physical damage.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Glacial Spear","desc":"Create a single massive projectile of ice 2M long and 1M wide sharpened to a perfect point then launch it at a target smashing through whatever and whoever is in its path.","usage":"Form the projectile in a space it will fit within 10M of the user at 2M long and 1M wide. Then launch it in a straight 10M line in any direction. Strike once with 3D20 and 10AP against the first target impacted. They roll strength against 1D20 plus the user's Knowledge. If they lose they are pinned and fly backwards the full distance of the line before the projectile detonates. On detonation strike once with D20 and apply 1 frozen stack in AOE of 3M. Deals physical damage.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":20,"flat":0,"ap":10,"area":true}}},
       {"kind":"ability","name":"Frozen Weapon","desc":"Your mastery of frozen constructs allows you to create permafrost weapons.","usage":"Users can create and maintain up to 4 permafrost weapons with a +3 temporary Damage bonus. Wielders without frost resistance have a 50% chance to gain one frozen stack per phase while wielding permafrost weapons. Users must be within 50M of permafrost weapons or they dissipate.","type":"Standard","rarity":"Common"}
      ]
     }
@@ -815,23 +815,23 @@ window.PRIMORDIUM_DATA = {
    "base": {
     "0": [],
     "1": [
-     {"kind":"ability","name":"Spark","desc":"Spray of electricity from the caster.","usage":"Strike three times with D4 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Basic"},
-     {"kind":"ability","name":"Shock Bolt","desc":"Small far reaching bolt of electricity shocking enemies and potentially discharging the static built up on them.","usage":"Strike once with D10 ignoring metal armor. 15M range. Attacks on targets with static stacks discharge a stack for 1D6 ignoring metal armor.","type":"Standard","rarity":"Uncommon"},
+     {"kind":"ability","name":"Spark","desc":"Spray of electricity from the caster.","usage":"Strike three times with D4 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":4,"flat":0}}},
+     {"kind":"ability","name":"Shock Bolt","desc":"Small far reaching bolt of electricity shocking enemies and potentially discharging the static built up on them.","usage":"Strike once with D10 ignoring metal armor. 15M range. Attacks on targets with static stacks discharge a stack for 1D6 ignoring metal armor.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
      {"kind":"ability","name":"Charge Spell","desc":"Discharge some overcharge for a bonus in damage.","usage":"Expend overcharge stacks (minimum of 1) for +1D4 damage per expended stack on the next shock spell the user casts this phase.","type":"Quick","rarity":"Basic"},
      {"kind":"perk","name":"Overcharge","desc":"Casting any shock spell produces a building power on the user which can be expended for different effects.","usage":"Gain one overcharge stack anytime a shock spell is cast by the user. Future abilities and perks utilize these stacks in varying ways."}
     ],
     "2": [
-     {"kind":"ability","name":"Chain Lightning","desc":"Cast a thin bolt of electricity that jumps from target to target.","usage":"Strike once with D10 ignoring metal armor. 10M range. The bolt jumps to another target after the first, with the number rolled reduced by 2 each time, until it is zero or less. It can not hit the same target twice. The Damage bonus is shared among the targets, like an area attack. Attacks on targets with static stacks discharge a stack for 1D6 ignoring metal armor.","type":"Standard","rarity":"Rare"},
-     {"kind":"ability","name":"Static Bolt","desc":"Produce a small bolt that travels across the ground to a target building up their static stacks rather than directly damaging them.","usage":"Strike once with D4 ignoring metal armor. 10M range. The target must be touching the ground. If it deals damage, apply static stacks equal to the number rolled on the die.","type":"Standard","rarity":"Rare"}
+     {"kind":"ability","name":"Chain Lightning","desc":"Cast a thin bolt of electricity that jumps from target to target.","usage":"Strike once with D10 ignoring metal armor. 10M range. The bolt jumps to another target after the first, with the number rolled reduced by 2 each time, until it is zero or less. It can not hit the same target twice. The Damage bonus is shared among the targets, like an area attack. Attacks on targets with static stacks discharge a stack for 1D6 ignoring metal armor.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}},
+     {"kind":"ability","name":"Static Bolt","desc":"Produce a small bolt that travels across the ground to a target building up their static stacks rather than directly damaging them.","usage":"Strike once with D4 ignoring metal armor. 10M range. The target must be touching the ground. If it deals damage, apply static stacks equal to the number rolled on the die.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":4,"flat":0}}}
     ],
     "3": [
      {"kind":"ability","name":"Discharge","desc":"Discharge all the static stacks on a target dealing heavy damage.","usage":"Target an entity with static stacks within 20M. Discharge all stacks. 1D6 per stack if the target has 1-3. 1D8 per stack if the target has 4+ stacks.","type":"Standard","rarity":"Uncommon"},
-     {"kind":"ability","name":"Shocking Orb","desc":"Cast an orb of volatile electricity at a target shocking everyone in its path.","usage":"Cast in a straight 10M line striking all entities within 1M of its path. Strike once with D10 ignoring metal armor. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Shocking Orb","desc":"Cast an orb of volatile electricity at a target shocking everyone in its path.","usage":"Cast in a straight 10M line striking all entities within 1M of its path. Strike once with D10 ignoring metal armor. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}},
      {"kind":"perk","name":"Practiced Spark","desc":"Your sparks crackle longer.","usage":"The user's Spark strikes four times with D4 instead of three."}
     ],
     "4": [
-     {"kind":"ability","name":"Lightning Bolt","desc":"Powerful singular bolt of electricity.","usage":"Strike once with 3D6 ignoring metal armor. 10M range. Attacks dealing 8 or more damage apply 1 static stack on target, or discharge half their current static stacks for 1D6 each.","type":"Standard","rarity":"Common"},
-     {"kind":"ability","name":"Static Storm","desc":"Project an electric storm shocking all those within it and overcharging them.","usage":"Strike once with D4 ignoring metal armor in 3M AOE cast in a place the user can see/sense within 15M. Apply 2 static stacks to entities within the storm.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Lightning Bolt","desc":"Powerful singular bolt of electricity.","usage":"Strike once with 3D6 ignoring metal armor. 10M range. Attacks dealing 8 or more damage apply 1 static stack on target, or discharge half their current static stacks for 1D6 each.","type":"Standard","rarity":"Common","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":6,"flat":0}}},
+     {"kind":"ability","name":"Static Storm","desc":"Project an electric storm shocking all those within it and overcharging them.","usage":"Strike once with D4 ignoring metal armor in 3M AOE cast in a place the user can see/sense within 15M. Apply 2 static stacks to entities within the storm.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":4,"flat":0,"area":true}}},
      {"kind":"perk","name":"Grounded","desc":"So much electric power flows through you that you become much more resistant to its damage and immune to static damage.","usage":"Gain shock resistance reducing shock damage by 50% and 100% immunity to static stack damage."}
     ]
    },
@@ -839,7 +839,7 @@ window.PRIMORDIUM_DATA = {
     "Storm Mage": {
      "1": [
       {"kind":"perk","name":"Conductive Discharge","desc":"Your storm runs through every charge you place, making each discharge strike with your full power.","usage":"When the user discharges static stacks, the discharge adds the user's Shock Magic Damage bonus once."},
-      {"kind":"ability","name":"Surging Spark","desc":"A surging stream of sparks that crackles through metal and leaves static in its wake.","usage":"Strike three times with D6 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Surging Spark","desc":"A surging stream of sparks that crackles through metal and leaves static in its wake.","usage":"Strike three times with D6 ignoring metal armor. 5M range. Attacks dealing 8 or more damage apply 1 static stack.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":6,"flat":0}}}
      ],
      "2": [
       {"kind":"ability","name":"Charge Transfer","desc":"Transfer your overcharge stacks as static stacks to a target.","usage":"Transfer any number of your current overcharge stacks into static stacks on a target within 10M of the user.","type":"Quick","rarity":"Common"},
@@ -847,28 +847,28 @@ window.PRIMORDIUM_DATA = {
       {"kind":"perk","name":"Creeping Static","desc":"Your static power spreads from enemy to enemy.","usage":"Entities that have 4 or more static stacks applied to them from the user apply one static stack to all entities within 2M of them each phase. Stacks can not exceed the highest static stack count. (If 3 entities with 4, 4, and 5 stacks respectively are within 2M of each other their stacks max out at 5 as that is the highest static stack count within range)"}
      ],
      "3": [
-      {"kind":"ability","name":"Lightning Storm","desc":"Create a volatile spray of electricity shocking all enemies within a large area.","usage":"Project a 2M wide 10M long storm of crackling lightning. Strike three times with D8 to all entities within the storm ignoring metal armor. Apply 1 static stack per 10 damage dealt to an entity. Entities that have 4 or more static stacks at the end of the ability receive an additional one strike D10 ignoring metal armor.","type":"Standard","rarity":"Legendary"},
-      {"kind":"ability","name":"Storm’s Call","desc":"Create a conduit between the ground and yourself shooting a blast of electricity into several targets.","usage":"Strike once with D10 to up to 5 targets within 10M of the user that are making contact with the same surface as the user ignoring metal armor. Apply 1D4 static stacks to each damaged target.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Lightning Storm","desc":"Create a volatile spray of electricity shocking all enemies within a large area.","usage":"Project a 2M wide 10M long storm of crackling lightning. Strike three times with D8 to all entities within the storm ignoring metal armor. Apply 1 static stack per 10 damage dealt to an entity. Entities that have 4 or more static stacks at the end of the ability receive an additional one strike D10 ignoring metal armor.","type":"Standard","rarity":"Legendary","rules":{"bonus":true,"attack":{"strikes":3,"dice":1,"sides":8,"flat":0,"area":true}}},
+      {"kind":"ability","name":"Storm’s Call","desc":"Create a conduit between the ground and yourself shooting a blast of electricity into several targets.","usage":"Strike once with D10 to up to 5 targets within 10M of the user that are making contact with the same surface as the user ignoring metal armor. Apply 1D4 static stacks to each damaged target.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0,"area":true}}}
      ],
      "4": [
-      {"kind":"ability","name":"Thunderous Hurricane","desc":"Create a roiling shocking mass of electrically charged storm clouds around a single point shocking all entities not safe in the eye of the hurricane before discharging all of their static stacks in an explosive burst of power.","usage":"Cast in a location the user can see or sense within 25M of the user. This point is the eye of the hurricane and can be between 1-3M radius determined by the user. The eye is safe from this ability. Strike 4 times with D8 to all entities within 10M of the eye ignoring metal armor. Apply one static stack per 10 damage dealt to any entity. Then discharge all static stacks on entities damaged by the hurricane. 1D6 per stack if the target has 1-3. 1D8 per stack if the target has 4+ stacks.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Thunderous Hurricane","desc":"Create a roiling shocking mass of electrically charged storm clouds around a single point shocking all entities not safe in the eye of the hurricane before discharging all of their static stacks in an explosive burst of power.","usage":"Cast in a location the user can see or sense within 25M of the user. This point is the eye of the hurricane and can be between 1-3M radius determined by the user. The eye is safe from this ability. Strike 4 times with D8 to all entities within 10M of the eye ignoring metal armor. Apply one static stack per 10 damage dealt to any entity. Then discharge all static stacks on entities damaged by the hurricane. 1D6 per stack if the target has 1-3. 1D8 per stack if the target has 4+ stacks.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":4,"dice":1,"sides":8,"flat":0,"area":true}}},
       {"kind":"perk","name":"Static Shielding","desc":"Enemies that have static stacks applied to them are repelled from the caster causing them to struggle to deal damage to them.","usage":"When the user is attacked by an enemy with static stacks applied by the user, their Damage bonus is 1 lower per static stack."}
      ]
     },
     "Overcharge Caster": {
      "1": [
       {"kind":"perk","name":"Escalating Overcharge","desc":"Overcharge builds faster the more stacks you have.","usage":"Gain one overcharge stack per target affected by a shock spell cast by the user. If the user has 6 or more charges, they instead gain two overcharge stacks per target."},
-      {"kind":"ability","name":"Charged Bolt","desc":"A bolt that feeds the charge building in you.","usage":"Strike once with D20 ignoring metal armor. 15M range. Gain 1 additional overcharge stack.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Charged Bolt","desc":"A bolt that feeds the charge building in you.","usage":"Strike once with D20 ignoring metal armor. 15M range. Gain 1 additional overcharge stack.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "2": [
-      {"kind":"ability","name":"Conduit Bolt","desc":"Bolt that on striking an enemy shocks them and absorbs any static stacks they or entities around them have as overcharge for the caster.","usage":"Strike once with D20 ignoring metal armor. 15M range. On dealing damage absorb all static stacks on the target and any other entity within 2M of the target as overcharge stacks.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Conduit Bolt","desc":"Bolt that on striking an enemy shocks them and absorbs any static stacks they or entities around them have as overcharge for the caster.","usage":"Strike once with D20 ignoring metal armor. 15M range. On dealing damage absorb all static stacks on the target and any other entity within 2M of the target as overcharge stacks.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "3": [
-      {"kind":"ability","name":"Thunder Bolt","desc":"Cast a massive bolt of lightning in a straight line at a single target dealing extremely high damage and allowing for an optimal overcharge opportunity.","usage":"Strike once with 3D10 ignoring metal armor. 25M range.","type":"Standard","rarity":"Rare"},
+      {"kind":"ability","name":"Thunder Bolt","desc":"Cast a massive bolt of lightning in a straight line at a single target dealing extremely high damage and allowing for an optimal overcharge opportunity.","usage":"Strike once with 3D10 ignoring metal armor. 25M range.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":10,"flat":0}}},
       {"kind":"ability","name":"Charge Transference","desc":"Utilize your overcharge stacks to provide a bonus to nearly any offensive ability.","usage":"Expend overcharge stacks (minimum of 1) for +1D4 damage per expended stack on the user's next offensive ability. Damage from this bonus counts as shock damage.","type":"Quick","rarity":"Basic"}
      ],
      "4": [
-      {"kind":"ability","name":"Flash Point Discharge","desc":"Use every bit of charged power in a single massive burst producing more power the larger the stored charge.","usage":"Expends all stored stacks of overcharge. Strike once with 3D10 to all entities in a straight line ignoring metal armor. 10M range. Gain a +1 temporary Damage bonus for every stack of overcharge expended. If at least 5 stacks were expended, range is increased to 25M. If at least 8 stacks were expended, all entities within 1.5M of the spell are damaged. If at least 12 stacks were expended, spell is cast in a 25M 45 degree arc. If at least 16 stacks were expended, the user may instead flash in front of a single target, and strike once at melee range for 3D12 ignoring metal armor.","type":"Standard","rarity":"Mythic"}
+      {"kind":"ability","name":"Flash Point Discharge","desc":"Use every bit of charged power in a single massive burst producing more power the larger the stored charge.","usage":"Expends all stored stacks of overcharge. Strike once with 3D10 to all entities in a straight line ignoring metal armor. 10M range. Gain a +1 temporary Damage bonus for every stack of overcharge expended. If at least 5 stacks were expended, range is increased to 25M. If at least 8 stacks were expended, all entities within 1.5M of the spell are damaged. If at least 12 stacks were expended, spell is cast in a 25M 45 degree arc. If at least 16 stacks were expended, the user may instead flash in front of a single target, and strike once at melee range for 3D12 ignoring metal armor.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":3,"sides":10,"flat":0,"area":true}}}
      ]
     }
    }
@@ -900,17 +900,17 @@ window.PRIMORDIUM_DATA = {
    "paths": {
     "Soul Caster": {
      "1": [
-      {"kind":"ability","name":"Soul Barrage","desc":"Fire a spectral barrage of missiles formed from soul shards.","usage":"Expend two soul shards. Strike twice with D12 ignoring physical armor. 10M range. Entities struck by soul barrage are soul trapped if they are level 2 or lower and die within 3 phases.","type":"Standard","rarity":"Basic"},
+      {"kind":"ability","name":"Soul Barrage","desc":"Fire a spectral barrage of missiles formed from soul shards.","usage":"Expend two soul shards. Strike twice with D12 ignoring physical armor. 10M range. Entities struck by soul barrage are soul trapped if they are level 2 or lower and die within 3 phases.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":2,"dice":1,"sides":12,"flat":0}}},
       {"kind":"perk","name":"Fragmented Soul","desc":"You become a vessel for souls able to store and expend them freely.","usage":"User gains the ability to store up to 30 soul shards within themself. Souls can be used to fuel spells or enchant items."}
      ],
      "2": [],
      "3": [
       {"kind":"ability","name":"Area of Trapping","desc":"Create a large region that traps the soul of any entity that dies within it.","usage":"Choose a continuous zone up to 12M^2 that is soul trapped for 3 phases. Any entity level 5 or lower that dies within this zone may be soul trapped by the user.","type":"Standard","rarity":"Epic"},
       {"kind":"ability","name":"Rift Heal","desc":"Expend soul shards to heal yourself or an ally.","usage":"User expends up to 5 soul shards. Heal target within 10M by 1D8 per expended soul shard.","type":"Standard","rarity":"Basic"},
-      {"kind":"ability","name":"Soul Tear","desc":"Lash out with a powerful soul trap that tears a piece of the targets soul even if it doesn't trap them.","usage":"Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). 10M range. If the target is level 5 or higher, gain 3 soul shards. Level 1 targets are stunned for a phase and are unable to act. If a target of level 7 or lower that is not a Boss dies within 4 phases, trap their soul in an appropriate vessel.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Soul Tear","desc":"Lash out with a powerful soul trap that tears a piece of the targets soul even if it doesn't trap them.","usage":"Strike once with D20 against a living target ignoring all resistance and armor (gains no Damage bonus). 10M range. If the target is level 5 or higher, gain 3 soul shards. Level 1 targets are stunned for a phase and are unable to act. If a target of level 7 or lower that is not a Boss dies within 4 phases, trap their soul in an appropriate vessel.","type":"Standard","rarity":"Rare","rules":{"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}}
      ],
      "4": [
-      {"kind":"ability","name":"Trap of Unyielding Damnation","desc":"Create a massive area of soul trapping drawing a bit of power from those within it even if they do not die.","usage":"User creates a 50M^2 continuous zone of soul trapping for 5 phases. Entities of any level within the zone or that enter the zone are soul trapped if they die while the zone is active. This is the only ability that can trap the soul of a Boss. When cast, place 3 marks on every living entity within the zone. Every phase the zone is active places a mark on living entities within it. If the number of marks is higher than twice their level they are executed and soul trapped. At the end of 5 phases, strike once with D10 per mark on each living entity ignoring all resistances and armor (gains no Damage bonus).","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Trap of Unyielding Damnation","desc":"Create a massive area of soul trapping drawing a bit of power from those within it even if they do not die.","usage":"User creates a 50M^2 continuous zone of soul trapping for 5 phases. Entities of any level within the zone or that enter the zone are soul trapped if they die while the zone is active. This is the only ability that can trap the soul of a Boss. When cast, place 3 marks on every living entity within the zone. Every phase the zone is active places a mark on living entities within it. If the number of marks is higher than twice their level they are executed and soul trapped. At the end of 5 phases, strike once with D10 per mark on each living entity ignoring all resistances and armor (gains no Damage bonus).","type":"Standard","rarity":"Mythic","rules":{"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}},
       {"kind":"perk","name":"Soul Siphon","desc":"Whenever a living entity dies around you gain a fragment of their soul.","usage":"Whenever a living entity level 1 or greater dies within 10M of the user, the user gains one soul shard."}
      ]
     },
@@ -935,7 +935,7 @@ window.PRIMORDIUM_DATA = {
     "Necromage": {
      "1": [
       {"kind":"perk","name":"Necromage’s Control","desc":"You can maintain control over two reanimated entities.","usage":"The user may have two reanimated entities at a time."},
-      {"kind":"ability","name":"Grave Bolt","desc":"A bolt of deathly power.","usage":"Strike once with D10 ignoring physical armor against a living target within 10M. If this kills a level 1 target, it may be reanimated under the user's control with 50% HP.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Grave Bolt","desc":"A bolt of deathly power.","usage":"Strike once with D10 ignoring physical armor against a living target within 10M. If this kills a level 1 target, it may be reanimated under the user's control with 50% HP.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
      ],
      "2": [
       {"kind":"ability","name":"Dead Thrall","desc":"Reanimate a recently killed powerful entity","usage":"Reanimate an entity level 5 or lower within 5M of caster that has died in the last 5 phases. They are reanimated with 50% HP but all other stats intact; an Elite may be reanimated this way.","type":"Standard","rarity":"Epic"}
@@ -945,7 +945,7 @@ window.PRIMORDIUM_DATA = {
       {"kind":"ability","name":"Command Dead","desc":"Command your dead, empowering them with devastating powers.","usage":"User gives a command to all their reanimated entities. While fulfilling that command, affected entities gain 3 speed, and +2 to two base stats of the user's choice. Additionally they are warded for 20 damage for a single phase.","type":"Standard","rarity":"Rare"}
      ],
      "4": [
-      {"kind":"ability","name":"Reanimated Revenant","desc":"Reanimate a single extremely powerful entity morphing them into a reanimated revenant.","usage":"Soul rift the bones and soul of a previously living entity the user took part in killing up to level 14. Reanimate it with 100% HP and base stats; a Boss rises with 25% HP and takes one turn each phase. Upon summoning it cause a shockwave of poisonous damage striking once with D20 to all entities within 10M not marked as protected by the user. Revenant causes one strike of D12 poison damage to all living entities not marked as protected by the user within 3M of it every phase. After losing 50% of its HP or being reanimated for 5 phases, the revenant becomes enraged gaining an additional ability use each phase. Reanimated entity is dispelled after 10 phases. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Reanimated Revenant","desc":"Reanimate a single extremely powerful entity morphing them into a reanimated revenant.","usage":"Soul rift the bones and soul of a previously living entity the user took part in killing up to level 14. Reanimate it with 100% HP and base stats; a Boss rises with 25% HP and takes one turn each phase. Upon summoning it cause a shockwave of poisonous damage striking once with D20 to all entities within 10M not marked as protected by the user. Revenant causes one strike of D12 poison damage to all living entities not marked as protected by the user within 3M of it every phase. After losing 50% of its HP or being reanimated for 5 phases, the revenant becomes enraged gaining an additional ability use each phase. Reanimated entity is dispelled after 10 phases. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":12,"flat":0},"firstPhaseOnly":true}},
       {"kind":"perk","name":"Aura of Death","desc":"Your power holds control over lesser dead causing them to rise and fight by your side.","usage":"Any level 1 living entity that dies within 10M of user is reanimated with 50% HP for 3 phases under their control."}
      ]
     }
@@ -992,7 +992,7 @@ window.PRIMORDIUM_DATA = {
       {"kind":"ability","name":"Counter Spell","desc":"Prevent a spell from being cast.","usage":"User targets a magic wielding entity within 15M that is casting a magic ability. They counter the target's spell unless the target succeeds in a knowledge roll against the user with the user gaining an additional bonus to their roll based on the spell rarity. (Basic +6, Common, +5, Uncommon +4, etc.)","type":"Quick","rarity":"Rare"}
      ],
      "4": [
-      {"kind":"ability","name":"Curse of Knowledge","desc":"Curse an enemy with a glimpse of primordium with punishing results if they do not use magic, and a lack of control if they do.","usage":"User targets a single entity with knowledge. For 6 phases they take 1 strike 2D20 psychic damage each phase if they do not cast a magic ability. If the magic ability is rare or lower they still take 1 strike D20 psychic damage. If they cast a magic ability the user may redirect, dissipate, or delay its reaction for one phase if they beat the target in a knowledge roll. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic"},
+      {"kind":"ability","name":"Curse of Knowledge","desc":"Curse an enemy with a glimpse of primordium with punishing results if they do not use magic, and a lack of control if they do.","usage":"User targets a single entity with knowledge. For 6 phases they take 1 strike 2D20 psychic damage each phase if they do not cast a magic ability. If the magic ability is rare or lower they still take 1 strike D20 psychic damage. If they cast a magic ability the user may redirect, dissipate, or delay its reaction for one phase if they beat the target in a knowledge roll. The rarity multiplier counts in the first phase only.","type":"Standard","rarity":"Mythic","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":0},"firstPhaseOnly":true}},
       {"kind":"perk","name":"Primordial Detection","desc":"You gain the ability to sense primordial power within others, determining not only how powerful a mage is but what type of abilities they may possess.","usage":"User gains the ability to sense magical capacities in others with perception rolls. Only powerful magic can hide precise details from the user."}
      ]
     },
@@ -1080,7 +1080,7 @@ window.PRIMORDIUM_DATA = {
     "Nature Breaker": {
      "1": [
       {"kind":"perk","name":"Flight","desc":"You can now harness your telekinesis to provide the passive ability to fly.","usage":"User is able to fly at will with a speed stat of 4."},
-      {"kind":"ability","name":"Force Push","desc":"A burst of telekinetic force.","usage":"Strike once with D8 against an entity within 10M. Roll a contest of the user's Knowledge against the target's Strength. If the user wins, push the target back 1M per point of difference.","type":"Standard","rarity":"Basic"}
+      {"kind":"ability","name":"Force Push","desc":"A burst of telekinetic force.","usage":"Strike once with D8 against an entity within 10M. Roll a contest of the user's Knowledge against the target's Strength. If the user wins, push the target back 1M per point of difference.","type":"Standard","rarity":"Basic","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":8,"flat":0}}}
      ],
      "2": [
       {"kind":"ability","name":"Gravity Shift","desc":"Shift gravity on a single target pulling them in the direction you choose for their gravity.","usage":"User targets an entity and a direction. Roll a Knowledge contest against the target. If the user wins, the target is pulled in that direction for 1 phase, by its size: Tiny 30M, Small 20M, Average 15M, Large 7.5M. Huge and Massive entities are not moved. A target that hits a surface takes falling damage for the distance it had left.","type":"Standard","rarity":"Rare"}
@@ -1106,7 +1106,7 @@ window.PRIMORDIUM_DATA = {
      ],
      "3": [
       {"kind":"ability","name":"Stone Paralysis","desc":"Pull stone from the area around you and encase a target within it.","usage":"User targets an entity within 10M with a flow of stone able to coat them and lock them in place until broken out. Stone requires a strength check of 14 to break. Stone provides target 4 armor.","type":"Standard","rarity":"Rare"},
-      {"kind":"ability","name":"Stone Lance","desc":"Create a lance of stone and launch it at a target for high damage.","usage":"Form a stone lance and launch it up to 10M at a target for 1 strike 2D20+5 damage with 4AP. Requires stone to form the lance.","type":"Standard","rarity":"Rare"}
+      {"kind":"ability","name":"Stone Lance","desc":"Create a lance of stone and launch it at a target for high damage.","usage":"Form a stone lance and launch it up to 10M at a target for 1 strike 2D20+5 damage with 4AP. Requires stone to form the lance.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":2,"sides":20,"flat":5,"ap":4}}}
      ],
      "4": [
       {"kind":"ability","name":"Magical Forge","desc":"Form a weapon from the raw materials, or create battlements, walls, bridges, defenses, etc as long as you have the raw materials.","usage":"User focuses based on the size of the task but is able to create most items they understand as long as they are given the proper materials. Larger and more complex creations take more time but this ability can be continually cast as long as the user is not incapacitated.","type":"Standard","rarity":"Rare"},
@@ -1151,7 +1151,7 @@ window.PRIMORDIUM_DATA = {
      {"kind":"perk","name":"Practiced Healing","desc":"Your healing comes easier and stronger.","usage":"The user's Minor Healing heals 1D12+1D4 instead of 1D12."}
     ],
     "4": [
-     {"kind":"ability","name":"Cleansing Beam","desc":"Project a beam of light that pierces through undead and living in a straight line damaging undead and assisting living.","usage":"User projects a 10M beam of light in a direction. Beam strikes once with D20 to any undead/unnatural entity. All living entities struck by the beam have a recovery roll performed with a 50% chance to succeed.","type":"Standard","rarity":"Rare"},
+     {"kind":"ability","name":"Cleansing Beam","desc":"Project a beam of light that pierces through undead and living in a straight line damaging undead and assisting living.","usage":"User projects a 10M beam of light in a direction. Beam strikes once with D20 to any undead/unnatural entity. All living entities struck by the beam have a recovery roll performed with a 50% chance to succeed.","type":"Standard","rarity":"Rare","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":20,"flat":0}}},
      {"kind":"ability","name":"Mitigation Ward","desc":"Cast a ward to dissipate a powerful spell before it makes contact.","usage":"User creates a ward that dissipates the next epic or lower magic ability that would hit them.","type":"Quick","rarity":"Epic"},
      {"kind":"perk","name":"Deep Healing","desc":"You can return life to those who have just died if you are quick enough.","usage":"User gains the ability to heal entities that have gone to 0HP or below within the last 3 phases."}
     ]
@@ -1223,7 +1223,7 @@ window.PRIMORDIUM_DATA = {
       {"kind":"perk","name":"Overpower","desc":"When strength meets strength, yours wins.","usage":"User wins ties on Strength contests, even when defending. Every push or throw by the user moves the target 1 additional meter."}
      ],
      "3": [
-      {"kind":"ability","name":"Hurl","desc":"Grab an enemy and throw them bodily into their allies.","usage":"Target an entity of the user's size or smaller within melee range. Roll a Strength contest against the target. If the user wins, throw the target up to 1M per point of the user's Strength in a chosen direction. Strike the thrown target once with D10, and strike once with D10 against the first entity it collides with.","type":"Standard","rarity":"Uncommon"}
+      {"kind":"ability","name":"Hurl","desc":"Grab an enemy and throw them bodily into their allies.","usage":"Target an entity of the user's size or smaller within melee range. Roll a Strength contest against the target. If the user wins, throw the target up to 1M per point of the user's Strength in a chosen direction. Strike the thrown target once with D10, and strike once with D10 against the first entity it collides with.","type":"Standard","rarity":"Uncommon","rules":{"bonus":true,"attack":{"strikes":1,"dice":1,"sides":10,"flat":0}}}
      ],
      "4": [
       {"kind":"perk","name":"Brute Strength II","desc":"Few creatures can match you.","usage":"User gains +1 Strength.","effects":[{"stat":"STR","add":1}]},
@@ -1746,40 +1746,40 @@ window.PRIMORDIUM_DATA = {
   "Aquilan": {"hp":20,"stats":[-1,2,1,-2,4,-2],"traits":["Burst Flight: 1 combat phase of flight per 5 HP. Must not fly for one phase to recover one phase of flight.","+6 to speed while flying."]}
  },
  "traits": [
-  {"name":"Strong","category":"Physical","group":"Strength","cost":2,"effect":"+1 Strength"},
-  {"name":"Herculean","category":"Physical","group":"Strength","cost":4,"effect":"+2 Strength"},
-  {"name":"Weak","category":"Physical","group":"Strength","cost":-1,"effect":"-1 Strength"},
-  {"name":"Feeble","category":"Physical","group":"Strength","cost":-2,"effect":"-2 Strength"},
-  {"name":"Nimble","category":"Physical","group":"Agility","cost":2,"effect":"+1 Agility"},
-  {"name":"Dexterous","category":"Physical","group":"Agility","cost":4,"effect":"+2 Agility"},
-  {"name":"Dulled Reaction","category":"Physical","group":"Agility","cost":-1,"effect":"-1 Agility"},
-  {"name":"Graceless","category":"Physical","group":"Agility","cost":-2,"effect":"-2 Agility"},
-  {"name":"Quick","category":"Physical","group":"Speed","cost":1,"effect":"+1 Speed"},
-  {"name":"Fast","category":"Physical","group":"Speed","cost":2,"effect":"+2 Speed"},
-  {"name":"Slow","category":"Physical","group":"Speed","cost":-1,"effect":"-1 Speed"},
-  {"name":"Knowledgable","category":"Mental","group":"Knowledge","cost":2,"effect":"+1 Knowledge"},
-  {"name":"Scholarly","category":"Mental","group":"Knowledge","cost":4,"effect":"+2 Knowledge"},
-  {"name":"Ignorant","category":"Mental","group":"Knowledge","cost":-1,"effect":"-1 Knowledge"},
-  {"name":"Keen","category":"Mental","group":"Perception","cost":1,"effect":"+1 Perception"},
-  {"name":"Razor-Sharp","category":"Mental","group":"Perception","cost":2,"effect":"+2 Perception"},
-  {"name":"Impaired","category":"Mental","group":"Perception","cost":-1,"effect":"-1 Perception"},
-  {"name":"Smooth Talker","category":"Mental","group":"Speech","cost":1,"effect":"+1 Speech"},
-  {"name":"Salesman","category":"Mental","group":"Speech","cost":2,"effect":"+2 Speech"},
-  {"name":"Nervous Talker","category":"Mental","group":"Speech","cost":-1,"effect":"-1 Speech"},
+  {"name":"Strong","category":"Physical","group":"Strength","cost":2,"effect":"+1 Strength","rules":{"effects":[{"stat":"STR","add":1}]}},
+  {"name":"Herculean","category":"Physical","group":"Strength","cost":4,"effect":"+2 Strength","rules":{"effects":[{"stat":"STR","add":2}]}},
+  {"name":"Weak","category":"Physical","group":"Strength","cost":-1,"effect":"-1 Strength","rules":{"effects":[{"stat":"STR","add":-1}]}},
+  {"name":"Feeble","category":"Physical","group":"Strength","cost":-2,"effect":"-2 Strength","rules":{"effects":[{"stat":"STR","add":-2}]}},
+  {"name":"Nimble","category":"Physical","group":"Agility","cost":2,"effect":"+1 Agility","rules":{"effects":[{"stat":"AGI","add":1}]}},
+  {"name":"Dexterous","category":"Physical","group":"Agility","cost":4,"effect":"+2 Agility","rules":{"effects":[{"stat":"AGI","add":2}]}},
+  {"name":"Dulled Reaction","category":"Physical","group":"Agility","cost":-1,"effect":"-1 Agility","rules":{"effects":[{"stat":"AGI","add":-1}]}},
+  {"name":"Graceless","category":"Physical","group":"Agility","cost":-2,"effect":"-2 Agility","rules":{"effects":[{"stat":"AGI","add":-2}]}},
+  {"name":"Quick","category":"Physical","group":"Speed","cost":1,"effect":"+1 Speed","rules":{"effects":[{"stat":"SPD","add":1}]}},
+  {"name":"Fast","category":"Physical","group":"Speed","cost":2,"effect":"+2 Speed","rules":{"effects":[{"stat":"SPD","add":2}]}},
+  {"name":"Slow","category":"Physical","group":"Speed","cost":-1,"effect":"-1 Speed","rules":{"effects":[{"stat":"SPD","add":-1}]}},
+  {"name":"Knowledgable","category":"Mental","group":"Knowledge","cost":2,"effect":"+1 Knowledge","rules":{"effects":[{"stat":"KNO","add":1}]}},
+  {"name":"Scholarly","category":"Mental","group":"Knowledge","cost":4,"effect":"+2 Knowledge","rules":{"effects":[{"stat":"KNO","add":2}]}},
+  {"name":"Ignorant","category":"Mental","group":"Knowledge","cost":-1,"effect":"-1 Knowledge","rules":{"effects":[{"stat":"KNO","add":-1}]}},
+  {"name":"Keen","category":"Mental","group":"Perception","cost":1,"effect":"+1 Perception","rules":{"effects":[{"stat":"PER","add":1}]}},
+  {"name":"Razor-Sharp","category":"Mental","group":"Perception","cost":2,"effect":"+2 Perception","rules":{"effects":[{"stat":"PER","add":2}]}},
+  {"name":"Impaired","category":"Mental","group":"Perception","cost":-1,"effect":"-1 Perception","rules":{"effects":[{"stat":"PER","add":-1}]}},
+  {"name":"Smooth Talker","category":"Mental","group":"Speech","cost":1,"effect":"+1 Speech","rules":{"effects":[{"stat":"SPE","add":1}]}},
+  {"name":"Salesman","category":"Mental","group":"Speech","cost":2,"effect":"+2 Speech","rules":{"effects":[{"stat":"SPE","add":2}]}},
+  {"name":"Nervous Talker","category":"Mental","group":"Speech","cost":-1,"effect":"-1 Speech","rules":{"effects":[{"stat":"SPE","add":-1}]}},
   {"name":"Attractive","category":"Physical","group":"Other","cost":1,"effect":"+2 to persuasion with characters meeting you for the first time."},
-  {"name":"Young","category":"Physical","group":"Age","cost":2,"effect":"+10 HP"},
-  {"name":"Old","category":"Physical","group":"Age","cost":-1,"effect":"-10 HP"},
-  {"name":"Ancient","category":"Physical","group":"Age","cost":-2,"effect":"-20 HP"},
-  {"name":"Soldier","category":"Physical","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in one weapon skill."},
-  {"name":"Gladiator","category":"Physical","group":"Other","cost":2,"effect":"+1 Damage bonus with all physical weapons."},
-  {"name":"Fire Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with fire spells."},
-  {"name":"Frost Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with frost spells."},
-  {"name":"Shock Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with shock spells."},
-  {"name":"Alteration Mage","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Alteration."},
-  {"name":"Healer","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Restoration."},
-  {"name":"Illusionist","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Sensory."},
-  {"name":"Mage of Destruction","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Fire, Frost, or Shock."},
-  {"name":"Conjurer","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Soul Rifting."},
+  {"name":"Young","category":"Physical","group":"Age","cost":2,"effect":"+10 HP","rules":{"effects":[{"maxhp":10}]}},
+  {"name":"Old","category":"Physical","group":"Age","cost":-1,"effect":"-10 HP","rules":{"effects":[{"maxhp":-10}]}},
+  {"name":"Ancient","category":"Physical","group":"Age","cost":-2,"effect":"-20 HP","rules":{"effects":[{"maxhp":-20}]}},
+  {"name":"Soldier","category":"Physical","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in one weapon skill.","rules":{"startSkills":"weapons"}},
+  {"name":"Gladiator","category":"Physical","group":"Other","cost":2,"effect":"+1 Damage bonus with all physical weapons.","rules":{"bonus":{"add":1,"skills":"weapons"}}},
+  {"name":"Fire Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with fire spells.","rules":{"bonus":{"add":1,"skills":["Fire Magic"]}}},
+  {"name":"Frost Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with frost spells.","rules":{"bonus":{"add":1,"skills":["Frost Magic"]}}},
+  {"name":"Shock Attuned","category":"Mental","group":"Other","cost":1,"effect":"+1 Damage bonus with shock spells.","rules":{"bonus":{"add":1,"skills":["Shock Magic"]}}},
+  {"name":"Alteration Mage","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Alteration.","rules":{"startSkills":["Alteration Magic"]}},
+  {"name":"Healer","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Restoration.","rules":{"startSkills":["Restoration Magic"]}},
+  {"name":"Illusionist","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Sensory.","rules":{"startSkills":["Sensory Magic"]}},
+  {"name":"Mage of Destruction","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Fire, Frost, or Shock.","rules":{"startSkills":["Fire Magic","Frost Magic","Shock Magic"]}},
+  {"name":"Conjurer","category":"Mental","group":"Previous job","cost":2,"effect":"Start with Base Tier 1 in Soul Rifting.","rules":{"startSkills":["Soul Rifting Magic"]}},
   {"name":"Tactician","category":"Mental","group":"Other","cost":1,"effect":"Once per combat, look at the top 3 cards of your deck and return them in any order."},
   {"name":"Team Oriented","category":"Mental","group":"Other","cost":1,"effect":"+3 to any group roll"},
   {"name":"Light Footed","category":"Physical","group":"Other","cost":1,"effect":"+2 to Sneak Agility rolls"},
@@ -1797,7 +1797,7 @@ window.PRIMORDIUM_DATA = {
   {"name":"Liar","category":"Mental","group":"Other","cost":1,"effect":"+1 to Speech while lying"},
   {"name":"Altered","category":"Mental","group":"Other","cost":2,"effect":"Gain 1 stat point; it may be moved to a different stat when resting."},
   {"name":"Ensign of Healing","category":"Mental","group":"Other","cost":4,"effect":"Passively heal all allies within 10M 1D4 per phase."},
-  {"name":"Normal","category":"Major","group":"Gameplay changing","cost":0,"effect":"Player starts with the build of a standard villager with no skill points and no other background traits."},
+  {"name":"Normal","category":"Major","group":"Gameplay changing","cost":0,"effect":"Player starts with the build of a standard villager with no skill points and no other background traits.","rules":{"noSkillPoints":true}},
   {"name":"Void","category":"Major","group":"Gameplay changing","cost":2,"effect":"Player can not use magic and is immune to magic. This includes healing besides potions."},
   {"name":"Chaos Cursed","category":"Major","group":"Gameplay changing","cost":1,"effect":"Roll 1D10 as a positive modifier and 1D10 as a negative modifier for every stat."},
   {"name":"Patron","category":"Major","group":"Gameplay changing","cost":2,"effect":"Player is devoted to a patron that provides power determined by player and GM"},

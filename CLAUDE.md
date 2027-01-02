@@ -21,7 +21,7 @@ This project is facilitated with the **project-facilitator** skill. Use that ski
 - Log decisions in `context/decisions.md` as soon as they're made, with the reasoning.
 - Log new questions and assumptions in `context/questions.md`.
 - Register anything created in `context/work-products.md`.
-- For game text or lore, read `context/modules/style-voice_v2.md` (or the version the manifest lists) first.
+- For game text or lore, read `context/modules/style-voice_v3.md` (or the version the manifest lists) first.
 - If work drifts outside the charter's scope, say so and ask whether it's a detour or a charter change. The charter changes only with the owner's explicit approval.
 
 **Saving context:** checkpoint at natural breaks and whenever the owner says "checkpoint", "save" or "wrap up": write a new State version, append to the session log, promote changed files, and run `context_tool.py check`. Leave the changes uncommitted in the owner's local folder; the owner commits them (D-046).
@@ -41,6 +41,7 @@ One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) hol
 ## Rules for changes
 - No build step. Plain scripts that set globals, loaded in order by each `index.html`; the GM tool must still open from a double-clicked `gm/index.html` (so no ES modules).
 - One copy of everything: a rule table or list goes in `shared/core.js`, game data in `shared/primordium-data.js` or `shared/npc-data.js`, items in `shared/items-data.js`, a component or color in `shared/theme.css`. Never copy them into an app.
+- The apps never read a rule out of a sentence: what a text does to the numbers is stored beside it (`docs/data-formats.md`). After adding or rewording an ability, perk, trait or creature, run `node tools/format-data.js --read` and check the list it prints.
 - Styling: the Codex is the house style. Use theme tokens (`var(--glow)`, `var(--r-rare)`, …), never fixed colors, and check light and dark.
 - Phone apps: test at about 375–400px wide; nothing may scroll sideways except tables in their own scroll box.
 - When anything a phone app loads changes (its own files or `shared/`), run `node tools/stamp-offline.js`: it raises the version in that app's `sw.js` and updates its fingerprint, so installed phones update. Keep each `sw.js` file list matching its `index.html`. `node tools/test.js` fails if either is forgotten.

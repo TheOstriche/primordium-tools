@@ -1,5 +1,5 @@
 // Where the code depends on the data by name. Renaming one of these in the data silently turns its rule off,
-// so tools/test-data.js checks they all exist and tools/export-handoffs.js lists them for whoever edits the data.
+// so tools/test-data.js checks they all exist.
 // The names are read from the source files themselves, so this list never goes stale.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', '..');

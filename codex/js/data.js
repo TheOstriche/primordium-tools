@@ -14,7 +14,7 @@ const DATA = (() => {
   // A skill's tiers ({ "0": [...], "1": [...] }) as an ordered list of { tier, entries }.
   const tiers = (o, strikes) => Object.keys(o).map(Number).sort((a, b) => a - b).map(t => ({
     tier: t,
-    entries: o[t].map(e => ({ kind: e.kind, name: e.name, type: e.type, rarity: e.rarity, description: e.desc, usage: e.usage, strikes }))
+    entries: o[t].map(e => ({ kind: e.kind, name: e.name, type: e.type, rarity: e.rarity, description: e.desc, usage: e.usage, rules: e.rules, strikes }))
   }));
 
   const skills = P.skills.map(s => ({
@@ -56,7 +56,7 @@ const DATA = (() => {
     return {
       id: slug(n.name), name: n.name, group: fam.group || '', family: n.family, familyFlavor: fam.flavor || '', flavor,
       stats: n.stats,
-      abilities: (n.abilities || []).map(a => ({ name: a.name, rarity: a.rarity, cooldown: Core.cooldownText(a.cooldown) || null, text: a.text })),
+      abilities: (n.abilities || []).map(a => ({ name: a.name, rarity: a.rarity, type: a.type, cooldown: Core.cooldownText(a.cooldown) || null, text: a.text })),
       skill: n.combatSkill ? n.combatSkill.replace(/^Combat skill:\s*/i, '') : null,
       attributes: n.attributes && n.attributes !== 'None' ? n.attributes : '',
       alignment: n.alignment, size: n.size, role: n.role, level: n.level, tactics: n.tactics,

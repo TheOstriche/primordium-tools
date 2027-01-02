@@ -51,11 +51,11 @@ document.addEventListener('click', e => {
 
 /* ---------- creature tactics ---------- */
 // The ability a creature uses at a rolled rarity: one at that rarity, or drop a rarity at a time.
-// Quick abilities are not rolled.
+// Quick abilities are not rolled (the GM tool does the same: chooseAbility in gm/js/combat-engine.js).
 function resolveAbility(npc, rarity) {
   const idx = RAR.indexOf(rarity);
   for (let i = idx; i >= 0; i--) {
-    const a = npc.abilities.find(x => x.rarity === RAR[i] && !/Quick action/i.test(x.text));
+    const a = npc.abilities.find(x => x.rarity === RAR[i] && (!x.type || x.type === 'Standard'));
     if (a) return { a, dropped: i < idx };
   }
   return { a: null, dropped: false };

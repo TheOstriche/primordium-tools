@@ -6,7 +6,7 @@
     "test": "node tools/test.js",
     "serve": "node tools/serve.js",
     "stamp": "node tools/stamp-offline.js",
-    "handoffs": "node tools/export-handoffs.js",
+    "format": "node tools/format-data.js",
     "map": "node tools/build-map.js"
   }
 }

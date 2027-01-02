@@ -136,6 +136,12 @@ const w = C.chooseAbility(combat, wolf2, find('Wolf'), 17);
 eq('basic tactics picks a Basic ability', w.ability && w.ability.rarity, 'Basic');
 wolf2.conditions.push('Disoriented');
 eq('disoriented Basic-tactics enemy can not use abilities', C.chooseAbility(combat, wolf2, find('Wolf'), 5).ability, null);
+// Quick abilities are not rolled (owner, 2027-01-01): a Crocodile always bites, a Lava Roller never rolls up instead of attacking.
+for (const [name, quick] of [['Crocodile', 'Submerge'], ['Sand Crocodile', 'Submerge in Sand'], ['Lava Roller', 'Roll-Up'], ['Rift Stalker', 'Rift Step'], ['Sky Elemental', 'Static Charge'], ['Wind Elemental', 'Updraft']]) {
+  const npc = find(name), q = C.fromEncounter({ id: 'q', name: 'q', partyIds: [], enemies: [{ npcName: name, count: 1 }] }, []).combatants[0];
+  const picks = Array.from({ length: 60 }, (_, i) => C.chooseAbility(combat, q, npc, i % 20 + 1).ability);
+  eq(name + ' never rolls ' + quick + ' as its main action', picks.every(a => a && a.name !== quick), true);
+}
 // Drop a rarity when the rolled one is unavailable.
 const goodNpc = NPCS.find(n => n.tactics === 'Good' && !n.humanoid && !(n.abilities || []).some(a => a.rarity === 'Rare'));
 if (goodNpc) {
@@ -185,17 +191,18 @@ eq('ally added mid-fight', added.kind, 'ally');
 const pdWindow = {};
 new Function('window', fs.readFileSync(path.join(root, '..', 'shared', 'primordium-data.js'), 'utf8'))(pdWindow);
 const K = require(path.join(root, 'js', 'skills.js'))(pdWindow.PRIMORDIUM_DATA, Rules);
+const { readStrikes } = require(path.join(root, '..', 'tools', 'lib', 'read-rules.js'));
 const soldier = K.setupFor(find('Soldier'));
 eq('setup read from the stat block', [soldier.baseTier, soldier.pathTier, soldier.stat, soldier.weaponTier], [3, 0, 3, 1]);
 eq('"a weapon of the GM\'s choice" offers every weapon', soldier.options.length, K.weapons.length);
 eq('named skills only', K.setupFor(find('Blacksmith')).options.sort(), ['Mace', 'One Handed Axe', 'Warhammer']);
 eq('"Strength weapon" is not the Strength skill', K.setupFor(find('Grunt')).options.includes('Strength'), false);
 eq('one choice is picked for you', K.setupFor(find('Healer')).skill, 'Restoration Magic');
-eq('parse "Strike twice with D6"', K.parseStrikes('Strike twice with D6.'), { strikes: 2, dice: 1, sides: 6, flat: 0 });
-eq('parse "Strike once with 2D20 + 5 per stack" (no flat)', K.parseStrikes('Strike once with 2D20 + 5 per bleed stack.').flat, 0);
-eq('parse "1 strike 2D20 damage with 4AP"', K.parseStrikes('launch it for 1 strike 2D20 damage with 4AP.'), { strikes: 1, dice: 2, sides: 20, flat: 0, ap: 4 });
-eq('parse area', K.parseStrikes('Strike twice with D6 dealing damage to up to 3 targets within melee range.').area, true);
-eq('no strike text', K.parseStrikes('Block 1D10 from a single attack.'), null);
+eq('parse "Strike twice with D6"', readStrikes('Strike twice with D6.'), { strikes: 2, dice: 1, sides: 6, flat: 0 });
+eq('parse "Strike once with 2D20 + 5 per stack" (no flat)', readStrikes('Strike once with 2D20 + 5 per bleed stack.').flat, 0);
+eq('parse "1 strike 2D20 damage with 4AP"', readStrikes('launch it for 1 strike 2D20 damage with 4AP.'), { strikes: 1, dice: 2, sides: 20, flat: 0, ap: 4 });
+eq('parse area', readStrikes('Strike twice with D6 dealing damage to up to 3 targets within melee range.').area, true);
+eq('no strike text', readStrikes('Block 1D10 from a single attack.'), null);
 soldier.skill = 'Sword';
 const swordList = K.abilitiesFor(soldier, 'Fair');
 eq('Fair tactics: nothing above Uncommon', swordList.every(a => ['Basic', 'Common', 'Uncommon'].includes(a.rarity)), true);
@@ -219,12 +226,21 @@ eq('path tier: the path is chosen', legate.path, 'Duelist');
 eq('path tier: path basic attack replaces Tier 0', [legateList.some(a => a.name === "Duelist's Strike"), legateList.some(a => a.name === 'Basic Sword Attack')], [true, false]);
 // Legate: stat 4, weapon tier 2, path tier 1 = 7. Rare x1.5 rounds down to 10; Epic x2 = 14.
 eq('path tiers and rarity', [legateList.find(a => a.name === "Duelist's Strike").attack.bonus, legateList.find(a => a.name === 'Wind Strike').attack.bonus], [7, 10]);
-const swordAll = K.parseStrikes(pdWindow.PRIMORDIUM_DATA.skills.find(s => s.name === 'Sword').paths.Soldier['1'].find(i => i.name === "Soldier's Strike").usage);
+const swordAll = readStrikes(pdWindow.PRIMORDIUM_DATA.skills.find(s => s.name === 'Sword').paths.Soldier['1'].find(i => i.name === "Soldier's Strike").usage);
 eq('strikes that may each pick a target are not an area attack', !!swordAll.area, false);
 const usageOf = n => pdWindow.PRIMORDIUM_DATA.skills.flatMap(s => [...Object.values(s.base), ...Object.values(s.paths).flatMap(Object.values)].flat()).find(i => i.name === n).usage;
-eq('stacks applied around the target do not make an area attack', ['Conduit Bolt', 'Sanguine Roar', 'Echo of Weakness'].map(n => !!K.parseStrikes(usageOf(n)).area), [false, false, false]);
-eq('real area attacks still are', ['Legacy of War', 'Blood Petals', 'Hammer of the Chosen', 'Chain Lightning', 'Fireball'].map(n => !!K.parseStrikes(usageOf(n)).area), [true, true, true, true, true]);
-eq('new dice are read with their flat part', [K.parseStrikes(usageOf('Legacy of War')).flat, K.parseStrikes(usageOf('Barbarian’s Gambit')).flat, K.parseStrikes(usageOf('Overcranked Shot')).dice], [30, 5, 3]);
+eq('stacks applied around the target do not make an area attack', ['Conduit Bolt', 'Sanguine Roar', 'Echo of Weakness'].map(n => !!readStrikes(usageOf(n)).area), [false, false, false]);
+eq('real area attacks still are', ['Legacy of War', 'Blood Petals', 'Hammer of the Chosen', 'Chain Lightning', 'Fireball'].map(n => !!readStrikes(usageOf(n)).area), [true, true, true, true, true]);
+eq('new dice are read with their flat part', [readStrikes(usageOf('Legacy of War')).flat, readStrikes(usageOf('Barbarian’s Gambit')).flat, readStrikes(usageOf('Overcranked Shot')).dice], [30, 5, 3]);
+// The stored rules are what the tool uses, whatever the text says; text typed in the creature builder is still read.
+const reworded = JSON.parse(JSON.stringify(pdWindow.PRIMORDIUM_DATA));
+Object.values(reworded.skills.find(s => s.name === 'Sword').base).flat().forEach(i => { i.usage = 'Reworded.'; });
+const K2 = require(path.join(root, 'js', 'skills.js'))(reworded, Rules), strip = l => l.map(a => [a.name, a.attack]);
+eq('rewording an ability does not change its dice or bonus', strip(K2.abilitiesFor(soldier, 'Fair')), strip(swordList));
+eq('a typed combat skill gives the same start as the stored one', K.setupFor({ combatSkill: find('Deathsworn Knight').combatSkill }), K.setupFor(find('Deathsworn Knight')));
+const lasting = K.setupFor({ combatRules: { options: ['magic'], baseTier: 4, pathTier: 4, stat: 4, weaponTier: 2 } });
+const later = K.magic.flatMap(m => K.pathsOf(m).flatMap(p => K.abilitiesFor({ ...lasting, skill: m, path: p }, 'Mythic'))).filter(a => a.later != null);
+eq('abilities that last show their smaller bonus for later phases', later.length > 0 && later.every(a => a.later === 10 && a.attack.bonus > 10), true);
 const pick = C.chooseAbility(c4, c4.combatants[1], find('Military Legate'), 1, legateList);
 eq('tactics roll picks from the skill list', pick.ability && pick.ability.name, "Duelist's Strike");
 

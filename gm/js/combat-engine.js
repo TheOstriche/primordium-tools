@@ -61,8 +61,9 @@
     // is the weapon tier in its stat block. Null when it wears none: hide, scale, shell, and metal bodies can not be broken.
     function wornCondition(npc) {
       if (!npc.wornArmor || !(npc.armor > 0)) return null;
-      const tier = String(npc.combatSkill || '').match(/Weapon tier:\s*(\d+)/i), c = Items.condition.armor;
-      return c.start + c.perTier * (tier ? +tier[1] : 0);
+      // A creature made in the builder has only the text.
+      const tier = npc.combatRules ? npc.combatRules.weaponTier : Number((String(npc.combatSkill || '').match(/Weapon tier:\s*(\d+)/i) || [])[1]) || 0, c = Items.condition.armor;
+      return c.start + c.perTier * tier;
     }
     // What its armor is worth right now: nothing once worn armor is broken.
     const armorOf = c => (c.armorCond != null && c.armorCond <= 0 ? 0 : c.armor || 0);

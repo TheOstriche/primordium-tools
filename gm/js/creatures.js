@@ -131,13 +131,13 @@
             field('Description', h('textarea', { rows: 2, oninput: e => { d.description = e.target.value; } }, d.description || ''), 'span4')),
           h('label.check', h('input', { type: 'checkbox', checked: !!d.humanoid, onchange: e => {
             d.humanoid = e.target.checked;
-            if (d.humanoid) d.combatSkill = d.combatSkill || ''; else delete d.combatSkill;
+            if (d.humanoid) d.combatSkill = d.combatSkill || ''; else { delete d.combatSkill; delete d.combatRules; }
             redraw();
           } }), 'Humanoid (uses a player combat skill instead of fixed abilities)'),
           d.role === 'Boss' || d.turnsPerPhase ? h('div.row', h('label.inline.small', 'Turns per phase ',
             h('input', { type: 'number', min: 1, max: 3, value: d.turnsPerPhase || 1, onchange: e => { d.turnsPerPhase = Math.max(1, parseInt(e.target.value, 10) || 1); drawBudget(); } }))) : null,
           d.humanoid
-            ? [field('Combat skill', h('textarea', { rows: 4, placeholder: 'Combat skill, skill tier, damage stat, weapon tier…', oninput: e => { d.combatSkill = e.target.value; } }, d.combatSkill || ''), 'wide'),
+            ? [field('Combat skill', h('textarea', { rows: 4, placeholder: 'Combat skill, skill tier, damage stat, weapon tier…', oninput: e => { d.combatSkill = e.target.value; delete d.combatRules; } }, d.combatSkill || ''), 'wide'),
                skillDefaults(d)]
             : abilitiesEditor(d, sug)),
         h('div.editor-side', els.budget)));

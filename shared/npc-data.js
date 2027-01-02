@@ -954,6 +954,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Submerge",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Dive into the water, requiring a perception check that beats the crocodile's agility check to allow targeting. Used as a Quick action."
    }
   ]
@@ -1019,6 +1020,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Submerge in Sand",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Dive into the sand, preventing targeting while submerged. Used as a Quick action."
    }
   ]
@@ -1641,6 +1643,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Roll-Up",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Quick action: double armor until its next turn, but it can not attack."
    }
   ]
@@ -3493,7 +3496,19 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Grunts are the lowest members of any military. They are generally conscripts with little training.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A Strength weapon (Mace, Warhammer, Battle Axe, Greatsword). Skill tier: Base Tier 1. Damage stat: 2 (Strength). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A Strength weapon (Mace, Warhammer, Battle Axe, Greatsword). Skill tier: Base Tier 1. Damage stat: 2 (Strength). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Greatsword",
+    "Battle Axe",
+    "Warhammer",
+    "Mace"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Soldier",
@@ -3519,7 +3534,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Soldiers are the average member of any military. They are trained and capable but still inexperienced.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Tactical Officer",
@@ -3545,7 +3569,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Tactical Officers are Soldiers that have better tactical sense and direct other soldiers.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice, plus Tactics. Skill tier: Base Tier 2. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage."
+  "combatSkill": "Combat skill: A weapon of the GM's choice, plus Tactics. Skill tier: Base Tier 2. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage.",
+  "combatRules": {
+   "options": [
+    "Tactics",
+    "weapons"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Military Captain",
@@ -3571,7 +3605,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Military Captains are high ranking officers that excel at all elements of combat.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Military Legate",
@@ -3597,7 +3641,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Military Legates are some of the most experienced members of any army.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Path Tier 1. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Path Tier 1. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Military General",
@@ -3623,7 +3677,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Soldiers who refuse to die battle after battle and war after war. With so much experience and history they are obvious choices to lead an army.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Path Tier 2. Damage stat: 5 (Strength, Agility, or Knowledge). Weapon tier: 3. Uses that skill's abilities up to Path Tier 2, of rarity up to Legendary (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Path Tier 2. Damage stat: 5 (Strength, Agility, or Knowledge). Weapon tier: 3. Uses that skill's abilities up to Path Tier 2, of rarity up to Legendary (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 2,
+   "stat": 5,
+   "weaponTier": 3
+  }
  },
  {
   "name": "Novice Mage",
@@ -3648,7 +3712,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Novice Mages have only a basic understanding of their magic.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "magic"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Apprentice Mage",
@@ -3673,7 +3746,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Apprentice Mages have decent understanding of their magic.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "magic"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Adept Mage",
@@ -3698,7 +3780,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Adept Mages are capable of powerful spells.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "magic"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Master Mage",
@@ -3723,7 +3814,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Master Mages are powerful and extremely dangerous. Those that face them should be extremely careful.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Alteration/Sensory Mage",
@@ -3748,7 +3848,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Alteration and Sensory Mages take a frontline role in combat. Their spells effect the combatants in various ways changing the course of battle.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Alteration or Sensory. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage."
+  "combatSkill": "Combat skill: Alteration or Sensory. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage.",
+  "combatRules": {
+   "options": [
+    "Alteration Magic",
+    "Sensory Magic"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Restoration Mage",
@@ -3773,7 +3883,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Restoration Mages stay in the back healing and protecting their allies. They are protected fiercely by their allies.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Restoration. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack. A support role: its healing, buffs, or control matter more than its damage."
+  "combatSkill": "Combat skill: Restoration. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack. A support role: its healing, buffs, or control matter more than its damage.",
+  "combatRules": {
+   "options": [
+    "Restoration Magic"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Skeleton Guardian",
@@ -3798,7 +3917,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undead. Immune to poisons and toxins.",
   "description": "Large skeletons that remain over centuries for a select purpose. Guardians are generally the result of a willing sacrifice to stand guard for eternity.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength, Agility, or Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength, Agility, or Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Dark Guardian",
@@ -3823,7 +3952,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undead. Immune to poisons and toxins.",
   "description": "Guardians that have been corrupted deeply through exposure to primordial magic. This corruption leaves them cruel and dark with a twisted sense of their original purpose.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon or magic school of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength, Agility, or Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Skeleton of Judgement",
@@ -3849,7 +3988,19 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Immune to poisons and toxins. Holy.",
   "description": "Skeletons of Judgement are unique in that they are not undead as they have not yet died but have rather been given undying skeletal forms. They are the chosen inquisitors for The Order of Nexriad.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Greatsword and Crossbow, plus Restoration and Fire at two tiers lower. Skill tier: Path Tier 1. Damage stat: 4 (Strength and Agility; Knowledge for spells). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Greatsword and Crossbow, plus Restoration and Fire at two tiers lower. Skill tier: Path Tier 1. Damage stat: 4 (Strength and Agility; Knowledge for spells). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Restoration Magic",
+    "Greatsword",
+    "Crossbow",
+    "Fire Magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Skeleton",
@@ -3874,7 +4025,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undead. Immune to poisons and toxins.",
   "description": "Extremely weak skeletons that are plentiful and easy to destroy.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Any weapon (rusted, Tier 0 item). Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Any weapon (rusted, Tier 0 item). Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Disassembled Skeleton",
@@ -3936,7 +4096,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undead. Immune to poisons and toxins.",
   "description": "Skeletons that retain some fragment of a warrior soul.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Elemental Skeleton",
@@ -3961,7 +4130,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undead. Immune to poisons and toxins.",
   "description": "Skeletons imbued with the powers of a type of destructive magic",
   "humanoid": true,
-  "combatSkill": "Combat skill: Fire, Frost, or Shock. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Fire, Frost, or Shock. Skill tier: Base Tier 1. Damage stat: 2 (Knowledge). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Frost Magic",
+    "Shock Magic",
+    "Fire Magic"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Clockwork Warrior",
@@ -3986,7 +4166,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Mechanical. 50% resistant to flame and frost damage.",
   "description": "Complex humanoid soldiers or guards.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Clockwork Berserker",
@@ -4011,7 +4200,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Mechanical. 50% resistant to flame and frost damage.",
   "description": "Clockwork Berserkers are larger than average and extremely proficient at combat.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Battle Axe or One Handed Axe. Skill tier: Path Tier 1. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Uncommon (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Battle Axe or One Handed Axe. Skill tier: Path Tier 1. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Uncommon (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "One Handed Axe",
+    "Battle Axe"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Clockwork Tank",
@@ -4036,7 +4235,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Mechanical. 50% resistant to flame and frost damage.",
   "description": "Heavily armored and extremely dangerous.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A two-handed weapon (Greatsword, Battle Axe, Warhammer). Skill tier: Path Tier 4. Damage stat: 6 (Strength). Weapon tier: 4. Uses that skill's abilities up to Path Tier 4, of rarity up to Rare (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: A two-handed weapon (Greatsword, Battle Axe, Warhammer). Skill tier: Path Tier 4. Damage stat: 6 (Strength). Weapon tier: 4. Uses that skill's abilities up to Path Tier 4, of rarity up to Rare (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Greatsword",
+    "Battle Axe",
+    "Warhammer"
+   ],
+   "baseTier": 4,
+   "pathTier": 4,
+   "stat": 6,
+   "weaponTier": 4
+  }
  },
  {
   "name": "Townsfolk",
@@ -4091,7 +4301,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "The average business owner is more mentally keen than the average citizen.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Any weapon. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Any weapon. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Blacksmith",
@@ -4116,7 +4335,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Blacksmiths are tough and capable. They are often ex soldiers.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Mace, Warhammer, or One Handed Axe. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Basic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Mace, Warhammer, or One Handed Axe. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Basic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "One Handed Axe",
+    "Warhammer",
+    "Mace"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Mage Merchant",
@@ -4141,7 +4371,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Mage Merchants have a basic adeptness at a type of magic that they market to the public.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Basic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A magic school of the GM's choice. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Basic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "magic"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Healer",
@@ -4166,7 +4405,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Healers reside in most towns healing the sick and helping protect their towns.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Restoration. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack. A support role: its healing, buffs, or control matter more than its damage."
+  "combatSkill": "Combat skill: Restoration. Skill tier: Base Tier 3. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack. A support role: its healing, buffs, or control matter more than its damage.",
+  "combatRules": {
+   "options": [
+    "Restoration Magic"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Town Guard",
@@ -4192,7 +4440,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Town Guards are tough, more focused on being tanky than dealing damage.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Spear or Sword with Shield. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Spear or Sword with Shield. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Shield",
+    "Sword",
+    "Spear"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Captain of the Guard",
@@ -4218,7 +4477,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Guard Captains are well paid experienced fighters that lead town guards.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength or Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 4. Damage stat: 4 (Strength or Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "City Captain",
@@ -4244,7 +4512,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "City Captains are regularly military heroes that now protect a major city.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice, plus a magic school at two tiers lower. Skill tier: Path Tier 1. Damage stat: 4 (Strength or Agility). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice, plus a magic school at two tiers lower. Skill tier: Path Tier 1. Damage stat: 4 (Strength or Agility). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons",
+    "magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Merchant Guard",
@@ -4270,7 +4548,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Merchant Guards are dangerous and focused more on dealing damage than taking it.",
   "humanoid": true,
-  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 2. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: A weapon of the GM's choice. Skill tier: Base Tier 2. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "weapons"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Ship Guard",
@@ -4295,7 +4582,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "Ship Guards are trained in destruction magic for ship to ship combat.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Fire, Frost, or Shock. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Fire, Frost, or Shock. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Frost Magic",
+    "Shock Magic",
+    "Fire Magic"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Cutpurse",
@@ -4320,7 +4618,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Roguery Base Tier 2 (may hide in combat as a Standard action with cover). Flees when two or more of its allies have fallen.",
   "description": "Quick-fingered thieves who work crowds and camps.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 1. Damage stat: 2 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 1. Damage stat: 2 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Dagger"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Bandit",
@@ -4346,7 +4653,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "The common outlaw: armed, hungry, and willing.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword, One Handed Axe, or Spear. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Sword, One Handed Axe, or Spear. Skill tier: Base Tier 1. Damage stat: 2 (Strength or Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "One Handed Axe",
+    "Sword",
+    "Spear"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Bandit Archer",
@@ -4372,7 +4690,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Fights from cover where it can. Usually part of the ambush party (see Ambushes in the Game Guide).",
   "description": "Outlaws who watch the road from cover and open every ambush.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Bow. Skill tier: Base Tier 2. Damage stat: 2 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Bow. Skill tier: Base Tier 2. Damage stat: 2 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Bow"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Highway Thug",
@@ -4398,7 +4725,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "None",
   "description": "The muscle of a band, swinging whatever is heavy.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Mace or Warhammer. Skill tier: Base Tier 2. Damage stat: 3 (Strength). Weapon tier: 0. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Mace or Warhammer. Skill tier: Base Tier 2. Damage stat: 3 (Strength). Weapon tier: 0. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Warhammer",
+    "Mace"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Bandit Lieutenant",
@@ -4424,7 +4761,18 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Hold Together: Quick, once per combat. Every allied outlaw within 10M that has started to flee stops and fights on.",
   "description": "Hardened outlaws, often deserters, who keep a band in line.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword (with Shield) or Spear. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Sword (with Shield) or Spear. Skill tier: Base Tier 3. Damage stat: 3 (Strength or Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Shield",
+    "Sword",
+    "Spear"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Bandit Lord",
@@ -4451,7 +4799,17 @@ window.PRIMORDIUM_NPCS = [
   "description": "The one name every outlaw on the road fears. A Bandit Lord rules from a fortified camp, takes a cut of every robbery, and keeps a ransom ledger.",
   "turnsPerPhase": 2,
   "humanoid": true,
-  "combatSkill": "Combat skill: Greatsword or Battle Axe. Skill tier: Base Tier 4. Damage stat: 4 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Greatsword or Battle Axe. Skill tier: Base Tier 4. Damage stat: 4 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Greatsword",
+    "Battle Axe"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Harvest Crow",
@@ -4708,7 +5066,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Blood Offering: when an Acolyte dies within 10M of a Gravecaller or the Hierophant, that ally may raise it as a Skeleton (see Skeletons) as a Quick action, once per phase.",
   "description": "New initiates, eager to prove themselves with a borrowed knife.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 1. Damage stat: 1 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 1. Damage stat: 1 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Dagger"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 1,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Gravecaller",
@@ -4733,7 +5100,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Carries a soul vessel with 1D6 soul shards.",
   "description": "Cult mages who keep the dead close and the living closer.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Soul Rifting, plus Dagger. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage."
+  "combatSkill": "Combat skill: Soul Rifting, plus Dagger. Skill tier: Base Tier 2. Damage stat: 3 (Knowledge). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack. A support role: its healing, buffs, or control matter more than its damage.",
+  "combatRules": {
+   "options": [
+    "Soul Rifting Magic",
+    "Dagger"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Talon Assassin",
@@ -4759,7 +5136,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Roguery Base Tier 2 (may hide in combat as a Standard action with cover). Opens a fight from hiding whenever it can.",
   "description": "The cult's knives, sent for those who would expose it.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 4. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Dagger. Skill tier: Base Tier 4. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Rare (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Dagger"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Deathsworn Knight",
@@ -4785,7 +5171,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Undying Oath: The first time the Knight is reduced to 0 HP in a combat, it rises with 1 HP at the start of its next turn. This counts as an effect that prevents falling. Undead. Immune to poisons and toxins.",
   "description": "Warriors who swore their lives to Avranahn and were refused death in return.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Battle Axe (Executioner's Path). Skill tier: Path Tier 1. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Battle Axe (Executioner's Path). Skill tier: Path Tier 1. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Battle Axe"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2,
+   "wantPath": "Executioner"
+  }
  },
  {
   "name": "Hierophant of the Talon",
@@ -4811,7 +5207,18 @@ window.PRIMORDIUM_NPCS = [
   "description": "The cult's high priest, who wears a sliver said to be broken from the Dark Talon itself.",
   "turnsPerPhase": 2,
   "humanoid": true,
-  "combatSkill": "Combat skill: Soul Rifting (Necromage's Path), plus Dagger at two tiers lower. Skill tier: Path Tier 2. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Path Tier 2, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Soul Rifting (Necromage's Path), plus Dagger at two tiers lower. Skill tier: Path Tier 2. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Path Tier 2, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Soul Rifting Magic",
+    "Dagger"
+   ],
+   "baseTier": 4,
+   "pathTier": 2,
+   "stat": 4,
+   "weaponTier": 2,
+   "wantPath": "Necromage"
+  }
  },
  {
   "name": "Deckhand",
@@ -4836,7 +5243,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Sea Legs: no penalty for fighting on a moving deck, and +2 to climbing rigging.",
   "description": "Crew who climb, haul and fight when the captain calls.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword or Dagger. Skill tier: Base Tier 1. Damage stat: 1 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Sword or Dagger. Skill tier: Base Tier 1. Damage stat: 1 (Agility). Weapon tier: 0. Uses that skill's abilities up to Base Tier 1, of rarity up to Basic (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Dagger",
+    "Sword"
+   ],
+   "baseTier": 1,
+   "pathTier": 0,
+   "stat": 1,
+   "weaponTier": 0
+  }
  },
  {
   "name": "Corsair",
@@ -4862,7 +5279,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Sea Legs: no penalty for fighting on a moving deck, and +2 to climbing rigging.",
   "description": "Seasoned raiders with a blade in each hand.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword with off-hand Dagger. Skill tier: Base Tier 2. Damage stat: 3 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Sword with off-hand Dagger. Skill tier: Base Tier 2. Damage stat: 3 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Uncommon (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Dagger",
+    "Sword"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Corsair Gunner",
@@ -4888,7 +5315,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Sea Legs: no penalty for fighting on a moving deck.",
   "description": "Crossbow crews who sweep a deck before the boarding begins.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Crossbow. Skill tier: Base Tier 2. Damage stat: 2 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Crossbow. Skill tier: Base Tier 2. Damage stat: 2 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Crossbow"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 2,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Corsair Captain",
@@ -4914,7 +5350,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Call the Turn: Quick, once per combat. Every ally within 10M may immediately move up to 3M without triggering movement reactions. Sea Legs. +1 to group rolls for each crew member taking part.",
   "description": "Ship captains who lead from the front of every boarding.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword. Skill tier: Base Tier 4. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Sword. Skill tier: Base Tier 4. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Sword"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Corsair Admiral",
@@ -4941,7 +5386,17 @@ window.PRIMORDIUM_NPCS = [
   "description": "The master of a corsair fleet, whose flag alone empties harbors.",
   "turnsPerPhase": 2,
   "humanoid": true,
-  "combatSkill": "Combat skill: Sword (Duelist's Path). Skill tier: Path Tier 1. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Sword (Duelist's Path). Skill tier: Path Tier 1. Damage stat: 4 (Agility). Weapon tier: 2. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Sword"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 4,
+   "weaponTier": 2,
+   "wantPath": "Duelist"
+  }
  },
  {
   "name": "Mesa Raptor",
@@ -5160,7 +5615,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Mask of Falkrin: appears as anyone it has studied for a day. Seeing through the disguise takes a Perception contest against its Speech.",
   "description": "Spies who wear a face for every door they need opened.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Dagger, plus Sensory. Skill tier: Base Tier 2. Damage stat: 3 (Agility; Knowledge for spells). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack."
+  "combatSkill": "Combat skill: Dagger, plus Sensory. Skill tier: Base Tier 2. Damage stat: 3 (Agility; Knowledge for spells). Weapon tier: 1. Uses that skill's abilities up to Base Tier 2, of rarity up to Rare (its tactics), with Tier 0 basic attack.",
+  "combatRules": {
+   "options": [
+    "Sensory Magic",
+    "Dagger"
+   ],
+   "baseTier": 2,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Falsewalker",
@@ -5650,7 +6115,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.",
   "description": "Magnion raiders who take a scar for every ship they board.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Battle Axe or One Handed Axe. Skill tier: Base Tier 3. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Battle Axe or One Handed Axe. Skill tier: Base Tier 3. Damage stat: 4 (Strength). Weapon tier: 2. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "One Handed Axe",
+    "Battle Axe"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Ash Corsair Warlord",
@@ -5676,7 +6151,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "War Horn: Quick, once per combat. Every allied Ash Corsair within 10M gains +2 temporary Damage bonus until the end of the phase. 50% resistant to all poisons and toxins. +4 to speech for intimidation speech rolls.",
   "description": "The chosen champion of a raiding fleet, wrapped in heavy obsidian plate.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Battle Axe (Barbarian's Path). Skill tier: Path Tier 1. Damage stat: 5 (Strength). Weapon tier: 3. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack."
+  "combatSkill": "Combat skill: Battle Axe (Barbarian's Path). Skill tier: Path Tier 1. Damage stat: 5 (Strength). Weapon tier: 3. Uses that skill's abilities up to Path Tier 1, of rarity up to Epic (its tactics), with its path's basic attack.",
+  "combatRules": {
+   "options": [
+    "Battle Axe"
+   ],
+   "baseTier": 4,
+   "pathTier": 1,
+   "stat": 5,
+   "weaponTier": 3,
+   "wantPath": "Barbarian"
+  }
  },
  {
   "name": "Dune Scorpion",
@@ -5816,7 +6301,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Desert Born: no penalties from heat or sand, and +2 to sneaking rolls in sand.",
   "description": "Veiled riders who strike caravans at dawn and vanish into the dunes.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Spear or Bow. Skill tier: Base Tier 3. Damage stat: 3 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Spear or Bow. Skill tier: Base Tier 3. Damage stat: 3 (Agility). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Spear",
+    "Bow"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Nomad Sandcaller",
@@ -5841,7 +6336,17 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Sandstorm: Quick, once per combat. A sandstorm fills a 10M radius around the Sandcaller for 3 phases. Inside it, anyone not of the desert has -2 Perception and -20% ranged accuracy. Desert Born: no penalties from heat or sand. Usually rides with a band of Dune Nomad Raiders.",
   "description": "Clan mages who speak to the desert wind and are answered.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Alteration, plus Fire at two tiers lower. Skill tier: Base Tier 4. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Alteration, plus Fire at two tiers lower. Skill tier: Base Tier 4. Damage stat: 4 (Knowledge). Weapon tier: 2. Uses that skill's abilities up to Base Tier 4, of rarity up to Epic (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Alteration Magic",
+    "Fire Magic"
+   ],
+   "baseTier": 4,
+   "pathTier": 0,
+   "stat": 4,
+   "weaponTier": 2
+  }
  },
  {
   "name": "Gilded Thrall",
@@ -5866,7 +6371,16 @@ window.PRIMORDIUM_NPCS = [
   "attributes": "Greed-Bound: when marks or treasure are thrown within 3M of it, the Thrall must succeed a Knowledge check of 6+ or spend its turn gathering them. Shock damage ignores its golden-skin armor.",
   "description": "Servants of a greed-touched house, their skin half turned to gold.",
   "humanoid": true,
-  "combatSkill": "Combat skill: Mace. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack."
+  "combatSkill": "Combat skill: Mace. Skill tier: Base Tier 3. Damage stat: 3 (Strength). Weapon tier: 1. Uses that skill's abilities up to Base Tier 3, of rarity up to Uncommon (its tactics), with Base Tier 3 upgraded basic attack.",
+  "combatRules": {
+   "options": [
+    "Mace"
+   ],
+   "baseTier": 3,
+   "pathTier": 0,
+   "stat": 3,
+   "weaponTier": 1
+  }
  },
  {
   "name": "Greed Golem",
@@ -6400,6 +6914,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Rift Step",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Used as a Quick action. Teleports up to 5M to a space it can see."
    }
   ]
@@ -6814,6 +7329,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Static Charge",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Used as a Quick action. Discharges every static stack on one enemy within 10M for 1D6 each."
    }
   ]
@@ -7208,6 +7724,7 @@ window.PRIMORDIUM_NPCS = [
    {
     "name": "Updraft",
     "rarity": "Basic",
+    "type": "Quick",
     "text": "Used as a Quick action. Lifts one ally of the elemental, or itself, up to 5M in any direction."
    }
   ]

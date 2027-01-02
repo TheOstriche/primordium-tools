@@ -568,3 +568,30 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Steps 3 to 6, not decided yet: rules as data fields, one combat rulebook, shared parts, tidying. The review: https://claude.ai/artifact/MqXCbdYBnfyVbNib6vsegg
 - Alternatives considered: all six steps one after another; the safety fixes alone.
 - Resolves: none.
+
+## D-073: The apps use stored rules, never the wording
+- Date: 2027-01-01 · Session: S-016
+- Status: active
+- Decision: Step 3 of the structure review. What an ability, perk, trait or humanoid does to the numbers is stored beside its text, and the apps use only that. Rewording a text can not change the math.
+- Why: The owner said yes to the step. Before it, a new wording could switch a Damage bonus off without anyone noticing.
+- How it was done: the stored rules were filled in from today's texts, and every result for all 660 abilities and perks, 58 traits and 52 humanoids was the same before and after. No game text changed.
+- Claude's details, which the owner can change: the tests fail when a text and its stored rules say different things, so a slip is caught on either side. The GM tool now also shows the smaller bonus of an ability that lasts for later phases, as the sheet does. Two texts are still read while running: the combat skill a GM types for a custom creature, and the traits of characters saved before this change, so those characters keep their numbers.
+- Alternatives considered: none recorded.
+- Resolves: none.
+
+## D-074: Six creatures' Quick actions are not rolled as their main action
+- Date: 2027-01-01 · Session: S-016
+- Status: active
+- Decision: The GM tool stops picking Quick actions in the tactics roll, as the Codex does. Marked Quick in the data: Crocodile (Submerge), Sand Crocodile (Submerge in Sand), Lava Roller (Roll-Up), Rift Stalker (Rift Step), Sky Elemental (Static Charge), Wind Elemental (Updraft).
+- Why: The owner's ruling. Their own text says they are Quick actions, and one of them says the creature can not attack that turn.
+- Alternatives considered: none recorded.
+- Resolves: Q-040. Updates one point of D-008: an enemy ability is Standard unless the data marks it.
+
+## D-075: The handoff exporter is retired
+- Date: 2027-01-01 · Session: S-016
+- Status: active
+- Decision: `tools/export-handoffs.js` is removed. It wrote files for the old claude.ai project, which is no longer used (D-039).
+- Why: The owner agreed to retire it.
+- Claude's detail: its descriptions of the data formats are kept in `docs/data-formats.md`, and the charter (v7) points there.
+- Alternatives considered: none recorded.
+- Resolves: Q-041.

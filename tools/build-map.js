@@ -3,7 +3,7 @@
 // It also tidies the JSON into the standard layout (one feature per line), so changes are easy to see in
 // GitHub Desktop. The map app's Save does the same two things. Run this after replacing or hand-editing the JSON:
 //   node tools/build-map.js
-// To apply a set of changes from the Claude project (the "What to send back" shape in exports/handoff/map.md,
+// To apply a set of changes (the "A set of map changes" shape in docs/data-formats.md,
 // or a whole replacement map) saved as a file:
 //   node tools/build-map.js --apply path/to/changes.json
 const fs = require('fs'), path = require('path');

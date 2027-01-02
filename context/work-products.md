@@ -66,13 +66,14 @@
 
 ## W-007: Data format reference (handoff exports)
 - Type: document (generated)
-- Location: `exports/handoff/` (written by `node tools/export-handoffs.js`)
-- Current version: generated on demand, not in git
-- Status: done (re-export after any data change)
+- Location: `docs/data-formats.md`
+- Current version: 2027-01-01
+- Status: in use (update it when a format changes)
 - Notes: One Markdown file per kind of data (creatures, skills, races and traits, rule tables, rules text, items, map, GM rules and scaling). Documents every data format; no longer uploaded anywhere (D-039).
 - History:
   - 2026-12-08 S-001: registered at import.
   - 2026-12-28 S-005: kept as the format reference after D-039.
+  - 2027-01-01 S-016: the exporter is retired (D-075); the formats are written down in `docs/data-formats.md`, without copies of the contents.
 
 ## W-008: claude.ai Project instructions
 - Type: document
