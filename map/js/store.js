@@ -174,7 +174,7 @@
     await out.close();
   }
   // Writes both files. Returns { conflict: true } without writing when the file in the folder is not the one
-  // this page started from (someone, or a new handoff, changed it), unless `force` is set.
+  // this page started from (someone, or a newer map, changed it), unless `force` is set.
   async function saveToFolder(force) {
     if (!folder) throw new Error('No folder has been chosen yet.');
     if (!(await allowed())) throw new Error('The browser was not given permission to write to that folder.');

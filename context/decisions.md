@@ -615,3 +615,12 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Claude's details, which the owner can change: the 7 seconds. The Codex keeps its own table of the default deck, because it is guide text; a test checks that it agrees with the deck.
 - Alternatives considered: none recorded.
 - Resolves: none.
+
+## D-078: Tidying, and the structure review is finished
+- Date: 2027-01-01 · Session: S-019
+- Status: active
+- Decision: Step 6, the last of the structure review (D-072). Out-of-date notes are corrected, the tests run several at a time (about 9 seconds instead of 18), and superseded note files in `context/` are removed once their copies are in `context/archive/`. No rule, number or game text changed.
+- Why: The owner said to go ahead on tidying up.
+- Left alone: the owner's map notes (`map/docs/map-notes.md`), which change only when the owner says so, and `docs/guide-update-brief.md`, kept as a pattern.
+- Alternatives considered: none recorded.
+- Resolves: none.

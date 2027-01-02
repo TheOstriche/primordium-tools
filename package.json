@@ -1,7 +1,7 @@
 {
   "name": "primordium-tools",
   "private": true,
-  "description": "Character sheet, Codex, GM tool, and world map for the Primordium 2.0 tabletop RPG. Static files, no build step, no dependencies.",
+  "description": "Character sheet, Codex, GM tool, world map, and First Session for the Primordium 2.0 tabletop RPG. Static files, no build step, no dependencies.",
   "scripts": {
     "test": "node tools/test.js",
     "serve": "node tools/serve.js",

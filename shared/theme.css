@@ -1,4 +1,4 @@
-/* Primordium shared theme: the Codex's "lamplit vellum" look, used by all three apps.
+/* Primordium shared theme: the Codex's "lamplit vellum" look, used by every app.
    1. Tokens (colors, fonts, sizes). Dark is the default; shared/theme.js sets data-theme="light" on <html>
       when the viewer (or their device) picks light.
    2. Base elements.

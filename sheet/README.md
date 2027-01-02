@@ -38,7 +38,7 @@ When you change any file here or anything it loads from `../shared/`, run `node 
 ## Files
 
 - `index.html`: the app shell; it loads the shared files, then the sheet's own scripts in this order:
-  - `data.js`: lists only the sheet uses (resources, conditions, weapons, armor slots)
+  - `data.js`: lists only the sheet uses (resources, conditions, what a hand can hold beside a weapon, armor slots)
   - `creation-data.js`: the introduction new players read, the questions they answer, and which skills, stats, and races each answer points to. Reword or rebalance them here; the test checks the names and that every set of answers still gives playable characters.
   - `js/creation.js`: the rules of creating a character (points, traits, starting gear, suggestions), with no screen code
   - `js/store.js`: saving, the unfinished character, new characters, upgrading characters saved by older versions, and what is on screen

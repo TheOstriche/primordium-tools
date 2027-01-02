@@ -131,7 +131,7 @@
       h('button.danger', { type: 'button', onclick: () => E.removeSelected() }, 'Delete')));
     if (kind === 'settlements') out.push(h('p.muted.small', 'Deleting a settlement also deletes its roads. Undo brings them back.'));
 
-    out.push(h('details.more', h('summary', 'Id'), row('Id (how the data and handoffs name this feature)', input('id', f.id, (v, el) => {
+    out.push(h('details.more', h('summary', 'Id'), row('Id (how the data names this feature)', input('id', f.id, (v, el) => {
       let ok = false;
       S.edit(map => { ok = PM.rename(map, kind, id, v); });
       if (ok) E.select(kind, v.trim().slice(0, PM.LIMITS.id)); else if (v.trim() !== id) { toast('That id is empty or already used.', 'bad'); el.value = id; }

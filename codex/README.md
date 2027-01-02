@@ -17,9 +17,9 @@ Live at `https://theostriche.github.io/primordium-tools/codex/`.
 | `../shared/guide-data.js` | Guide text: rules sections, race lore (country, deity, appearance), skill summaries and A/S/K stat, the traits intro and sections, starting wealth and equipment. Shared with the sheet's guided character creation. Hand-transcribed from Game Guide 2.0. |
 | `codex-data.js` | What only the Codex shows: tables (deck, enchantments, sizes, out-of-combat XP), creature family groups and descriptions. Hand-transcribed from Game Guide 2.0 and NPC Guide 2.0. |
 
-`app.js` reshapes the shared data for the Codex when the page loads. There is no build step: edit a data file, refresh, done.
+`js/data.js` reshapes the shared data for the Codex when the page loads. There is no build step: edit a data file, refresh, done.
 
-Creature families that are not yet in `codex-data.js` → `creatureFamilies` (Boars, Insectoids, Slimes, Mimics, Eldren, Oglenesh, Military, Citizens) show only the family name. Add their group and description from the NPC Guide to fill them in.
+Every creature family has its group and description in `codex-data.js` → `creatureFamilies`. A new family shows only its name until it is added there.
 
 ## Publishing changes
 
@@ -42,7 +42,7 @@ python -m unittest discover -s codex/tests
   - `js/ui.js`: helpers (saving, rarity chips, tappable dice in text, the roll toast)
   - `js/views.js`: every screen, one function each
   - `js/app.js`: what is on screen, moving between screens, and every tap (the `TAPS` table)
-- `style.css`: the Codex's layout. Colors, fonts, buttons, chips, tables, the dice tray, and the deck come from `../shared/theme.css` (the house style all three apps use).
+- `style.css`: the Codex's layout. Colors, fonts, buttons, chips, tables, the dice tray, and the deck come from `../shared/theme.css` (the house style every app uses).
 - `codex-data.js`: Codex-only rules data (see above)
 - `sw.js`: offline support; `manifest.webmanifest` and `icons/`: home screen install
 - `tools/parse_guides.py`, `tests/`: guide parser and its tests

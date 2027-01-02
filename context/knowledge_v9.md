@@ -1,5 +1,5 @@
 # Knowledge Base
-Version: 7 · Updated: 2027-01-01 · Session: S-017
+Version: 9 · Updated: 2027-01-01 · Session: S-019
 
 This file points to the authoritative sources rather than copying them. The repository's rule is one copy of everything: when this file and a source disagree, the source wins, and this file should be corrected.
 
@@ -41,7 +41,7 @@ Short working definitions summarized from the docs (imported, unconfirmed). The 
 - **Primordium 2.0**: the owner's original tabletop RPG. Its guides are Game Guide 2.0, Skill Guide 2.0, NPC Guide 2.0 and Game Master's Guide 2.0.
 - **Phase**: one round of combat.
 - **Tactics**: a stat and skill that sets the tactical deck and, for NPCs, the D20 tactics table roll that picks an ability.
-- **Standard / Quick / Defensive**: kinds of ability. Until NPC data marks them, every enemy ability is treated as Standard.
+- **Standard / Quick / Defensive**: kinds of ability. An enemy ability is Standard unless the data marks it (D-074).
 - **Rarity**: an ability or card tier (Common up to Mythic); the drop-a-rarity rule applies when an ability is on cooldown.
 - **Roles**: Minion, Standard, Elite, Boss. They set XP multipliers and HP and damage budgets; Bosses take two turns per phase.
 - **Stacks**: building effects (for example frozen) that deal damage at the end of a phase and are recovered with D4 rolls.
@@ -68,7 +68,8 @@ Short working definitions summarized from the docs (imported, unconfirmed). The 
 - `codex/`: rules reference. Phone, installable, offline. Its look is the house style for every app.
 - `gm/`: GM tool for combat, encounters and shops. Laptop, opens from a double-clicked file, saves in IndexedDB.
 - `map/`: world map viewer and editor. Laptop for editing, phone for looking. Opens in looking mode; editing is a separate mode.
-- Live at `https://theostriche.github.io/primordium-tools/` (`/sheet/`, `/codex/`, `/gm/`, `/map/`).
+- `intro/`: First Session, a walkthrough for new players. Laptop, opens from a double-clicked file, saves nothing.
+- Live at `https://theostriche.github.io/primordium-tools/` (`/sheet/`, `/codex/`, `/gm/`, `/map/`, `/intro/`).
 
 ### The world (names from the owner's map; spell exactly)
 Aurau Imperian, Trinimar, The Dwarven Plains, The Frostlands, Etriun, Isles of Drune, Southern Dunes, Scar of Primordium, The Obsidian Coast, Cracked Mesa, Vira's Belt, Kato's Peaks, Vidriun Forest, Lyra's Well, Ashlands. (source: `map/docs/map-notes.md`)
@@ -91,7 +92,7 @@ Aurau Imperian, Trinimar, The Dwarven Plains, The Frostlands, Etriun, Isles of D
 - **Commands** (from the repository root): `node tools/test.js` (every test; run after every change), `node tools/stamp-offline.js` (after changing anything a phone app loads), `node tools/build-map.js` (after editing the map JSON), `node tools/route-roads.js` (re-lay roads and paths; `--prune` only when the owner asks), `node tools/format-data.js --read` (after adding or rewording an ability, perk, trait or creature), `node tools/serve.js` (local server, http://localhost:8080), `node gm/tools/build-data.js` (after changing the GM docs or scaling JSON).
 - **Load order** matters: each app's `index.html` loads the theme, the shared scripts, then the app's own scripts in a fixed order (listed in each app's CLAUDE.md).
 - **Outside input** is validated at one gate each: `PrimordiumItems.decodeShop` (shop links), `adopt()` in `sheet/js/store.js`, `shaped()` in `gm/js/store.js`, `PrimordiumMap.shaped()` (map files and pasted changes).
-- **Colors**: app UI uses theme tokens from `shared/theme.css` only; map artwork colors live in `PAL` in `map/js/draw.js`.
+- **Colors**: app UI uses theme tokens from `shared/theme.css` only; map artwork colors live in `PAL` in `shared/map/draw.js`.
 - **Checking the guides**: export the Skill Guide or NPC Guide as Markdown and run `python codex/tools/parse_guides.py check-skills` or `check-npcs` on the file.
 - **On the owner's computer**: Git for Windows is at `C:\Program Files\Git\cmd\git.exe`. GitHub runs the tests on every push (`.github/workflows/test.yml`).
 - **Shell quirk (Claude Code on the owner's computer)**: Bash heredocs fail when the content has apostrophes; write scripts to a file and run them instead.

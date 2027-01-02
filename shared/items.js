@@ -37,7 +37,7 @@
     return a ? a.start + a.perTier * tier : null;
   }
 
-  /* ---------- reference tables (the Codex and the handoff files) ---------- */
+  /* ---------- reference tables (the Codex) ---------- */
   // Prices: items with the same prices share a row ("One Handed Axe, Mace, Bow").
   function priceRows() {
     const rows = [];

@@ -1,6 +1,6 @@
 // Light and dark theme for every app. Load it in <head> (before the page draws) so there is no flash.
 // The viewer's choice is "system" (follow the device, the default), "light", or "dark", saved in
-// localStorage under primordium.theme and shared by all three apps. It sets data-theme="light" or
+// localStorage under primordium.theme and shared by every app. It sets data-theme="light" or
 // "dark" on <html>; shared/theme.css switches its colors on that.
 // Any <button data-theme-toggle> becomes a switch that cycles System → Light → Dark.
 (function () {

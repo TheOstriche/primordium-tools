@@ -14,7 +14,7 @@ The map fills the window, and it opens ready for looking, so nothing can be move
 - The closer you look, the more you see: small towns, minor roads, and small labels appear, the ground gains texture and marks, and the big realm names fade out of the way.
 - **Search** (top left, or press /): type a name, id, type, or a word from a feature's notes, then pick a result to go there.
 - **Point** at anything to see its name. **Click** it for a card with its notes. If something else is on top, click the same spot again.
-- **Measure** (or the M key): click along a route to see how long it is. It shows map units until you set a scale. The bar at the bottom left shows distance at the current zoom.
+- **Measure** (or the M key): click along a route to see how long it is. 1 map unit is 1 mile. The bar at the bottom left shows distance at the current zoom.
 - **Browse** opens a panel with every feature (**Features**), what the map shows (**Layers**), and the map's problems (**Checks**).
 - **⋯ → Copy a link to this view** gives a link that opens the map at the same spot and zoom. Good for pointing players at a place.
 

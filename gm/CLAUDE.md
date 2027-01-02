@@ -10,18 +10,19 @@ A laptop web app for running combat in **Primordium 2.0**, an original tabletop 
 - **Saving:** everything is saved locally in the browser (encounters, players, map images). IndexedDB suits map images; include export and import of a backup file.
 - **Rules** follow `docs/rules.md` exactly. When something is unclear, ask the owner rather than inventing a rule.
 
-## Features (build in this order)
-1. **Encounter setup:** a party roster (players entered manually and reused between sessions) and an enemy picker using all creatures in `../shared/npc-data.js`, searchable and filterable by family, level, and role, with quantity. Show the encounter's total XP and a difficulty estimate.
-2. **Grid map:** adjustable size; optional uploaded map image under the grid; drag tokens for players and enemies; size-correct footprints (Large 2 squares, Huge 2x2, Massive 3x3); distance measuring in meters; show a selected token's movement range (5 + Speed).
-3. **Initiative and phases:** enemies get 5 + Perception, players' rolls are typed in, ties per the rules, a turn order list with the active combatant highlighted, a phase counter, and Bosses taking two turns per phase.
-4. **Enemy turns:** a button rolls the D20 tactics table, chooses an ability respecting cooldowns and the drop-a-rarity rule, rolls its damage dice from the parsed `attack` data (strikes, dice, sides, flat, AP), and lets the GM pick a target. Damage applies per strike after the target's armor and AP. Humanoids show their combat skill text, and the GM types in damage instead.
-5. **HP and effects on every token:** HP with quick damage and heal, armor, stacks (with end-of-phase stack damage and recovery rolls), conditions, temporary effects, and death clocks for downed players.
-6. **Ending combat:** totals XP per player and clears combat-only effects.
-7. **Data browser:** a quick lookup for skills (every tier's abilities and perks from `primordium-data.js`) and enemies (full stat blocks from `npc-data.js`, plus custom creatures), searchable and filterable.
-8. **Custom creature builder:** create, edit, and delete new NPC types (including Bosses) saved locally and included in the backup file. Same shape as `npc-data.js` entries. Use `data/scaling.json` to suggest HP, armor, and damage for the chosen role, level, and armor class, and flag stats far off budget. Custom creatures appear in the enemy picker and data browser.
+## What it does
+Tabs: Encounter, Combat (grid map and combat in one screen), Reference, NPC types, Shops, Save.
 
-## Status (2026-10-08)
-All eight features are built. Tabs: Encounter, Combat (grid map and combat in one screen), Reference, NPC types, Save. Code layout: `js/rules.js` (scaling math), `js/combat-engine.js` (combat rules), and `js/skills.js` (humanoid skill abilities) hold no screen code and are checked by `node tools/test-rules.js` and `node tools/test-combat.js`; each tab has its own file in `js/`, except Combat, which has six (`js/combat-state.js` lists them; they share `CombatScreen`). `js/creature-parts.js` finds creatures and draws their stat block, for the Encounter and Reference tabs.
+1. **Encounter setup:** a party roster (typed in, imported or scanned, and reused between sessions) and an NPC picker with every creature in `../shared/npc-data.js`, searchable and filterable by family, level, and role. Shows the encounter's total XP, the enemy levels, and a difficulty estimate.
+2. **Grid map:** adjustable size; a ready-made or uploaded map under the grid; drag tokens; size-correct footprints (Large 2 squares, Huge 2x2, Massive 3x3); distance measuring in meters; a selected token's movement range (5 + Speed).
+3. **Initiative and phases:** NPCs get 5 + Perception, players' rolls are typed in, ties per the rules, a turn order list with the active combatant highlighted, a phase counter, and Bosses taking two turns per phase.
+4. **NPC turns:** a button rolls the D20 tactics table, chooses an ability respecting cooldowns and the drop-a-rarity rule, rolls its damage dice from the `attack` data (strikes, dice, sides, flat, AP), and lets the GM pick targets. Damage applies per strike after the target's armor and AP.
+5. **HP and effects:** HP with quick damage and heal and a death clock on every token; stacks (with end-of-phase damage and recovery rolls), conditions, and temporary effects on NPCs.
+6. **Ending combat:** totals XP per player and clears combat-only effects.
+7. **Reference:** a quick lookup for skills (every tier's abilities and perks), creatures (full stat blocks, custom ones too), races and traits, and the rules.
+8. **NPC types:** create, edit, and delete the campaign's own NPC types (including Bosses), saved locally and included in the backup file. Same shape as `npc-data.js` entries. `data/scaling.json` suggests HP, armor, and damage for the chosen role, level, and armor class, and stats far off budget are flagged.
+
+Code layout: `js/rules.js` (scaling math), `js/combat-engine.js` (running a fight), `js/skills.js` (humanoid skill abilities), and `js/maps.js` (the ready-made maps) hold no screen code and are checked by the tests in `tools/`. Each tab has its own file in `js/`, except Combat, which has six (`js/combat-state.js` lists them; they share `CombatScreen`). `js/creature-parts.js` finds creatures and draws their stat block, for the Encounter and Reference tabs.
 
 ### Added 2026-10-09 (owner request)
 - **Allies:** friendly NPCs (summons, guides, local help) are added to an encounter's party (`enc.allies`, same shape as `enemies`) and fight as combatants of kind `ally` on the players' side. The NPC picker switches between adding to Enemies or Allies; the combat bar's "Add NPC" adds either mid-fight.

@@ -113,3 +113,9 @@
 - Decisions: D-077 added.
 - Questions: none.
 - Files changed: `shared/` (elements new; map/draw and map/terrain moved from `map/js/`; character-rules), `gm/` (combat-view split into combat-state, -map, -turns, -attack, -token and -view; creature-parts new; encounter, reference, scanner, ui, style, page, brief), `map/` (ui, page, brief), `intro/` (rules, page, README), `sheet/` (data, creation data, creation, rules, sheets, sw), `tools/` (test-creation, test-deck), `ARCHITECTURE.md`, `CLAUDE.md`; context: state v26, knowledge v8, decisions, session-log, manifest.
+
+## S-019 · 2027-01-01 · Structure review, step 6
+- Summary: Corrected out-of-date notes, made the test run about twice as fast, and cleared out superseded context files. The structure review is finished. S-018 is on GitHub.
+- Decisions: D-078 added.
+- Questions: none.
+- Files changed: `tools/test.js`, `README.md`, `ARCHITECTURE.md`, `package.json`, `index.html` (a comment), `gm/CLAUDE.md`, `codex/` (README, brief, sw), `sheet/` (README, sw), `map/` (README, one label, comments), `shared/` (comments in theme.css, theme.js, items.js); context: state v27, knowledge v9, plan v10, decisions, session-log, manifest.

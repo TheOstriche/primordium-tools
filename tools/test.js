@@ -1,6 +1,7 @@
 // Runs every test in the repository. Run from anywhere:  node tools/test.js
 // Each test prints "ok" or "FAIL" lines; this shows only failures and a one-line result per suite.
-const { spawnSync } = require('child_process');
+const { spawn } = require('child_process');
+const os = require('os');
 const path = require('path');
 const root = path.join(__dirname, '..');
 
@@ -23,15 +24,29 @@ const suites = [
   ['Codex guide parser (Python)', process.platform === 'win32' ? 'python' : 'python3', ['-m', 'unittest', 'discover', '-s', 'codex/tests']]
 ];
 
-let failed = 0;
-for (const [name, cmd, args] of suites) {
-  const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
-  if (r.error) { console.log(`skip  ${name}: ${cmd} is not installed`); continue; }
-  const text = (r.stdout || '') + (r.stderr || '');
-  const ok = r.status === 0;
-  if (!ok) failed++;
-  console.log(`${ok ? 'pass' : 'FAIL'}  ${name}`);
-  if (!ok) text.split('\n').filter(l => /FAIL|Error|error|Traceback|assert/i.test(l)).slice(0, 20).forEach(l => console.log('      ' + l));
-}
-console.log(failed ? `\n${failed} suite(s) failed` : '\nEvery suite passed');
-process.exit(failed ? 1 : 0);
+// Several suites at a time, one for each processor core; the results print in the order above.
+const run = ([name, cmd, args]) => new Promise(done => {
+  let text = '';
+  const p = spawn(cmd, args, { cwd: root });
+  p.stdout.on('data', d => { text += d; });
+  p.stderr.on('data', d => { text += d; });
+  p.on('error', () => done({ name, cmd, missing: true }));
+  p.on('close', code => done({ name, text, ok: code === 0 }));
+});
+
+(async () => {
+  const waiting = suites.map((suite, i) => [suite, i]), results = [];
+  await Promise.all(Array.from({ length: Math.max(1, os.cpus().length) }, async () => {
+    while (waiting.length) { const [suite, i] = waiting.shift(); results[i] = await run(suite); }
+  }));
+  let failed = 0;
+  for (const r of results) {
+    if (r.missing) { console.log(`skip  ${r.name}: ${r.cmd} is not installed`); continue; }
+    console.log(`${r.ok ? 'pass' : 'FAIL'}  ${r.name}`);
+    if (r.ok) continue;
+    failed++;
+    r.text.split('\n').filter(l => /FAIL|Error|error|Traceback|assert/i.test(l)).slice(0, 20).forEach(l => console.log('      ' + l));
+  }
+  console.log(failed ? `\n${failed} suite(s) failed` : '\nEvery suite passed');
+  process.exit(failed ? 1 : 0);
+})();

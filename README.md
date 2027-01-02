@@ -41,7 +41,7 @@ The map is one data file, `shared/map/primordium-map.json`. Open the map app (`m
 
 ## Checking everything still works
 
-Run `node tools/test.js` (or `npm test`). GitHub also runs it on every push (`.github/workflows/test.yml`) and emails you if something fails. It checks the shared rule tables, the tactical deck at every Tactics level, items, shop links, and QR codes, the world map, the GM tool's game math and combat rules, and (if Python is installed) the Codex's guide parser.
+Run `node tools/test.js` (or `npm test`). GitHub also runs it on every push (`.github/workflows/test.yml`) and emails you if something fails. It checks the shared rule tables, the tactical deck at every Tactics level, saved characters, guided creation, items, shop links, and QR codes, scanning characters, the world map, First Session, the GM tool's game math and combat rules, and (if Python is installed) the Codex's guide parser.
 
 ## Publishing
 

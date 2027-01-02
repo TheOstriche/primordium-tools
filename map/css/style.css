@@ -1,6 +1,6 @@
 /* Primordium Map: a full-window map with everything else floating over it, on the shared theme
    (../shared/theme.css holds the colors, fonts, toasts, and the theme switch). This file only adds the map
-   app's layout. The map artwork's own colors are in js/draw.js. */
+   app's layout. The map artwork's own colors are in shared/map/draw.js. */
 html, body { height: 100%; }
 body { font: 15px/1.45 var(--f-ui); overflow: hidden; position: relative; }
 h2 { font: 400 22px/1.2 var(--f-display); letter-spacing: .02em; margin: 0 0 12px; overflow-wrap: anywhere; }
