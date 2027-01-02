@@ -60,7 +60,7 @@ function totals(c) {
 }
 
 /* ---------- the Damage bonus (../shared/character-rules.js, core.js) ---------- */
-const damageStat = skill => skill === Core.UNARMED.skill ? Core.UNARMED.stat : ({ A: 'AGI', S: 'STR', K: 'KNO' })[(PRIMORDIUM_GUIDE.skillNotes[skill] || {}).stat] || null;
+const { damageStat } = PrimordiumCharacter;
 // The trained skills that strike, and equipped weapons used without training, with their bonus by parts, and temp: how far a stat is raised or lowered right now.
 function damageRows(c, T) {
   const all = usable(c);

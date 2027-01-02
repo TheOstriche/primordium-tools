@@ -17,7 +17,7 @@
     ]
   };
   const totals = C.core(HERO);
-  const hero = { hp: totals.maxhp, armor: totals.armor, stats: totals.st, bonus: C.damageBonus(HERO, 'Sword', 'AGI'), move: Core.movement(totals.st.SPD) };
+  const hero = { hp: totals.maxhp, armor: totals.armor, stats: totals.st, bonus: C.damageBonus(HERO, 'Sword', C.damageStat('Sword')), move: Core.movement(totals.st.SPD) };
   const wolf = root.PRIMORDIUM_NPCS.find(n => n.name === 'Wolf');
   const ability = (skill, name) => Object.values(D.skills.find(s => s.name === skill).base).flat().find(i => i.name === name);
   const ABILITIES = { basic: ability('Sword', 'Basic Sword Attack'), guard: ability('Sword', 'Guarding Slash'), block: ability('Shield', 'Improved Block') };

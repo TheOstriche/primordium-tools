@@ -3,6 +3,6 @@
 window.SHEET_LISTS = {
   resources: ['Rage', 'Fury', 'Overcharge', 'Soul Shards'],
   conditions: ['Disoriented', 'Weakened', 'Silenced', 'Immobilized', 'Held', 'Stunned', 'Invisible'],
-  weapons: ['Sword', 'Dagger', 'One Handed Axe', 'Mace', 'Spear', 'Greatsword', 'Battle Axe', 'Warhammer', 'Bow', 'Crossbow', 'Magic focus', 'Other'],
+  otherWeapons: ['Magic focus', 'Other'],   // after every weapon skill
   armorSlots: ['Head / Neck', 'Chest', 'Arms', 'Legs / Feet', 'Shield']
 };

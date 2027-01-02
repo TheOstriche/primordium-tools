@@ -146,8 +146,7 @@ label.check input { width: 16px; height: 16px; accent-color: var(--glow); }
 .picker-main .cell { font-size: 13px; color: var(--ink-dim); text-align: right; }
 .picker-main .add { padding: 3px 8px; font-size: 13px; }
 .picker-detail { padding: 4px 8px 10px; background: var(--leaf-2); border-radius: var(--radius); margin-bottom: 6px; }
-.abilities { list-style: none; padding: 0; font-size: 13px; }
-.abilities li { margin: 4px 0; }
+.picker-detail .statblock { font-size: 13px; }
 
 .role { font-size: 12px; text-align: center; border-radius: 3px; padding: 1px 4px; }
 .role-minion { color: var(--ink-dim); border: 1px solid var(--rule); }

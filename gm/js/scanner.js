@@ -1,6 +1,7 @@
 // The camera window: reads QR codes with the laptop's camera until it is closed. It knows nothing about characters;
-// encounter.js says what a code means. The reading itself is jsQR (../lib/jsQR.js), because Chrome and Edge on
-// Windows can not read QR codes by themselves. Pictures are read on this laptop and never kept or sent.
+// encounter.js says what a code means. The reading itself is jsQR 1.4.0 (../lib/jsQR.js, Apache License 2.0,
+// lib/jsQR-LICENSE.txt), because Chrome and Edge on Windows can not read QR codes by themselves. It is a large file, so it
+// is loaded when the window first opens. Pictures are read on this laptop and never kept or sent.
 //   Scanner.open({ title, hint, onCode(text) })   onCode returns { text, kind } to show, or null to ignore the code
 (function () {
   const { h, fill } = UI;
@@ -19,6 +20,12 @@
   // close; also evens out the stripes a camera sees on a screen), its middle at full sharpness (a phone held further
   // away), and its middle softened (a dark room, where the picture is grainy).
   const canvas = document.createElement('canvas');
+  let reader = null;
+  // A script element works from a double-clicked file too. After a failure the next try loads it again.
+  const loadReader = () => reader ??= new Promise((ok, no) => {
+    const s = h('script', { src: 'lib/jsQR.js', onload: ok, onerror: () => { reader = null; s.remove(); no(new Error('jsQR')); } });
+    document.head.append(s);
+  });
   function look(video, turn) {
     const W = video.videoWidth, H = video.videoHeight;
     if (!W || !H) return null;
@@ -59,6 +66,8 @@
       stop();
       view.hidden = false;
       fill(status, 'Starting the camera. If the browser asks, allow it.');
+      try { await loadReader(); } catch (e) { return mine === asked ? fail('The code reader could not be loaded. Check the connection, then try again.') : undefined; }
+      if (mine !== asked) return;
       if (!navigator.mediaDevices) return fail('This browser can not use the camera here. Open the GM tool from its web address instead.');
       if (!deviceId) try { deviceId = localStorage.getItem(CAMERA_KEY); } catch (e) { /* storage blocked */ }
       const size = { width: { ideal: 1280 }, height: { ideal: 720 } };

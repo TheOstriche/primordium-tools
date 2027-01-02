@@ -107,3 +107,9 @@
 - Decisions: D-076 added.
 - Questions: none.
 - Files changed: `shared/` (combat-rules new; core), `gm/` (combat engine, rules, reference, page, brief), `sheet/` (rules, app, sheets, views, ui, page, sw, README), `intro/` (rules, combat screens, ui, page, README), `codex/` (app, sw), `tools/` (test-combat-rules new; test, test-core, test-intro), `README.md`, `ARCHITECTURE.md`, `CLAUDE.md`; context: state v25, knowledge v7, decisions, session-log, manifest.
+
+## S-018 · 2027-01-01 · Structure review, step 5
+- Summary: Repeated screen code is now shared, the GM tool's Combat tab is split into six files, and its two creature searches and layouts are one. No rule, number or game text changed. S-017 is on GitHub.
+- Decisions: D-077 added.
+- Questions: none.
+- Files changed: `shared/` (elements new; map/draw and map/terrain moved from `map/js/`; character-rules), `gm/` (combat-view split into combat-state, -map, -turns, -attack, -token and -view; creature-parts new; encounter, reference, scanner, ui, style, page, brief), `map/` (ui, page, brief), `intro/` (rules, page, README), `sheet/` (data, creation data, creation, rules, sheets, sw), `tools/` (test-creation, test-deck), `ARCHITECTURE.md`, `CLAUDE.md`; context: state v26, knowledge v8, decisions, session-log, manifest.

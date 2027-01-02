@@ -158,9 +158,6 @@ window.SHEET_CREATION = {
     }
   ],
 
-  // Weapons that need both hands, so they are never suggested with a shield (Skill Guide and the GM's NPC notes).
-  twoHanded: ['Greatsword', 'Battle Axe', 'Warhammer', 'Bow', 'Crossbow'],
-
   // "Something particular to my skill": traits to suggest for a build's main skill, in order, while points last.
   traitsFor: {
     'Sword': ['Soldier', 'Gladiator'], 'Dagger': ['Assassin'], 'One Handed Axe': ['Executioner', 'Rage of Revenge'], 'Mace': ['Soldier', 'Gladiator'], 'Spear': ['Soldier', 'Gladiator'],

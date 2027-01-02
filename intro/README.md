@@ -24,7 +24,7 @@ Plain scripts, loaded in order by `index.html`. Nothing is saved.
 - `js/rules.js`: the example hero, defending, stacks, and the practice fight. No screen code; `node tools/test-intro.js` checks it. The combat rules are `../shared/combat-rules.js`, the same the GM tool uses, and every number comes from `../shared/`.
 - `js/ui.js`: small pieces of HTML. `js/screens.js`: the world and making a character. `js/combat-screens.js`: fighting and the extras. `js/fight.js`: the practice fight on screen. `js/app.js`: moving between screens and passing on clicks.
 - `js/poem.js`: the poem, word for word from `../lore/creation-poem.md` (tested).
-- The map is drawn with the map app's own `draw.js` and `terrain.js`.
+- The map is drawn with `draw.js` and `terrain.js` from `../shared/map/`, the same the map app uses.
 
 ## Rules for changes
 

@@ -605,3 +605,13 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Claude's details, which the owner can change: the accepted difference stays (the sheet makes recovery easier after each roll, the GM tool after each phase), and perks that bend a rule for one character stay with the sheet. The tests fail if an app gets its own copy of these rules again. The short texts in First Session and the GM tool still say the rules in their own words, so read them when a rule changes.
 - Alternatives considered: none recorded.
 - Resolves: none.
+
+## D-077: Shared parts for the apps' screens
+- Date: 2027-01-01 · Session: S-018
+- Status: active
+- Decision: Step 5 of the structure review. Code that was written more than once is now written once. The GM tool and the map share the code that builds their screens (`shared/elements.js`); the map drawing moved to `shared/map/`, where the map and First Session both use it; which weapons are two-handed and the stat behind each skill's damage come from one place; the GM tool has one creature search and one stat block (`gm/js/creature-parts.js`); its Combat tab is split into six files; and the QR reader loads only when Scan characters is opened.
+- Why: The owner said yes to the step, so that new features are easier to add.
+- What the owner can see: the details in the Encounter tab's creature list look like the Reference tab's; the Reference search also finds creatures by ability and looks the same as the other; error messages stay on screen for 7 seconds in the GM tool and the map. No rule, number or game text changed.
+- Claude's details, which the owner can change: the 7 seconds. The Codex keeps its own table of the default deck, because it is guide text; a test checks that it agrees with the deck.
+- Alternatives considered: none recorded.
+- Resolves: none.

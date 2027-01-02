@@ -419,39 +419,12 @@
   }
 
   function drawFilters() {
-    const set = key => e => { filter[key] = e.target.value; drawPicker(); };
-    fill(els.pickerFilters,
-      h('input.search', { type: 'search', placeholder: 'Search by name or ability…', value: filter.text, oninput: set('text') }),
-      h('select', { onchange: set('family'), 'aria-label': 'Family' },
-        h('option', { value: '' }, 'All families'),
-        GameData.families().map(f => h('option', { value: f, selected: filter.family === f }, f))),
-      h('select', { onchange: set('role'), 'aria-label': 'Role' },
-        h('option', { value: '' }, 'All roles'),
-        GameData.ROLES.map(r => h('option', { value: r, selected: filter.role === r }, r))),
-      h('label.inline.small', 'Level ',
-        h('input.lvl', { type: 'number', min: 1, placeholder: 'min', value: filter.minLevel, oninput: set('minLevel') }),
-        ' to ',
-        h('input.lvl', { type: 'number', min: 1, placeholder: 'max', value: filter.maxLevel, oninput: set('maxLevel') }))
-    );
-  }
-
-  function matches(n) {
-    const t = filter.text.trim().toLowerCase();
-    if (t) {
-      const hay = [n.name, n.family, n.description, n.combatSkill, ...(n.abilities || []).map(a => a.name + ' ' + a.text)]
-        .join(' ').toLowerCase();
-      if (!hay.includes(t)) return false;
-    }
-    if (filter.family && n.family !== filter.family) return false;
-    if (filter.role && n.role !== filter.role) return false;
-    if (filter.minLevel && n.level < Number(filter.minLevel)) return false;
-    if (filter.maxLevel && n.level > Number(filter.maxLevel)) return false;
-    return true;
+    const by = CreatureParts.filters(filter, drawPicker);
+    fill(els.pickerFilters, by.text, by.family, by.role, by.level);
   }
 
   function drawPicker() {
-    const list = GameData.all().filter(matches)
-      .sort((a, b) => a.family.localeCompare(b.family) || a.level - b.level || a.name.localeCompare(b.name));
+    const list = CreatureParts.search(filter);
     const toLabel = pickTo === 'allies' ? 'ally' : 'enemy';
     fill(els.pickerList,
       h('div.picker-count.muted.small', list.length + (list.length === 1 ? ' NPC type' : ' NPC types')),
@@ -469,19 +442,7 @@
             title: 'Add to this encounter as an ' + toLabel,
             onclick: e => { e.stopPropagation(); addNpc(pickTo, n.name, 1); toast(n.name + ' added as an ' + toLabel + '.'); }
           }, 'Add')),
-        openDetail === n.name ? creatureDetail(n) : null))
-    );
-  }
-
-  function creatureDetail(n) {
-    return h('div.picker-detail',
-      h('p.small', GameData.STATS.map(k => k + ' ' + n.stats[k]).join(' · ')),
-      n.specialHp ? h('p.small', h('em', n.specialHp)) : null,
-      n.attributes && n.attributes !== 'None' ? h('p.small', h('strong', 'Attributes: '), n.attributes) : null,
-      n.humanoid ? h('p.small', n.combatSkill) : h('ul.abilities', (n.abilities || []).map(a => h('li',
-        h('span.rarity.rarity-' + a.rarity.toLowerCase(), a.rarity), ' ', h('strong', a.name),
-        a.cooldown ? h('span.muted', ' (cooldown ' + a.cooldown + ')') : null, ' – ', a.text))),
-      n.description && n.description !== 'Standard' ? h('p.small.muted', n.description) : null
+        openDetail === n.name ? h('div.picker-detail', CreatureParts.statBlock(n, true)) : null))
     );
   }
 

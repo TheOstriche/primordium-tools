@@ -135,6 +135,10 @@
     return { id, name: name.trim(), race: typeof race === 'string' && Object.hasOwn(D.races, race) ? race : '', level, hp, armor, stats: Object.fromEntries(STATS.map((s, i) => [s, stats[i]])) };
   }
 
+  // The stat a skill's damage uses, from the guide text (guide-data.js, which the page has to load); null when it deals none.
+  const DAMAGE_STAT = { A: 'AGI', S: 'STR', K: 'KNO' };
+  const damageStat = skill => skill === UNARMED.skill ? UNARMED.stat : DAMAGE_STAT[(root.PRIMORDIUM_GUIDE.skillNotes[skill] || {}).stat] || null;
+
   // The Damage bonus with a skill, by its parts: { stat, tier, path, always, total }. statKey: the skill's damage stat
   // (null for Shield). Counts equipped items, the traits and perks that always apply, and the sheet's own "other" field.
   // Bonuses with a condition are temporary (../shared/core.js), so they are left to the player.
@@ -165,5 +169,5 @@
     return { stat, tier, path, always, total: stat + tier + path + always, held: held.length > 0, offHand: off.length > 0 };
   }
 
-  root.PrimordiumCharacter = { SK, STATS, granted, untrained, pathProblems, readTrait, traitRules, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, forGM, scanText, readScan, damageBonus };
+  root.PrimordiumCharacter = { SK, STATS, WEAPONS, damageStat, granted, untrained, pathProblems, readTrait, traitRules, traitFx, traitGroup, traitConflicts, traitProblems, TRAIT_MAX, locksAll, traitSkills, skillPoints, core, forGM, scanText, readScan, damageBonus };
 })(typeof window !== 'undefined' ? window : globalThis);

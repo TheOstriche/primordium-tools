@@ -1,36 +1,8 @@
-// Small helpers every part of the map app uses: building elements, toasts, menus, dialogs, downloads.
+// Small helpers every part of the map app uses: menus, dialogs, downloads. Building elements
+// and toasts are ../shared/elements.js.
 (function () {
   'use strict';
-  // Build an element: h('div.card', { onclick }, child, 'text', ...)
-  function h(tag, attrs, ...children) {
-    const [name, ...classes] = tag.split('.');
-    const el = document.createElement(name || 'div');
-    if (classes.length) el.className = classes.join(' ');
-    if (attrs && (typeof attrs !== 'object' || attrs instanceof Node || Array.isArray(attrs))) { children.unshift(attrs); attrs = null; }
-    for (const [k, v] of Object.entries(attrs || {})) {
-      if (v == null || v === false) continue;
-      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-      else if (k === 'class') el.className += (el.className ? ' ' : '') + v;
-      else if (k === 'value') el.value = v;
-      else if (k === 'checked' || k === 'selected' || k === 'disabled' || k === 'open') el[k] = !!v;
-      else el.setAttribute(k, v === true ? '' : v);
-    }
-    append(el, children);
-    return el;
-  }
-  function append(el, children) {
-    for (const c of children.flat(Infinity)) {
-      if (c == null || c === false) continue;
-      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
-    }
-  }
-  function fill(el, ...children) { el.replaceChildren(); append(el, children); }
-
-  function toast(message, kind) {
-    const t = h('div.toast' + (kind ? '.' + kind : ''), message);
-    document.getElementById('toasts').append(t);
-    setTimeout(() => t.remove(), kind === 'bad' ? 7000 : 3800);
-  }
+  const { h, append, fill, toast } = window.PrimordiumElements;
 
   // Turns a button into one that opens a small menu. items() returns [label, action, enabled] entries, or null
   // for a dividing line; it is asked each time the menu opens, so entries can follow the current state.

@@ -60,7 +60,7 @@ function itemSheet(id) {
   const armorFields = `<div class="row2">
       <label class="field"><span>Slot</span><select name="slot">${LISTS.armorSlots.map(v => opt(v, it.slot)).join('')}</select></label>
       <label class="field"><span>Weight</span><select name="weight">${['light', 'heavy'].map(v => opt(v, it.weight || 'heavy')).join('')}</select></label></div>`;
-  const weaponFields = `<label class="field"><span>Weapon type</span><select name="wtype">${LISTS.weapons.map(v => opt(v, it.wtype)).join('')}</select></label>
+  const weaponFields = `<label class="field"><span>Weapon type</span><select name="wtype">${[...PrimordiumCharacter.WEAPONS, ...LISTS.otherWeapons].map(v => opt(v, it.wtype)).join('')}</select></label>
     <label class="field"><span>Held in</span><select name="hand"><option value="main">Main hand, or both</option><option value="off" ${it.hand === 'off' ? 'selected' : ''}>Off hand</option></select></label>`;
   const common = `<div class="row2">
       <label class="field"><span>Material (sets tier)</span><select name="material" id="matPick"><option value="">Choose</option>

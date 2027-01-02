@@ -21,7 +21,7 @@ A laptop web app for running combat in **Primordium 2.0**, an original tabletop 
 8. **Custom creature builder:** create, edit, and delete new NPC types (including Bosses) saved locally and included in the backup file. Same shape as `npc-data.js` entries. Use `data/scaling.json` to suggest HP, armor, and damage for the chosen role, level, and armor class, and flag stats far off budget. Custom creatures appear in the enemy picker and data browser.
 
 ## Status (2026-10-08)
-All eight features are built. Tabs: Encounter, Combat (grid map and combat in one screen), Reference, NPC types, Save. Code layout: `js/rules.js` (scaling math), `js/combat-engine.js` (combat rules), and `js/skills.js` (humanoid skill abilities) hold no screen code and are checked by `node tools/test-rules.js` and `node tools/test-combat.js`; each tab has its own file in `js/`.
+All eight features are built. Tabs: Encounter, Combat (grid map and combat in one screen), Reference, NPC types, Save. Code layout: `js/rules.js` (scaling math), `js/combat-engine.js` (combat rules), and `js/skills.js` (humanoid skill abilities) hold no screen code and are checked by `node tools/test-rules.js` and `node tools/test-combat.js`; each tab has its own file in `js/`, except Combat, which has six (`js/combat-state.js` lists them; they share `CombatScreen`). `js/creature-parts.js` finds creatures and draws their stat block, for the Encounter and Reference tabs.
 
 ### Added 2026-10-09 (owner request)
 - **Allies:** friendly NPCs (summons, guides, local help) are added to an encounter's party (`enc.allies`, same shape as `enemies`) and fight as combatants of kind `ally` on the players' side. The NPC picker switches between adding to Enemies or Allies; the combat bar's "Add NPC" adds either mid-fight.
@@ -36,11 +36,11 @@ All eight features are built. Tabs: Encounter, Combat (grid map and combat in on
 - Tool defaults the owner may change (not guide rules): the shop kinds and what each stocks, quantities, the rare-tier chance, Oak only for bows, shields, and spears, and Condition after a ±50% material rounded down.
 
 ### Added 2026-11-11 (code review)
-- **Undo:** every combat change goes through `act()` in `js/combat-view.js`, which keeps the combat as it was (up to 50 steps, this visit only). The Undo button and Ctrl+Z restore it. Make new combat changes through `act()` so they can be undone.
+- **Undo:** every combat change goes through `act()` in `js/combat-state.js`, which keeps the combat as it was (up to 50 steps, this visit only). The Undo button and Ctrl+Z restore it. Make new combat changes through `act()` so they can be undone.
 - **Saving:** `Store.saveNow()` never rejects; failures reach `Store.onError` listeners (shown as a banner). Loaded and imported state goes through `shaped()`. A backup restore reads everything before it writes anything. A second open tab triggers a warning.
 
 ### Added 2027-01-01 (owner request): Scanning characters
-- **Scan characters** (Encounter tab) opens `js/scanner.js`, a camera window that reads QR codes with `lib/jsQR.js` (jsQR, Apache License 2.0; do not edit it). The sheet's ⋯ → Show QR code makes the code. A scan adds the player or updates them at once, and the window stays open for the next one.
+- **Scan characters** (Encounter tab) opens `js/scanner.js`, a camera window that reads QR codes with `lib/jsQR.js` (jsQR, Apache License 2.0; do not edit it; it loads when the window first opens). The sheet's ⋯ → Show QR code makes the code. A scan adds the player or updates them at once, and the window stays open for the next one.
 - A backup file and a scan both end in `takeIn()` in `js/encounter.js`, with what `PrimordiumCharacter.forGM()` gives. If the GM tool should keep something new about a character, add it to `forGM`, `scanText` and `readScan` together and raise the `PRMCHAR1` mark; `node tools/test-scan.js` checks them.
 - A fight in progress keeps the numbers it started with, as with the file import.
 

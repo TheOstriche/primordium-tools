@@ -25,6 +25,12 @@ for (const lv of K.LEVELS) {
 // Card assignment text matches the Game Guide's default.
 const b0 = K.build({base: 0});
 check(b0.mapping.Basic === '2 through 6, black 7s', 'default Basic: ' + b0.mapping.Basic);
+// The Codex's table of the default deck is guide text; it has to say what the deck does.
+const codex = new Function('window', fs.readFileSync(path.join(__dirname, '..', 'codex', 'codex-data.js'), 'utf8') + '\nreturn window;')({});
+for (const d of Object.values(codex)[0].tables.deck.filter(d => d.cards)) {
+  const said = d.mapping.replace(/,? and the /g, ', ').toLowerCase(), is = (b0.mapping[d.rarity] || '').toLowerCase();
+  check(b0.counts[d.rarity] === d.cards && (said === is || d.rarity === 'Legendary'), `the Codex table agrees about ${d.rarity}: ${d.cards}, ${d.mapping}`);
+}
 check(b0.mapping.Common === 'Red 7s, 8 through 10, black Jacks', 'default Common: ' + b0.mapping.Common);
 check(b0.mapping.Rare === 'Red Kings, black Aces', 'default Rare: ' + b0.mapping.Rare);
 

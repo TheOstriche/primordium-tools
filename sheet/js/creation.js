@@ -4,13 +4,11 @@
 (function (root) {
   "use strict";
   const D = root.PRIMORDIUM_DATA, G = root.PRIMORDIUM_GUIDE, Q = root.SHEET_CREATION, Items = root.PrimordiumItems;
-  const { STATS, STAT_NAMES } = root.PrimordiumCore, { SK, traitGroup, traitSkills, skillPoints, TRAIT_MAX, locksAll } = root.PrimordiumCharacter;
+  const { STATS, STAT_NAMES, TWO_HANDED } = root.PrimordiumCore, { SK, traitGroup, traitSkills, skillPoints, TRAIT_MAX, locksAll, damageStat } = root.PrimordiumCharacter;
   const TRAIT = Object.fromEntries(D.traits.map(t => [t.name, t]));
   const TRAIT_POINTS = 2;   // Game Guide, Character Creation
   const OWN_MAX = 1;        // of the player's own starting points in one skill: they go into different skills (owner, 2026-12-26)
   const isMagic = skill => SK[skill] && SK[skill].group === 'Mental';
-  // The stat a skill's damage uses (null for skills that deal none).
-  const damageStat = skill => ({ A: 'AGI', S: 'STR', K: 'KNO' })[(G.skillNotes[skill] || {}).stat] || null;
   const sum = list => list.reduce((a, b) => a + b, 0);
 
   /* ---------- the draft ---------- */
@@ -231,12 +229,12 @@
     const pool = a.magic === 'all' ? magics : weapons;
     // A shield is not a weapon: someone who wants one gets it beside a one-handed weapon.
     const wantsShield = a.magic === 'none' && val('Shield') > Math.max(...weapons.map(val));
-    const primaries = rank(pool.filter(x => !(wantsShield && Q.twoHanded.includes(x))), val).slice(0, 3);
+    const primaries = rank(pool.filter(x => !(wantsShield && TWO_HANDED.includes(x))), val).slice(0, 3);
     const used = new Set(), builds = [];
     for (const primary of primaries) {
       const main = damageStat(primary);
       // What else could go beside it, best first. The attribute that feeds the main skill wins ties.
-      const fits = rank(D.skills.map(x => x.name).filter(x => x !== primary && !weapons.includes(x) && (a.magic === 'all' || !isMagic(x)) && !(x === 'Shield' && Q.twoHanded.includes(primary))),
+      const fits = rank(D.skills.map(x => x.name).filter(x => x !== primary && !weapons.includes(x) && (a.magic === 'all' || !isMagic(x)) && !(x === 'Shield' && TWO_HANDED.includes(primary))),
         x => val(x) + (ATTRIBUTE[x] === main ? 1 : ATTRIBUTE[x] ? 0 : .5));
       const secondary = a.magic === 'some' ? rank(magics, val)[0] : wantsShield ? 'Shield' : fits[0];
       let skills = { [primary]: 1, [secondary]: 1 };

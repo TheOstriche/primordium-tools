@@ -8,7 +8,7 @@ for (const f of ['shared/core.js', 'shared/items-data.js', 'shared/items.js', 's
   (0, eval)(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
 }
 const D = window.PRIMORDIUM_DATA, G = window.PRIMORDIUM_GUIDE, Q = window.SHEET_CREATION, C = window.PrimordiumCharacter, M = window.PrimordiumCreation, Items = window.PrimordiumItems;
-const { STATS } = window.PrimordiumCore;
+const { STATS, TWO_HANDED } = window.PrimordiumCore;
 let fails = 0;
 const check = (ok, msg, bad) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg + (ok || !bad ? '' : ': ' + [].concat(bad).slice(0, 8).join('; '))); if (!ok) fails++; };
 const draft = extra => Object.assign(M.blankDraft(), extra);
@@ -18,7 +18,7 @@ let ids = 0; const uid = () => 'i' + ids++;
 /* ---------- the data names things that exist ---------- */
 const skills = new Set(D.skills.map(s => s.name)), traits = new Set(D.traits.map(t => t.name)), races = new Set(Object.keys(D.races));
 const opts = Q.questions.flatMap(q => q.options);
-const badSkills = [...opts.flatMap(o => Object.keys(o.skills || {})), ...Q.twoHanded, ...Object.keys(Q.traitsFor), ...Object.values(Q.raceFit).flatMap(Object.keys)].filter(x => !skills.has(x));
+const badSkills = [...opts.flatMap(o => Object.keys(o.skills || {})), ...Object.keys(Q.traitsFor), ...Object.values(Q.raceFit).flatMap(Object.keys)].filter(x => !skills.has(x));
 check(!badSkills.length, 'every skill the questions name exists', badSkills);
 check(opts.every(o => (o.races || []).every(r => races.has(r)) && Object.keys(o.stats || {}).every(s => STATS.includes(s))) && Object.keys(Q.raceFit).every(r => races.has(r)), 'every race and stat they name exists');
 check(Object.values(Q.traitsFor).flat().every(t => traits.has(t)), 'every suggested trait exists', Object.values(Q.traitsFor).flat().filter(t => !traits.has(t)));
@@ -85,7 +85,7 @@ function verify(x) {
     if (x.answers.magic === 'none' && b.race !== 'Avichai' && M.trained(y).some(M.isMagic)) say('magic for someone who wants none');
     if (x.answers.magic === 'all' && !M.isMagic(b.primary)) say('no magic for a mage');
     if (x.answers.magic === 'some' && !(M.trained(y).some(M.isMagic) && !M.isMagic(b.primary))) say('not a weapon and magic');
-    if (M.tierOf(y, 'Shield') && Q.twoHanded.includes(b.primary)) say('a shield with a two-handed weapon');
+    if (M.tierOf(y, 'Shield') && TWO_HANDED.includes(b.primary)) say('a shield with a two-handed weapon');
     if (Object.keys(C.traitConflicts(M.traitsOf(y))).length) say('two traits from one group');
     if (!b.why.race || /undefined|NaN/.test(JSON.stringify(b))) say('broken reason');
     seen.race.add(b.race); M.trained(y).forEach(s => seen.skill.add(s));

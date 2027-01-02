@@ -1,6 +1,6 @@
 // Reference tab: quick lookup for skills, NPCs (stat blocks), races and traits, and the rules docs.
 (function () {
-  const { h, fill, fmt, toast } = UI;
+  const { h, fill, toast } = UI;
   const DATA = window.PRIMORDIUM_DATA || { skills: [], races: {}, traits: {} };
   const DOCS = window.PRIMORDIUM_DOCS || [];
 
@@ -110,23 +110,10 @@
   // ---------- Enemies ----------
 
   function drawEnemies() {
-    const f = state.enemyFilter;
-    const listBody = h('div');
-    const set = key => e => { f[key] = e.target.value; drawEnemyList(); };
-    fill(els.list,
-      h('input.search', { type: 'search', placeholder: 'Search NPCs…', value: f.text, oninput: set('text') }),
-      h('div.row',
-        h('select', { onchange: set('family') }, h('option', { value: '' }, 'All families'),
-          GameData.families().map(x => h('option', { value: x, selected: f.family === x }, x))),
-        h('select', { onchange: set('role') }, h('option', { value: '' }, 'All roles'),
-          GameData.ROLES.map(x => h('option', { value: x, selected: f.role === x }, x)))),
-      listBody);
+    const listBody = h('div'), by = CreatureParts.filters(state.enemyFilter, () => drawEnemyList());
+    fill(els.list, by.text, h('div.row', by.family, by.role), listBody);
     function drawEnemyList() {
-      const t = f.text.trim().toLowerCase();
-      const list = GameData.all().filter(n =>
-        (!f.family || n.family === f.family) && (!f.role || n.role === f.role) &&
-        (!t || [n.name, n.family, n.description, n.combatSkill, ...(n.abilities || []).map(a => a.name + ' ' + a.text)].join(' ').toLowerCase().includes(t)))
-        .sort((a, b) => a.family.localeCompare(b.family) || a.level - b.level);
+      const list = CreatureParts.search(state.enemyFilter);
       let fam = null;
       fill(listBody, list.map(n => {
         const head = n.family !== fam ? h('div.list-group', (fam = n.family)) : null;
@@ -143,7 +130,7 @@
     const n = state.enemy && GameData.find(state.enemy);
     if (!n) return fill(els.detail, h('p.muted', 'Choose an NPC.'));
     fill(els.detail,
-      statBlock(n),
+      CreatureParts.statBlock(n),
       h('div.row',
         [['enemies', 'Add as enemy'], ['allies', 'Add as ally']].map(([list, label]) => h('button', {
           onclick: () => {
@@ -161,42 +148,6 @@
           n.custom ? 'Edit' : 'Copy as a new NPC type')));
   }
 
-  // A full stat block, used here and in the creature builder's preview.
-  function statBlock(n) {
-    const budget = Rules.budgetFor(n.role, Rules.builtFor(n));
-    const est = Rules.estimateDamagePerTurn(n);
-    return h('div.statblock',
-      h('h1', n.name, n.custom ? h('span.tag', 'custom') : null),
-      h('p.muted', [n.family, n.role, 'Level ' + n.level, n.size, n.alignment].filter(Boolean).join(' · ')),
-      h('div.sb-grid',
-        sbStat('HP', n.hp != null ? n.hp : '—'),
-        sbStat('Armor', n.armor || 0),
-        Combat.wornCondition(n) != null ? sbStat('Armor Condition', Combat.wornCondition(n)) : null,
-        sbStat('Tactics', n.tactics),
-        sbStat('XP', fmt(n.xp != null ? n.xp : Rules.xpFor(n.role, Rules.builtFor(n)), 2)),
-        sbStat('Move', PrimordiumCore.movement(n.stats.SPD) + 'M'),
-        sbStat('Initiative', PrimordiumCombat.npcInitiative(n.stats.PER)),
-        n.turnsPerPhase > 1 ? sbStat('Turns', n.turnsPerPhase + ' per phase') : null),
-      h('div.sb-stats', GameData.STATS.map(k => h('div', { title: GameData.STAT_NAMES[k] }, h('span.muted.small', k), h('strong', signed(n.stats[k]))))),
-      n.specialHp ? h('p', h('strong', 'Special HP: '), n.specialHp) : null,
-      n.attributes && n.attributes !== 'None' ? h('p', h('strong', 'Attributes: '), n.attributes) : null,
-      n.humanoid
-        ? h('div.sb-abilities', h('h3', 'Combat skill'), h('p', n.combatSkill))
-        : h('div.sb-abilities', h('h3', 'Abilities'),
-          (n.abilities || []).map(a => h('div.entry',
-            h('div.entry-head', h('strong', a.name),
-              h('span.rarity.rarity-' + a.rarity.toLowerCase(), a.rarity),
-              a.type && a.type !== 'Standard' ? h('span.chip', a.type) : null,
-              Combat.cooldownOf(a) ? h('span.chip', Combat.cooldownOf(a) === 'combat' ? 'once per combat' : 'cooldown ' + Combat.cooldownOf(a)) : null,
-              a.attack ? h('span.muted.small', 'avg ' + fmt(Rules.attackAverage(a.attack), 1)) : null),
-            h('p.small', a.text)))),
-      n.description && n.description !== 'Standard' ? h('p.muted', n.description) : null,
-      budget ? h('p.muted.small', 'Built for a party of level ' + Rules.builtFor(n) + '. Budget for that ' + n.role + ': ' + budget.hp + ' HP (no armor), ' +
-        budget.damagePerTurn + ' damage per turn.' + (est != null ? ' This creature averages about ' + fmt(est, 1) + ' per turn.' : '')) : null);
-  }
-  const sbStat = (label, value) => h('div.sb-stat', h('span.muted.small', label), h('strong', String(value)));
-  const signed = v => (v > 0 ? '+' : '') + (v || 0);
-
   // ---------- Races and traits ----------
 
   function drawRaces() {
@@ -212,7 +163,7 @@
       h('h1', 'Races'),
       Object.entries(DATA.races).map(([name, r]) => h('div.entry.race', { id: 'race-' + name },
         h('div.entry-head', h('strong', name), h('span.chip', r.hp + ' HP'), r.armor ? h('span.chip', r.armor + ' armor') : null),
-        h('div.sb-stats', (r.stats || []).map((v, i) => h('div', h('span.muted.small', GameData.STATS[i]), h('strong', signed(v))))),
+        h('div.sb-stats', (r.stats || []).map((v, i) => h('div', h('span.muted.small', GameData.STATS[i]), h('strong', CreatureParts.signed(v))))),
         h('ul.small', (r.traits || []).map(t => h('li', t))),
         r.resist ? h('p.small.muted', 'Resistances: ' + [].concat(r.resist).join(', ')) : null)),
       h('h1', { id: 'traits' }, 'Background traits'),
@@ -242,6 +193,4 @@
     fill(els.detail, h('div.markdown', Markdown.render(doc.markdown)));
   }
 
-  App.register('reference', render);
-  window.Reference = { statBlock };
-})();
+  App.register('reference', render);})();
