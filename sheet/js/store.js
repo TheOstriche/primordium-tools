@@ -94,28 +94,31 @@ function blank(name) {
   return c;
 }
 
-// Characters saved by earlier versions: fill in missing fields and move old layouts to the current one.
+// Fields that hold a set of named values, and fields that hold a list of entries. A damaged or hand-edited backup can hold
+// anything there, and one bad value would stop the whole app, so upgrade() puts each back into its shape.
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const entries = v => (Array.isArray(v) ? v : []).filter(isObj);
+// Characters saved by earlier versions: fill in missing fields and move old layouts to the current one. A sound character
+// of this version is not changed.
 function upgrade(c) {
-  if (!c.stats || typeof c.stats !== 'object') c.stats = {};
-  if (c.items && !Array.isArray(c.items)) c.items = [];
-  if (c.aug && !Array.isArray(c.aug)) c.aug = [];
-  c.trin ??= { dmg: '', a: '', b: '' };
+  for (const k of ['stats', 'skills']) if (!isObj(c[k])) c[k] = {};
+  if (!isObj(c.trin)) c.trin = { dmg: '', a: '', b: '' };
+  if (c.deckPicks !== undefined && !isObj(c.deckPicks)) delete c.deckPicks;
+  for (const k of ['traits', 'abilities']) c[k] = entries(c[k]);
+  for (const k of ['items', 'aug']) if (c[k]) c[k] = entries(c[k]);   // missing ones come from version 1, below
   c.armorOther ??= n(c.armor);
   c.dmgOther ??= 0;
-  c.skills ??= {};
-  c.traits ??= [];
-  c.abilities ??= [];
   c.mode ??= 'standard';
   // Notes were one text (c.notes) until 2027-01: it becomes the first note. The list has its own name, so a phone that
   // still has the old version can open a newer character without damaging its notes.
-  c.noteList = (Array.isArray(c.noteList) ? c.noteList : []).filter(x => x && typeof x === 'object');
+  c.noteList = entries(c.noteList);
   if (typeof c.notes === 'string' && c.notes.trim()) c.noteList.push({ id: uid(), title: 'Earlier notes', text: c.notes });
   delete c.notes;
   if (!c.items) {   // version 1 kept equipment, weapons, and a free-text inventory separately
     c.items = [];
-    (c.equip || []).forEach((e, i) => e.item && c.items.push({ id: uid(), name: e.item, desc: '', qty: 1, equipped: true, kind: 'armor',
+    entries(c.equip).forEach((e, i) => e.item && c.items.push({ id: uid(), name: e.item, desc: '', qty: 1, equipped: true, kind: 'armor',
       slot: LISTS.armorSlots[Math.min(i, 3)], weight: 'heavy', material: '', tier: n(e.tier), armor: n(e.armor), cond: e.cond, special: '' }));
-    (c.weapons || []).forEach(w => w.item && c.items.push({ id: uid(), name: w.item, desc: '', qty: 1, equipped: true, kind: 'weapon',
+    entries(c.weapons).forEach(w => w.item && c.items.push({ id: uid(), name: w.item, desc: '', qty: 1, equipped: true, kind: 'weapon',
       wtype: 'Other', material: '', tier: n(w.tier), ap: n(w.ap), cond: w.cond, special: '' }));
     if (c.inventory) c.items.push({ id: uid(), name: 'Pack (from earlier notes)', desc: c.inventory, qty: 1, equipped: false });
   }
@@ -125,8 +128,11 @@ function upgrade(c) {
     for (const [k, v] of Object.entries(c.resources || {})) if (n(v)) c.aug.push({ id: uid(), cat: 'resource', type: k, count: n(v) });
     for (const [k, v] of Object.entries(c.conditions || {})) if (v) c.aug.push({ id: uid(), cat: 'condition', type: k, count: 1 });
   }
-  c.items.forEach(i => { if (i && i.wtype === 'Staff or Focus') i.wtype = 'Magic focus'; });   // renamed 2026-12
-  for (const k of Object.keys(c.skills)) if (!SK[k]) delete c.skills[k];   // a skill that no longer exists
+  c.items.forEach(i => { if (i.wtype === 'Staff or Focus') i.wtype = 'Magic focus'; });   // renamed 2026-12
+  for (const [k, s] of Object.entries(c.skills)) {
+    if (!Object.hasOwn(SK, k) || !isObj(s)) { delete c.skills[k]; continue; }   // a skill that no longer exists
+    for (const t of ['base', 'ptier']) if (!(n(s[t]) >= 0 && n(s[t]) <= 4)) s[t] = Math.max(0, Math.min(4, n(s[t])));
+  }
   return c;
 }
 

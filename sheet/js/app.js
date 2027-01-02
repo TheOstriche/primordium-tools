@@ -327,16 +327,19 @@ $('#exportBtn').onclick = () => {
 };
 $('#importFile').onchange = async e => {
   try {
-    const chars = Object.values(adopt(JSON.parse(await e.target.files[0].text())));
-    if (!chars.length) throw new Error('no characters');
+    const found = Object.values(adopt(JSON.parse(await e.target.files[0].text())));
+    if (!found.length) throw new Error('no characters');
+    // Only characters that can be shown are let in, so a damaged file never touches the ones on this phone.
+    const chars = found.filter(canOpen), bad = found.filter(c => !chars.includes(c)).map(c => c.name || 'Unnamed');
+    if (!chars.length) { e.target.value = ''; return toast(['Nothing was imported', `Damaged in this file: ${bad.join(', ')}.`]); }
     // A character already on this phone is replaced by the backup's copy: say so first.
     const replaced = chars.filter(c => db[c.id]);
     if (replaced.length && !confirm(`Replace ${replaced.map(c => c.name || 'Unnamed').join(', ')} with the backup's ${replaced.length === 1 ? 'copy' : 'copies'}?`)) return void (e.target.value = '');
-    chars.forEach(c => db[c.id] = upgrade(c));
+    chars.forEach(c => db[c.id] = c);
     saveNow();
     $('#menu').close();
     listView();
-    toast([`Imported ${Core.plural(chars.length, 'character')}`]);
+    toast([`Imported ${Core.plural(chars.length, 'character')}`, ...(bad.length ? [`Left out, damaged in this file: ${bad.join(', ')}.`] : [])]);
   } catch (err) {
     toast(['That file is not a Primordium backup', 'Choose a file made with Export all characters.']);
   }

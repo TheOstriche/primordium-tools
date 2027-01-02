@@ -90,5 +90,13 @@ check(ev.played && ev.played.rarity === b0.byId[firstCard].rar && ev.played.ids[
 K.act(s, b0, 'sel', 0); K.act(s, b0, 'sel', 1); ev = K.act(s, b0, 'reeval');
 check(!ev.played && ev.drawn.length === 2, 'Re-Evaluate reports two cards drawn and nothing played');
 
+// A saved hand from a damaged backup starts over; a sound one is kept.
+{
+  const b = K.build({ base: 4, path: K.LEVELS[5].path, ptier: 4 }), s = JSON.parse(JSON.stringify(K.newState(b)));
+  check(K.fit(s, b) === s && K.fit({ ...s, log: 'Played <b>7♠</b>.', reserve: [null, s.draw[0]] }, b).hand === s.hand, 'a sound saved hand is kept');
+  const bad = [{ hand: null }, { hand: ['nope'] }, { draw: 5 }, { discard: [null] }, { reserve: 'x' }, { sel: null }, { used: null }, { plan: 'x' }, { peek: [1] }, { pick: {} }, { log: '<img src=x>' }];
+  check(bad.every(x => { const t = K.fit({ ...s, ...x }, b); return t.hand !== s.hand && t.hand.length === 3 && t.log === 'Fresh deck. Drew 3.'; }), 'a damaged saved hand starts over');
+}
+
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll checks passed');
 process.exit(fails ? 1 : 0);

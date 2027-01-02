@@ -31,4 +31,21 @@ check(first.items.length === 3 && first.aug.length === 1 && first.noteList.lengt
 
 const odd = open({ id: 'x', name: 'Odd', noteList: [null, 5, { id: '"><img>', title: 't', text: 'u' }] });
 check(odd.noteList.length === 1 && /^[\w-]+$/.test(odd.noteList[0].id) && open({ id: 'y', name: 'Y', noteList: 'text' }).noteList.length === 0, 'damaged notes in a backup are dropped or given a safe id');
+
+// Damaged or hand-edited backups: whatever a field holds, the character comes back in a shape the app can show.
+const full = { ...now, id: 'full', traits: [{ name: 'Nimble', effect: '+1 Agility', cost: 1 }], abilities: [{ name: 'Gift', skill: '' }], deckPicks: { a: '2' },
+  skills: { Sword: { base: 4, path: 'Duelist', ptier: 2 }, Tactics: { base: 1, path: '', ptier: 0 } } };
+check(JSON.stringify(open(full)) === JSON.stringify(full), 'a sound character is not changed by the repairs');
+const SHAPES = { stats: 'set', trin: 'set', skills: 'set', items: 'list', aug: 'list', traits: 'list', abilities: 'list', noteList: 'list' };
+const fits = c => Object.entries(SHAPES).every(([k, want]) => want === 'list'
+  ? Array.isArray(c[k]) && c[k].every(x => x && typeof x === 'object') : c[k] && typeof c[k] === 'object' && !Array.isArray(c[k]))
+  && Object.values(c.skills).every(x => x && x.base >= 0 && x.base <= 4);
+const wrong = Object.keys(SHAPES).concat('deckPicks', 'equip', 'weapons').flatMap(k => [5, 'x', true, null, {}, [], [null], [5, 'x']].filter(v => {
+  try { return !fits(open({ ...full, [k]: v })) || !fits(open({ id: 'v', name: 'V', [k]: v })); } catch (e) { return true; }
+}).map(v => `${k}: ${JSON.stringify(v)}`));
+check(!wrong.length, 'a wrong value in any field is repaired' + (wrong.length ? ': ' + wrong.join('; ') : ''));
+const mixed = open({ ...full, items: [null, ...full.items], traits: [5, ...full.traits] });
+check(JSON.stringify(mixed.items) === JSON.stringify(full.items) && JSON.stringify(mixed.traits) === JSON.stringify(full.traits), 'the sound entries beside a damaged one are kept');
+const tiers = open({ ...full, skills: { Sword: { base: 1e999, path: '', ptier: -3 }, constructor: { base: 1 }, Bow: null, Fire: 3 } });
+check(JSON.stringify(Object.keys(tiers.skills)) === '["Sword"]' && tiers.skills.Sword.base <= 4 && tiers.skills.Sword.ptier === 0, 'impossible tiers and unknown skills are put right');
 process.exit(failed ? 1 : 0);

@@ -89,3 +89,9 @@
 - Decisions: D-071 added.
 - Questions: A-016 added.
 - Files changed: `shared/character-rules.js`, `shared/qr.js`, `shared/theme.css`, `sheet/`, `gm/` (scanner and jsQR new), `codex/sw.js`, `tools/test-scan.js` (new), `tools/test.js`, `ARCHITECTURE.md`, `CLAUDE.md`; context: state v22, decisions, questions, work-products, session-log, manifest.
+
+## S-015 · 2027-01-01 · Structure review, steps 1 and 2
+- Summary: Reviewed the structure of the whole project and did the first two steps the owner picked: damaged characters no longer lock the sheet, the perks used by the Damage bonus are guarded by a test, and the skills file has one entry to a line (the contents are identical). No rule, lore or wording changed. S-014 is on GitHub.
+- Decisions: D-072 added.
+- Questions: Q-040 and Q-041 added.
+- Files changed: `sheet/` (store, app, views, sw, brief), `shared/primordium-data.js` (layout only), `shared/tactics-deck.js`, `codex/sw.js`, `tools/` (format-data new; data-links, export-handoffs, tests), `ARCHITECTURE.md`; context: state v23, decisions, questions, session-log, manifest.

@@ -138,8 +138,16 @@
     return {v: 1, sig: sig(b), draw, hand: draw.splice(0, 3), discard: [], reserve: [], plan: null, sel: [], used: {}, boost: false,
       peek: null, pick: null, log: 'Fresh deck. Drew 3.'};
   }
+  // A saved state can come from a damaged backup: every pile must be a list of this deck's cards (a reserve slot may be
+  // empty), and the log line, which is shown as HTML, may hold no tag but <b>.
+  function sound(s, b) {
+    const card = id => typeof id === 'string' && Object.hasOwn(b.byId, id), pile = l => Array.isArray(l) && l.every(card);
+    return ['draw', 'hand', 'discard'].every(k => pile(s[k])) && Array.isArray(s.reserve) && s.reserve.every(id => id == null || card(id))
+      && Array.isArray(s.sel) && !!s.used && typeof s.used === 'object' && (!s.plan || card(s.plan)) && (!s.peek || pile(s.peek))
+      && (!s.pick || (pile(s.pick.ids) && pile(s.pick.keep))) && !/<(?!\/?b>)/.test(String(s.log ?? ''));
+  }
   // Keep a saved state if it still fits this deck (promotions only change rarities); start over if the cards changed.
-  const fit = (s, b) => s && s.v === 1 && s.sig === sig(b) ? s : newState(b);
+  const fit = (s, b) => s && s.v === 1 && s.sig === sig(b) && sound(s, b) ? s : newState(b);
   const drawTo3 = s => { while (s.hand.length < 3 && s.draw.length) s.hand.push(s.draw.shift()); };
   const name = (b, id) => { const c = b.byId[id]; return c.r === 'JK' ? 'Joker' : c.id; };
   const isJoker = (b, id) => b.byId[id].r === 'JK';

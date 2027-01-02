@@ -154,7 +154,9 @@ ${code(json(NPCS))}
     'Held in Reserve': 'adds a reserve slot, one swap per phase', 'Measured Breather': 'breather keeps 8 chosen from the top 12', 'Master Plan': 'once per day, +1 rarity', 'Lead by Example': 'adds the Lead by Example play',
     'Battle Plan': 'adds setting and calling a battle plan', 'Rally': 'adds the once-per-combat Rally play', 'Victory Plan': 'an ally\'s called plan counts one rarity higher', 'House Rules': 'jokers may count as Mythic',
     'Heavy Lifter': 'doubles Strength\'s share of the carry limit, +10', 'Trained Resilience': 'stacks need 3 instead of 4 to recover', 'Hardy': 'damaging stacks deal 1 less per die (shown on the stack)',
-    'Shrug It Off': 'recovery removes 1 more damaging stack', 'Unyielding Flesh': 'damaging stacks cap at 5'
+    'Shrug It Off': 'recovery removes 1 more damaging stack', 'Unyielding Flesh': 'damaging stacks cap at 5',
+    'Augmented Crossbow': 'crossbow counts two tiers higher', 'Chosen Weapon': '+1 Damage bonus with physical weapons', 'Heavy Weapon Expert': 'half of Strength added to the crossbow Damage bonus',
+    'Armored Artillery': 'half of the best worn armor tier added to the crossbow Damage bonus'
   };
   // One row per name (the deck reads some perks in two places).
   const skillOf = n => P.skills.find(s => [...Object.values(s.base), ...Object.values(s.paths).flatMap(Object.values)].flat().some(e => e.name === n))?.name || '?';

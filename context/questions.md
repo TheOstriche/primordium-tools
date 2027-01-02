@@ -336,6 +336,18 @@
 - Status: open
 - Notes: The owner has no name for it yet and is still working on it (2026-12-30). The creation poem has a gap for it: "And the People of --- were born". Until there is a name, First Session leaves out that line and the one after it, which finishes its sentence. A name goes into `lore/creation-poem.md` and `intro/js/poem.js`.
 
+### Q-040: Should six creatures' Quick actions stay out of the GM tool's tactics roll?
+- Raised: 2027-01-01 · Session: S-015
+- Priority: medium
+- Status: open
+- Notes: The text of six Basic abilities says they are a Quick action: Crocodile (Submerge), Sand Crocodile (Submerge in Sand), Lava Roller (Roll-Up), Rift Stalker (Rift Step), Sky Elemental (Static Charge) and Wind Elemental (Updraft). The Codex leaves them out of the tactics roll; the GM tool can pick them as the main action, because every enemy ability counts as Standard until the data marks its type (D-008).
+
+### Q-041: Can the handoff exporter be retired?
+- Raised: 2027-01-01 · Session: S-015
+- Priority: low
+- Status: open
+- Notes: `tools/export-handoffs.js` was made for the separate claude.ai project, which is no longer used (D-039). `ARCHITECTURE.md` still calls its output the format reference.
+
 ### A-016: A laptop's own camera reads the code from a real phone
 - Raised: 2027-01-01 · Session: S-014
 - Risk if wrong: medium

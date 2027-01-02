@@ -4,14 +4,23 @@
 "use strict";
 
 /* ---------- the character list ---------- */
+// Whether a character can be shown: brings it up to date and builds all of its tabs without putting them on the page.
+// One that can not stays out of the way (and out of an import), so it never stops the others from opening.
+function canOpen(c) {
+  const was = current;
+  try { current = upgrade(c); const T = totals(c); Object.values(views).forEach(v => v(T)); return true; }
+  catch (e) { console.error(e); return false; }
+  finally { current = was; }
+}
 function listView() {
   keepTyping();
   current = null; making = null;
   $('#tabs').hidden = true; $('#backBtn').hidden = true; $('#title').textContent = 'Primordium';
-  const chars = Object.values(db).map(upgrade).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const chars = Object.values(db).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   const row = c => `<div class="charline">
     ${editList ? `<button class="del" data-delchar="${c.id}" aria-label="Delete ${esc(c.name)}">Delete</button>` : ''}
-    <button class="charrow" data-open="${c.id}"><b>${esc(c.name || 'Unnamed')}</b><span>Level ${esc(c.level)} ${esc(c.race || '')}</span><span class="hp">${esc(c.hpCur)} / ${totals(c).maxhp} HP</span></button>
+    ${!canOpen(c) ? `<div class="charrow"><b>${esc(c.name || 'Unnamed')}</b><span>Damaged, so it can not be opened. It is still saved and included in your backups.</span></div>`
+      : `<button class="charrow" data-open="${c.id}"><b>${esc(c.name || 'Unnamed')}</b><span>Level ${esc(c.level)} ${esc(c.race || '')}</span><span class="hp">${esc(c.hpCur)} / ${totals(c).maxhp} HP</span></button>`}
   </div>`;
   const draft = loadDraft();
   $('#view').innerHTML = `<section class="list">

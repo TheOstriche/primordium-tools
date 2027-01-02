@@ -2,7 +2,8 @@
 // is one the apps understand, and the Codex's notes line up with the shared lists.
 // Run: node tools/test-data.js   (or node tools/test.js for every test)
 const fs = require('fs'), path = require('path');
-const { root, perksNamedInCode } = require('./lib/data-links.js');
+const { root, read, perksNamedInCode } = require('./lib/data-links.js');
+const { FILE: DATA_FILE, layout } = require('./format-data.js');
 global.window = {};
 for (const f of ['shared/core.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'codex/codex-data.js']) eval(fs.readFileSync(path.join(root, f), 'utf8'));
 const Core = window.PrimordiumCore, P = window.PRIMORDIUM_DATA, NPCS = window.PRIMORDIUM_NPCS, C = window.CODEX_DATA, G = window.PRIMORDIUM_GUIDE;
@@ -30,9 +31,12 @@ check(!badFx.length, 'every effect is a stat, maxhp, armor, or maxhpPerStat chan
 for (const g of perksNamedInCode()) {
   const pool = g.skill ? entriesOf(P.skills.find(s => s.name === g.skill)) : entries;
   const missing = g.names.filter(n => !pool.some(e => e.name === n));
-  check(!missing.length, `${g.names.length} names used by ${g.where} exist${g.skill ? ' in ' + g.skill : ''}`, missing);
+  check(g.names.length && !missing.length, `${g.names.length} names used by ${g.where} exist${g.skill ? ' in ' + g.skill : ''}`, missing);
 }
 check(P.skills.some(s => s.name === 'Tactics'), 'the Tactics skill exists (the deck is built from it)');
+
+// One entry to a line, so GitHub Desktop shows which ability, race, or trait changed.
+check(read(DATA_FILE).replace(/\r\n/g, '\n') === layout(P), `${DATA_FILE} has one entry to a line (if not, run node tools/format-data.js)`);
 
 /* ---------- races and traits ---------- */
 const races = Object.entries(P.races);

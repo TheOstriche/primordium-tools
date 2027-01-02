@@ -558,3 +558,13 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Claude's details, which the owner can change: the code carries the name, race, level, maximum HP, armor and stats, the same numbers a file import gives; current HP, items and notes stay on the phone. The button is in the ⋯ menu, to keep the tabs uncluttered (D-070). A scan counts at once, without a question first. A player typed in by hand under the same name is taken over. A fight in progress keeps its numbers.
 - Alternatives considered: packing the whole character into the code (a much finer code, hard for a laptop camera); the browser's own QR reader (missing in Chrome and Edge on Windows, so the tool brings a small free library, jsQR).
 - Resolves: none.
+
+## D-072: Structure review: the safety fixes and the readable data file come first
+- Date: 2027-01-01 · Session: S-015
+- Status: active
+- Decision: Of the six steps in Claude's structure review, steps 1 and 2 are done now. Step 1: a damaged character can no longer stop the sheet from opening the others, and the tests notice when a perk used by the Damage bonus is renamed. Step 2: `shared/primordium-data.js` has one ability, perk, race or trait to a line.
+- Why: The owner asked for a senior developer's look at the whole project before other work goes on, and picked these two steps. They protect the players' characters, and they make every later change easy to review in GitHub Desktop.
+- Claude's details, which the owner can change: a wrong value in a damaged character is put right and its sound entries are kept. A character that still can not be shown is left out of an import, by name; one already on the phone stays listed as damaged, and stays in backups until the player deletes it. A damaged saved hand of cards is dealt again.
+- Steps 3 to 6, not decided yet: rules as data fields, one combat rulebook, shared parts, tidying. The review: https://claude.ai/artifact/MqXCbdYBnfyVbNib6vsegg
+- Alternatives considered: all six steps one after another; the safety fixes alone.
+- Resolves: none.
