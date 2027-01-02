@@ -54,13 +54,13 @@ function applyRace(r) {
     ...(race.freeMagicPoint ? ['+1 skill point for a magic skill'] : [])]);
 }
 
-// A recovery roll for one stack: a D4 against its target; a 1 never recovers. The target drops by 1 after each roll.
+// A recovery roll for one stack, against its target. The target gets easier after each roll.
 function recover(id) {
   const a = current.aug.find(x => x.id === id);
-  const need = n(a.need) || startNeed(current), roll = DICE.roll('D4').total, before = n(a.count);
-  const ok = roll !== 1 && roll >= need, removed = ok ? recoveryLoss(current, a.type, before) : 0;
+  const need = n(a.need) || startNeed(current), roll = DICE.roll('D' + Fight.RECOVERY_DIE).total, before = n(a.count);
+  const { success: ok, lost: removed } = recovery(current, a.type, before, need, roll);
   a.count = before - removed;
-  a.need = Math.max(Core.RECOVERY_FLOOR, need - 1);
+  a.need = Fight.easierTarget(need);
   const lines = [`${a.type} recovery: rolled ${roll}, needed ${need}+`];
   lines.push(ok ? `Removed ${Core.plural(removed, a.type + ' stack')} (${before} → ${a.count})` : roll === 1 ? 'A 1 never recovers.' : 'Failed.');
   lines.push(a.count > 0 ? `Next roll needs ${a.need}+` : `${a.type} cleared`);

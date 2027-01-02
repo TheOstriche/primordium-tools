@@ -24,7 +24,7 @@ function augStep(step, cat) {
     <label class="field"><span>Stat reduced</span><select name="stat">${statOptions()}</select></label>
     <label class="field"><span>Reduced by</span><input name="amount" type="number" inputmode="numeric" value="1" min="1"></label>
     <button class="btn">Add condition</button></form>${cancelBtn}`);
-  const list = { stack: Core.STACKS, resource: LISTS.resources, condition: LISTS.conditions }[cat];
+  const list = { stack: Fight.STACKS, resource: LISTS.resources, condition: LISTS.conditions }[cat];
   return openSheet(`<h2>Choose a ${cat}</h2><div class="choices">${list.map(t => `<button class="choice" data-augtype="${esc(t)}" data-cat="${cat}">${esc(t)}</button>`).join('')}</div>${cancelBtn}`);
 }
 
@@ -45,7 +45,7 @@ function addAug(rec) {
 }
 // Unyielding Flesh: damaging stacks never go above 5.
 function capStack(a) {
-  if (Core.DAMAGING_STACKS.includes(a.type) && has(current, 'Unyielding Flesh') && n(a.count) > 5) {
+  if (Fight.DAMAGING_STACKS.includes(a.type) && has(current, 'Unyielding Flesh') && n(a.count) > 5) {
     a.count = 5;
     toast(['Unyielding Flesh', `${a.type} can not exceed 5 stacks`]);
   }

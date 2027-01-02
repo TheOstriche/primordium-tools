@@ -49,7 +49,8 @@ When you change any file here or anything it loads from `../shared/`, run `node 
   - `js/shop.js`: a shop opened from the GM's link or QR code: pick who is buying, buy (marks come off, the item goes in the pack; Haggler applies itself)
   - `js/creator.js`: the guided creation's screens
   - `js/app.js`: actions, every tap (the `TAPS` table), forms, and the ⋯ menu
-- `../shared/core.js` (shared with every app): rarities, stats, stacks and recovery, XP, movement
+- `../shared/core.js` (shared with every app): rarities, stats, XP, movement
+- `../shared/combat-rules.js` (shared with the GM tool and First Session): what stacks do, recovery, the death clock
 - `../shared/items-data.js` and `../shared/items.js` (shared with every app): materials (the material picker), prices, and what a bought item becomes
 - `../shared/qr.js` (shared with the GM tool): draws the QR code for the GM
 - `../shared/primordium-data.js` and `../shared/character-rules.js` (shared with the GM tool and the Codex): every skill, race, and trait, and how they add up

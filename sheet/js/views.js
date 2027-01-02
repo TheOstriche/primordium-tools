@@ -77,7 +77,7 @@ function heroHTML(T) {
   const hp = `<div class="hpline"><button class="big" data-hp="-1" aria-label="Lose 1 HP">−</button>
         <div class="hpnum"><input type="number" inputmode="numeric" data-p="hpCur" value="${esc(current.hpCur)}" aria-label="Current HP"><small>of ${T.maxhp} HP</small></div>
         <button class="big" data-hp="1" aria-label="Gain 1 HP">+</button></div>`;
-  const clock = [1, 2, 3].map(i => `<button class="pip ${current.death >= i ? 'on' : ''}" data-death="${i}" aria-label="Death clock phase ${i}">${i}</button>`).join('');
+  const clock = Array.from({ length: Fight.DEATH_CLOCK }, (_, i) => i + 1).map(i => `<button class="pip ${current.death >= i ? 'on' : ''}" data-death="${i}" aria-label="Death clock phase ${i}">${i}</button>`).join('');
   const tog = (key, label) => `<button class="tog ${current[key] ? 'on' : ''}" data-down="${key}" aria-pressed="${!!current[key]}">${label}</button>`;
   const down = n(current.hpCur) <= 0 ? `<div class="downed"><div class="row2">${tog('stable', 'Stabilized')}${tog('potionUsed', 'Potion used')}</div>
     <p class="note">You are downed and can not act. Mark a phase when each phase ends and for each hit. If you are hit while stabilized, turn Stabilized off: the clock goes on with the phases that were left. A potion from an adjacent ally can bring you back once per fight. Healing starts from 0 HP.</p></div>` : '';

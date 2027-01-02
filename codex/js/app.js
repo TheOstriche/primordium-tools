@@ -119,7 +119,7 @@ function quickRoll(kind) {
   store.set('qmod', m);
   const D10 = window.PrimordiumDice.withMod('D10', m);
   if (kind === 'contest') showRoll('Contest', rollExpr(D10), 'ties go to the defender, dodges tie to the attacker');
-  if (kind === 'speed') { const r = rollExpr(D10); showRoll('Speed roll', r, `move ${Math.max(2, r.total)}M`); }
+  if (kind === 'speed') { const r = rollExpr(D10); showRoll('Speed roll', r, `move ${Core.rolledMovement(r.total)}M`); }
   if (kind === 'rec') { const r = rollExpr('D4'); showRoll('Recovery', r, r.total === 1 ? 'never recovers' : 'recovers if it meets the target (4, then 3, then 2)'); }
   if (kind === 'ood') {
     const r = rollExpr('D10');

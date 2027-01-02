@@ -1,9 +1,9 @@
 // First Session, the rules behind the live examples: the example hero, sharing a Damage bonus, defending, stacks, the death
 // clock, and the practice fight against a Wolf. No screen code, so tools/test-intro.js checks it with fixed dice.
-// Every number comes from ../shared/ (the hero from the character rules, the Wolf from the NPC data, the cards from the deck).
+// The combat rules come from ../shared/combat-rules.js, and every number from ../shared/ (the hero from the character rules, the Wolf from the NPC data, the cards from the deck).
 (function (root) {
   "use strict";
-  const Core = root.PrimordiumCore, C = root.PrimordiumCharacter, D = root.PRIMORDIUM_DATA, Deck = root.PrimordiumDeck;
+  const Core = root.PrimordiumCore, Fight = root.PrimordiumCombat, C = root.PrimordiumCharacter, D = root.PRIMORDIUM_DATA, Deck = root.PrimordiumDeck;
   const sum = list => list.reduce((a, b) => a + b, 0);
 
   // The example hero: a level 1 Trin with a sword and a shield, made with the same choices a player has.
@@ -25,10 +25,10 @@
   const NEED = { basic: ABILITIES.basic.rarity, guard: ABILITIES.guard.rarity, block: ABILITIES.block.rarity, dodge: 'Basic' };
 
   /* ---------- small rules ---------- */
-  // An attack's strikes, each a single die. A die that shows 1 has failed.
-  const strikes = (n, sides, die) => Array.from({ length: n }, () => { const r = die(sides); return { r, sides, failed: r === 1, add: 0 }; });
+  // An attack's strikes, each a single die.
+  const strikes = (n, sides, die) => Array.from({ length: n }, () => { const r = die(sides); return { r, sides, failed: Fight.strikeFails([r]), add: 0 }; });
   // What each strike deals: its roll and its share of the bonus, less armor. A failed strike deals nothing.
-  const dealt = (list, armor) => list.map(s => s.failed ? 0 : Math.max(0, s.r + s.add - armor));
+  const dealt = (list, armor) => Fight.damage({ strikes: list.map(s => s.failed ? 0 : s.r + s.add), armor }).perStrike;
   // Give one point of the bonus to a strike. False when none is left or the strike failed.
   function give(list, i, bonus) {
     if (!list[i] || list[i].failed || sum(list.map(s => s.add)) >= bonus) return false;
@@ -36,24 +36,21 @@
   }
   const left = (list, bonus) => list.every(s => s.failed) ? 0 : bonus - sum(list.map(s => s.add));
   // An enemy's attack on the hero. how: 'take', 'dodge' or 'block'. deflect: from Guarding Slash.
-  // Order: armor, a failed dodge, then what is blocked or deflected (gm/docs/rules.md).
   function defend(how, roll, armor, stats, foe, die, deflect = 0) {
     const out = { how, roll, armor, deflect, mine: 0, theirs: 0, block: 0, dodged: false, failed: false };
-    let dmg = roll === 1 ? 0 : Math.max(0, roll - armor);
     if (how === 'dodge') {
-      out.mine = die(10); out.theirs = die(10);
-      out.myTotal = out.mine + stats.AGI; out.theirTotal = out.theirs + foe.AGI;
-      out.dodged = out.mine !== 1 && out.myTotal > out.theirTotal; out.failed = !out.dodged;   // a tie goes to the attacker
-      dmg = out.dodged ? 0 : Math.floor(dmg * 1.5);
+      out.mine = die(Fight.DODGE_DIE); out.theirs = die(Fight.DODGE_DIE);
+      const d = Fight.dodge(out.mine, stats.AGI, out.theirs, foe.AGI);
+      Object.assign(out, { myTotal: d.mine, theirTotal: d.theirs, dodged: d.dodged, failed: !d.dodged });
     }
-    if (how === 'block') { out.block = die(12); out.failed = out.block === 1; if (!out.failed) dmg = Math.max(0, dmg - out.block); }
-    out.total = Math.max(0, dmg - deflect);
+    if (how === 'block') { out.block = die(12); out.failed = Fight.blockFails(out.block); }
+    out.total = out.dodged ? 0 : Fight.damage({ strikes: [Fight.strikeFails([roll]) ? 0 : roll], armor, failedDodge: how === 'dodge', block: out.failed ? 0 : out.block, deflect }).total;
     return out;
   }
 
   /* ---------- the practice fight ---------- */
   const COLS = 11, ROWS = 5;
-  const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));   // 1 square = 1M, diagonals too (GM ruling)
+  const far = (a, b) => Fight.distance(a.x, a.y, b.x, b.y);
   const die0 = sides => 1 + Math.floor(Math.random() * sides);
 
   // stage: 'initiative', 'move', 'act', 'share', 'enemy', 'defend', 'end' (of a phase), 'won', 'down'.
@@ -64,9 +61,9 @@
       attack: null, deflect: 0, defended: false, last: null };
   }
   function rollInitiative(f) {
-    const r = f.die(10), you = r + hero.stats.PER, them = 5 + wolf.stats.PER;
+    const r = f.die(Fight.INITIATIVE_DIE), you = Fight.playerInitiative(r, hero.stats.PER), them = Fight.npcInitiative(wolf.stats.PER);
     f.init = { roll: r, you, them };
-    f.order = you >= them ? ['hero', 'wolf'] : ['wolf', 'hero'];   // players win ties
+    f.order = Fight.byInitiative({ init: you, side: 'player' }, { init: them, side: 'enemy' }) < 0 ? ['hero', 'wolf'] : ['wolf', 'hero'];
     f.turn = 0; startTurn(f);
   }
   const startTurn = f => { f.stage = f.order[f.turn] === 'hero' ? 'move' : 'enemy'; };
@@ -78,7 +75,7 @@
   function moveHero(f, x, y) {
     if (!canReach(f, x, y)) return null;
     const leaving = inMelee(f) && far({ x, y }, f.wolf) > 1, out = { leaving };
-    if (leaving) { out.roll = f.die(6); out.total = out.roll === 1 ? 0 : Math.max(0, out.roll - f.hero.armor); }
+    if (leaving) { out.roll = f.die(Fight.LEAVING_DIE); out.total = Fight.damage({ strikes: [Fight.strikeFails([out.roll]) ? 0 : out.roll], armor: f.hero.armor }).total; }
     f.hero.x = x; f.hero.y = y; f.stage = 'act';
     if (leaving) hurtHero(f, out.total);
     return out;
@@ -147,15 +144,15 @@
   function nextPhase(f) { if (f.stage === 'end') { f.phase++; f.turn = 0; startTurn(f); } }
 
   /* ---------- stacks, and the death clock ---------- */
-  const bleeding = () => ({ hp: hero.hp, n: 3, target: Core.RECOVERY_START, log: '', dice: null });
-  const addBleed = (s, n) => { s.n += n; s.target = Core.RECOVERY_START; };
+  const bleeding = () => ({ hp: hero.hp, n: 3, target: Fight.RECOVERY_START, log: '', dice: null });
+  const addBleed = (s, n) => { s.n += n; s.target = Fight.RECOVERY_START; };
   function recover(s, die = die0) {
-    const r = die(4), ok = r !== 1 && r >= s.target, lost = ok ? Core.recoveryLoss('Bleed', s.n) : 0;
+    const r = die(Fight.RECOVERY_DIE), { success: ok, lost } = Fight.recovery('Bleed', s.n, s.target, r);
     s.n -= lost; return { r, ok, lost, target: s.target };
   }
   function endPhase(s, die = die0) {
-    const dice = Array.from({ length: s.n }, () => die(4));
-    s.hp = Math.max(0, s.hp - sum(dice)); s.target = Math.max(Core.RECOVERY_FLOOR, s.target - 1);
+    const dice = Array.from({ length: s.n }, () => die(Fight.STACK_DIE));
+    s.hp = Math.max(0, s.hp - sum(dice)); s.target = Fight.easierTarget(s.target);
     return { dice, total: sum(dice) };
   }
 

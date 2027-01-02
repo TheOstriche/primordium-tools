@@ -1,7 +1,8 @@
 // Character sheet rules: what skills grant, a character's totals, stacks and recovery, and the tactical deck.
-// Shared rules come from ../shared/ (core.js, character-rules.js, tactics-deck.js); this file adds the
+// Shared rules come from ../shared/ (core.js, combat-rules.js, character-rules.js, tactics-deck.js); this file adds the
 // sheet's live combat layer (temporary stat effects, encumbrance, warnings).
 "use strict";
+const Fight = PrimordiumCombat;   // how stacks, recovery and dying work
 
 const granted = PrimordiumCharacter.granted;   // every ability and perk a character's skill tiers grant
 const usable = c => [...granted(c), ...PrimordiumCharacter.untrained(c)];   // with what needs no training
@@ -36,7 +37,7 @@ function totals(c) {
   const live = { ...st }, notes = [];
   for (const a of c.aug) {
     if (a.cat === 'stat') live[a.stat] += n(a.amount);
-    if (a.cat === 'stack' && a.type === 'Paralysis') { live.STR -= n(a.count); live.AGI -= n(a.count); }
+    if (a.cat === 'stack') for (const k of Fight.STAT_LOSS[a.type] || []) live[k] -= n(a.count);
     if (a.cat === 'condition' && a.type === 'Weakened' && a.stat) live[a.stat] -= Math.abs(n(a.amount));
   }
   const liveCarry = carryLimit + (live.STR - st.STR) * (lifter ? 2 : 1);
@@ -44,17 +45,10 @@ function totals(c) {
     live.SPD -= 2;
     notes.push(carried >= 2 * carryLimit ? 'Encumbered: −2 Speed, no running or rolled movement' : 'Encumbered: −2 Speed');
   }
-  const limit = Core.stackLimit(c.level);
   for (const a of c.aug) {
-    const k = n(a.count);
-    if (a.cat === 'stack' && a.type === 'Frozen') {
-      if (k > limit) notes.push('Frozen solid: no actions until you recover');
-      else if (k >= Core.CHILLED_AT) notes.push('Chilled: no Defensive abilities; Quick abilities only as Standard on your turn');
-    }
-    if (a.cat === 'stack' && a.type === 'Paralysis' && k > limit) notes.push('Paralyzed: no actions until you recover');
-    if (a.cat === 'stack' && ['Calm', 'Anger', 'Fear'].includes(a.type) && k > limit / 2) {
-      notes.push(`${a.type}: roll Knowledge against 1D10 + ${k} or be ${({ Calm: 'calmed', Anger: 'enraged', Fear: 'terrified' })[a.type]}`);
-    }
+    const k = n(a.count), state = a.cat === 'stack' && Fight.stackState(a.type, k, c.level);
+    if (state) notes.push(state.check ? `${a.type}: roll Knowledge against 1D10 + ${k} or be ${state.name}`
+      : state.noActions ? `${state.name}: no actions until you recover` : 'Chilled: no Defensive abilities; Quick abilities only as Standard on your turn');
     if (a.cat === 'condition' && a.type === 'Disoriented') notes.push('Disoriented: abilities cost a card one rarity higher');
     if (a.cat === 'condition' && a.type === 'Silenced') notes.push('Silenced: no magic abilities');
     if (a.cat === 'condition' && a.type === 'Immobilized') notes.push('Immobilized: no movement');
@@ -86,16 +80,16 @@ function strikeBonus(c, i) {
 
 /* ---------- stacks ---------- */
 // The D4 a stack needs to recover right after it is added (Trained Resilience lowers it).
-const startNeed = c => has(c, 'Trained Resilience') ? Core.RECOVERY_START - 1 : Core.RECOVERY_START;
+const startNeed = c => has(c, 'Trained Resilience') ? Fight.RECOVERY_START - 1 : Fight.RECOVERY_START;
 function stackLine(c, a) {
   const need = n(a.need) || startNeed(c), parts = [`Recovers on ${need}+`];
-  if (Core.DAMAGING_STACKS.includes(a.type)) parts.push(`deals ${n(a.count)}D4${has(c, 'Hardy') ? ` − ${n(a.count)} (Hardy, min 1 each)` : ''} at end of phase`);
+  if (Fight.DAMAGING_STACKS.includes(a.type)) parts.push(`deals ${n(a.count)}D${Fight.STACK_DIE}${has(c, 'Hardy') ? ` − ${n(a.count)} (Hardy, min 1 each)` : ''} at end of phase`);
   if (a.type === 'Paralysis') parts.push(`−${n(a.count)} Strength and Agility`);
   return parts.join(' · ');
 }
-// Stacks a successful recovery removes; Shrug It Off removes one more damaging stack.
-const recoveryLoss = (c, type, count) =>
-  Math.min(count, Core.recoveryLoss(type, count) + (Core.DAMAGING_STACKS.includes(type) && has(c, 'Shrug It Off') ? 1 : 0));
+// A recovery roll for this character: Shrug It Off removes one more damaging stack.
+const recovery = (c, type, count, need, roll) =>
+  Fight.recovery(type, count, need, roll, Fight.DAMAGING_STACKS.includes(type) && has(c, 'Shrug It Off') ? 1 : 0);
 
 /* ---------- the tactical deck (rules shared with the Codex: ../shared/tactics-deck.js) ---------- */
 const DK = window.PrimordiumDeck;

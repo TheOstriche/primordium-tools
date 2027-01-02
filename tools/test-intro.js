@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 global.window = globalThis;
-for (const f of ['shared/core.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'shared/character-rules.js', 'shared/tactics-deck.js', 'intro/js/rules.js', 'intro/js/poem.js']) (0, eval)(read(f));
+for (const f of ['shared/core.js', 'shared/combat-rules.js', 'shared/primordium-data.js', 'shared/npc-data.js', 'shared/guide-data.js', 'shared/character-rules.js', 'shared/tactics-deck.js', 'intro/js/rules.js', 'intro/js/poem.js']) (0, eval)(read(f));
 const R = PrimordiumIntro, Deck = PrimordiumDeck, Core = PrimordiumCore;
 let fails = 0;
 const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fails++; };

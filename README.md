@@ -20,7 +20,7 @@ Every app follows your device's light or dark setting. The round button at the t
 ## Changing the game data
 
 - Skills, races, and traits: `shared/primordium-data.js`. Creatures: `shared/npc-data.js`.
-- Rule tables (rarities, the D20 tactics table, cooldowns, XP, stacks, movement): `shared/core.js`.
+- Rule tables (rarities, the D20 tactics table, cooldowns, XP, movement): `shared/core.js`. How a fight works (initiative, damage, dodging, stacks, dying): `shared/combat-rules.js`.
 - Guide text (rules sections, race lore, skill summaries, trait sections, starting wealth and equipment): `shared/guide-data.js`. Codex-only tables and creature family notes: `codex/codex-data.js`.
 - What changed in the written guides, old text beside new: `docs/guide-changes.md` (all of it was in the guides on 2026-12-28). How such an update is done: `docs/guide-update-brief.md`.
 - Every tool leads back to the front page from the ⋯ menu in its corner (`shared/tools-menu.js`).

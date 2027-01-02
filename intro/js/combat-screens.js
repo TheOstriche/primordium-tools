@@ -13,16 +13,16 @@ const CREW = [['You', 1], ['Ally', 0], ['Ally', 3]];
 screen({
   id: 'phases', chapter: 2, title: 'Phases', state: () => ({ rolls: null }),
   view(s) {
-    const wolf = 5 + R.wolf.stats.PER;
-    const all = CREW.map(([n, p], i) => ({ n, p, r: s.rolls ? s.rolls[i] : 0, t: s.rolls ? s.rolls[i] + p : null, side: i ? 'ally' : 'hero' })).concat({ n: 'Wolf', side: 'wolf', t: wolf, foe: true });
-    if (s.rolls) all.sort((a, b) => b.t - a.t || (a.foe ? 1 : 0) - (b.foe ? 1 : 0) || b.p - a.p);
+    const wolf = Fight.npcInitiative(R.wolf.stats.PER);
+    const all = CREW.map(([n, p], i) => ({ n, p, r: s.rolls ? s.rolls[i] : 0, t: s.rolls ? Fight.playerInitiative(s.rolls[i], p) : null, side: i ? 'ally' : 'hero' })).concat({ n: 'Wolf', side: 'wolf', t: wolf, foe: true });
+    if (s.rolls) { const key = a => ({ init: a.t, side: a.foe ? 'enemy' : 'player', per: a.p }); all.sort((a, b) => Fight.byInitiative(key(a), key(b))); }
     return `${head('A fight is played in phases', 'In each phase everyone takes one turn, highest initiative first. A phase is about 6 to 10 seconds in the world.')}
       <div class="demo"><p class="ask">Initiative is a D10 plus your Perception. Enemies do not roll.</p>
         <div class="order">${all.map((a, i) => `<div class="${a.side}"><small>${s.rolls ? ['1st', '2nd', '3rd', '4th'][i] : ''}</small><b>${a.n}</b><span class="total">${a.t ?? '?'}</span><small>${a.foe ? 'no roll' : s.rolls ? `${a.r} ${a.p ? signed(a.p) : '+0'}` : `D10 ${a.p ? signed(a.p) : '+0'}`}</small></div>`).join('<i>›</i>')}</div>
         <div class="btns mid">${btn('roll', s.rolls ? 'Roll again' : 'Roll initiative')}</div><p class="note mid">Players win ties.</p></div>
       ${facts([['When everyone has had a turn', 'The phase ends. Burning, bleeding and the like deal their damage, and the next phase begins in the same order.'], ['Ambush', esc(rule('turns', 'Ambush'))]])}`;
   },
-  do: { roll(s) { s.rolls = CREW.map(() => roll(10)); } }
+  do: { roll(s) { s.rolls = CREW.map(() => roll(Fight.INITIATIVE_DIE)); } }
 });
 const KINDS = { Move: ['On your turn', () => rule('actions', 'Movement')], Standard: ['On your turn', () => rule('actions', 'Standard')], Quick: ['At any time', () => rule('actions', 'Quick')], Defensive: ['When you are attacked', () => rule('actions', 'Defensive')] };
 screen({
@@ -119,19 +119,18 @@ screen({
   }
 });
 screen({
-  id: 'downed', chapter: 2, title: 'Being downed', state: () => ({ clock: 3, how: 'down', msg: 'You are at 0 HP. You are downed, and can not act.' }),
+  id: 'downed', chapter: 2, title: 'Being downed', state: () => ({ clock: Fight.DEATH_CLOCK, how: 'down', msg: 'You are at 0 HP. You are downed, and can not act.' }),
   view: s => `${head('At 0 HP you are downed', 'You are not dead yet. Your friends have three phases to help you.')}
-    <div class="demo"><div class="clock ${s.how}" role="img" aria-label="${s.clock} phases left">${[1, 2, 3].map(i => `<span class="${i <= s.clock ? 'on' : ''}"></span>`).join('')}</div>
+    <div class="demo"><div class="clock ${s.how}" role="img" aria-label="${s.clock} phases left">${Array.from({ length: Fight.DEATH_CLOCK }, (_, i) => i + 1).map(i => `<span class="${i <= s.clock ? 'on' : ''}"></span>`).join('')}</div>
       <p class="ask" role="status">${s.msg}</p>
       <div class="btns mid">${btn('phase', 'A phase passes', { on: s.how === 'down' })}${btn('hit', 'An enemy hits you', { on: ['down', 'stable'].includes(s.how) })}${btn('stable', 'A friend stabilizes you', { on: s.how === 'down' })}${btn('potion', 'A friend uses a potion', { on: ['down', 'stable'].includes(s.how) })}${btn('reset', 'Start over', { ghost: true })}</div></div>
     ${facts([['Stabilize', 'A friend next to you uses their Standard action and makes a Knowledge check. The clock stops, and you stay down.'], ['Healing potion', 'A friend next to you can bring you back with a potion, once in each fight.'], ['When the clock runs out', 'Your character dies. So look after each other.']])}`,
   do: {
-    phase(s) { s.clock--; tick(s, 'A phase passes.'); },
-    // A hit takes one phase off the clock; on someone stabilized it starts the clock again with the phases that were left (D-063).
-    hit(s) { if (s.how === 'stable') { s.how = 'down'; s.msg = `The clock starts again, with ${Core.plural(s.clock, 'phase')} left.`; } else { s.clock--; tick(s, 'Each hit takes a phase away.'); } },
+    phase(s) { s.clock = Fight.downedPhase({ clock: s.clock, stable: s.how === 'stable' }).clock; tick(s, 'A phase passes.'); },
+    hit(s) { const was = s.how; s.clock = Fight.downedHit({ clock: s.clock, stable: was === 'stable' }).clock; if (was === 'stable') { s.how = 'down'; s.msg = `The clock starts again, with ${Core.plural(s.clock, 'phase')} left.`; } else { tick(s, 'Each hit takes a phase away.'); } },
     stable(s) { s.how = 'stable'; s.msg = 'The clock has stopped. You stay down until you are healed or rested.'; },
     potion(s) { s.how = 'up'; s.msg = 'You are back in the fight.'; },
-    reset(s) { Object.assign(s, { clock: 3, how: 'down', msg: 'You are at 0 HP. You are downed, and can not act.' }); }
+    reset(s) { Object.assign(s, { clock: Fight.DEATH_CLOCK, how: 'down', msg: 'You are at 0 HP. You are downed, and can not act.' }); }
   }
 });
 function tick(s, why) { if (s.clock > 0) s.msg = `${why} ${Core.plural(s.clock, 'phase')} left.`; else { s.how = 'dead'; s.msg = `${why} The clock has run out.`; } }

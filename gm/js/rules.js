@@ -10,10 +10,7 @@
     const levelToStep = level => Math.max(0, Math.min(12, Math.ceil((Number(level) || 0) / 2)));
     const step = s => S.steps[String(s)];
 
-    function xpFor(role, level) {
-      const r = S.roles[role];
-      return r ? Math.floor(r.xpMultiplier * (20 + 6 * level) + 0.5) : 0;   // halves up (2026-10-17)
-    }
+    const xpFor = Core.xpFor;
 
     // Reference player damage per turn against a given armor value (scaling.md section 3).
     function playerDptVsArmor(s, armor) {

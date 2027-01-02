@@ -35,12 +35,12 @@ One repository (`TheOstriche/primordium-tools`, published with GitHub Pages) hol
 - `gm/`: the GM tool (laptop): combat, encounters, and shops. Brief in `gm/CLAUDE.md`.
 - `map/`: the world map (laptop): a detailed, zoomable map and the editor for building it out. Brief in `map/CLAUDE.md`.
 - `intro/`: First Session (laptop): a walkthrough for new players, shown while they make characters on their phones. Players see it: no target numbers or GM-only lore. Notes in `intro/README.md`.
-- `shared/`: everything more than one app uses, once: `core.js` (rule tables and helpers), the game data, `items-data.js` and `items.js` (items, prices, shops), `qr.js` (QR codes), `character-rules.js`, `tactics-deck.js`, `dice.js`, `fx.js` (impact effects), `theme.css` and `theme.js` (the look, light and dark), `offline.js` (service workers), and `map/` (the world map: `primordium-map.json`, its packaged copy `map-data.js`, and `map-model.js`, the rules of that data).
+- `shared/`: everything more than one app uses, once: `core.js` (rule tables and helpers), `combat-rules.js` (how a fight works: initiative, damage, stacks, dying), the game data, `items-data.js` and `items.js` (items, prices, shops), `qr.js` (QR codes), `character-rules.js`, `tactics-deck.js`, `dice.js`, `fx.js` (impact effects), `theme.css` and `theme.js` (the look, light and dark), `offline.js` (service workers), and `map/` (the world map: `primordium-map.json`, its packaged copy `map-data.js`, and `map-model.js`, the rules of that data).
 - `index.html`: the front page. `tools/serve.js`: local server (port 8080). `tools/test.js`: runs every test. `tools/old-sheet-redirect/`: replaces the old `Primordium-Player-Sheets` repository's contents.
 
 ## Rules for changes
 - No build step. Plain scripts that set globals, loaded in order by each `index.html`; the GM tool must still open from a double-clicked `gm/index.html` (so no ES modules).
-- One copy of everything: a rule table or list goes in `shared/core.js`, game data in `shared/primordium-data.js` or `shared/npc-data.js`, items in `shared/items-data.js`, a component or color in `shared/theme.css`. Never copy them into an app.
+- One copy of everything: a rule table or list goes in `shared/core.js`, a combat rule in `shared/combat-rules.js`, game data in `shared/primordium-data.js` or `shared/npc-data.js`, items in `shared/items-data.js`, a component or color in `shared/theme.css`. Never copy them into an app.
 - The apps never read a rule out of a sentence: what a text does to the numbers is stored beside it (`docs/data-formats.md`). After adding or rewording an ability, perk, trait or creature, run `node tools/format-data.js --read` and check the list it prints.
 - Styling: the Codex is the house style. Use theme tokens (`var(--glow)`, `var(--r-rare)`, …), never fixed colors, and check light and dark.
 - Phone apps: test at about 375–400px wide; nothing may scroll sideways except tables in their own scroll box.

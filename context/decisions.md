@@ -595,3 +595,13 @@ Full entries: `archive/decisions_through_D-046.md`.
 - Claude's detail: its descriptions of the data formats are kept in `docs/data-formats.md`, and the charter (v7) points there.
 - Alternatives considered: none recorded.
 - Resolves: Q-041.
+
+## D-076: One shared set of combat rules
+- Date: 2027-01-01 · Session: S-017
+- Status: active
+- Decision: Step 4 of the structure review. Initiative, damage, dodging, stacks, recovery and dying are worked out in one file, `shared/combat-rules.js`, and the GM tool, the sheet and First Session all use it. A new combat ruling is made there once.
+- Why: The owner said yes to the step. Each app had its own copy, so a ruling could reach one and miss another.
+- How it was done: no rule changed. 400 random fights in the GM tool, 1,500 practice fights and 3,000 characters with stacks gave exactly the same results before and after.
+- Claude's details, which the owner can change: the accepted difference stays (the sheet makes recovery easier after each roll, the GM tool after each phase), and perks that bend a rule for one character stay with the sheet. The tests fail if an app gets its own copy of these rules again. The short texts in First Session and the GM tool still say the rules in their own words, so read them when a rule changes.
+- Alternatives considered: none recorded.
+- Resolves: none.

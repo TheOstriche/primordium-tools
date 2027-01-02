@@ -101,3 +101,9 @@
 - Decisions: D-073 to D-075 added.
 - Questions: Q-040 and Q-041 resolved.
 - Files changed: `shared/` (core, character-rules, primordium-data, npc-data, a comment in map-model), `gm/` (skills, combat engine and view, creatures, rules, docs data, tests, brief), `codex/` (data, ui, sw), `sheet/sw.js`, `tools/` (read-rules new; format-data, data-links, build-map comment, tests; export-handoffs removed), `docs/data-formats.md` (new), `map/` (notes, README, brief), `README.md`, `ARCHITECTURE.md`, `CLAUDE.md`, `package.json`; context: charter v7, state v24, knowledge v6, style-voice v3, decisions, questions, work-products, session-log, manifest.
+
+## S-017 · 2027-01-01 · Structure review, step 4
+- Summary: The combat rules moved into one shared file that the GM tool, the sheet and First Session use. No rule, number or game text changed. S-016 is on GitHub.
+- Decisions: D-076 added.
+- Questions: none.
+- Files changed: `shared/` (combat-rules new; core), `gm/` (combat engine, rules, reference, page, brief), `sheet/` (rules, app, sheets, views, ui, page, sw, README), `intro/` (rules, combat screens, ui, page, README), `codex/` (app, sw), `tools/` (test-combat-rules new; test, test-core, test-intro), `README.md`, `ARCHITECTURE.md`, `CLAUDE.md`; context: state v25, knowledge v7, decisions, session-log, manifest.

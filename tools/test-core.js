@@ -16,16 +16,11 @@ check(C.rarityForRoll('Good', 19) === 'Rare' && C.rarityForRoll('Mythic', 20) ==
 
 // XP (NPC Guide): role x (20 + 6 x level); the next level needs 25 more than the last.
 check(C.xpFor('Standard', 5) === 50 && C.xpFor('Boss', 5) === 500 && C.xpFor('Minion', 1) === 7 && C.xpFor('Minion', 3) === 10, 'enemy XP by role and party level, halves rounded up');
-check(C.stackLimit(1) === 4 && C.stackLimit(12) === 15 && C.stackLimit('') === 4 && C.CHILLED_AT === 3, 'the stack limit is level + 3; Chilled at 3 frozen stacks');
 check(C.xpToNextLevel(1) === 100 && C.xpToNextLevel(3) === 150, 'XP to the next level: 100, then 25 more each level');
 
-// Recovery: damaging stacks lose 3 or half (rounded up), others half; never more than they have.
-check(C.recoveryLoss('Bleed', 2) === 2 && C.recoveryLoss('Bleed', 5) === 3 && C.recoveryLoss('Bleed', 9) === 5, 'damaging stacks: 3 or half, whichever is more');
-check(C.recoveryLoss('Frozen', 5) === 3 && C.recoveryLoss('Fear', 1) === 1, 'other stacks: half, rounded up');
-check(C.STACKS.includes('Static') && C.DAMAGING_STACKS.every(s => C.STACKS.includes(s)), 'stack list includes Static and every damaging stack');
 
 // Helpers
-check(C.movement(-5) === 2 && C.movement(3) === 8, 'movement is 5 + Speed, at least 2M');
+check(C.movement(-5) === 2 && C.movement(3) === 8 && C.rolledMovement(1) === 2 && C.rolledMovement(9) === 9, 'movement is 5 + Speed, or a rolled D10 + Speed, at least 2M');
 check(C.esc(`<a href="x" title='y'>&</a>`) === '&lt;a href=&quot;x&quot; title=&#39;y&#39;&gt;&amp;&lt;/a&gt;', 'esc escapes all five HTML characters');
 check(C.slug('Soul Rifting Magic') === 'soul-rifting-magic' && C.signed(-2) === '−2' && C.signed(3) === '+3', 'slug and signed');
 check(C.rarityStep('Legendary', 2) === 'Mythic' && C.rarityStep('Basic', -1) === 'Basic', 'rarityStep stays within Basic..Mythic');

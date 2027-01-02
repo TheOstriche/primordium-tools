@@ -83,23 +83,10 @@
   const xpToNextLevel = level => 100 + 25 * (Math.max(1, Number(level) || 1) - 1);
   const SIZES = ['Tiny', 'Small', 'Average', 'Large', 'Huge', 'Massive'];
 
-  /* ---------- stacks and recovery ---------- */
-  const STACKS = ['Bleed', 'Flame', 'Poison', 'Acid', 'Frozen', 'Static', 'Paralysis', 'Calm', 'Anger', 'Fear'];
-  const DAMAGING_STACKS = ['Bleed', 'Flame', 'Poison', 'Acid'];   // 1D4 each at the end of the phase
-  // Stack limit (owner, 2026-12-27): level + 3, for players and creatures. More Frozen or Paralysis than the
-  // limit: no actions. More Calm, Anger or Fear than half of it: a check. Chilled at 3 Frozen, whatever the level.
-  const stackLimit = level => Math.max(1, Number(level) || 1) + 3;
-  const CHILLED_AT = 3;
-  const RECOVERY_START = 4, RECOVERY_FLOOR = 2;                    // D4 target after a new stack, and its lowest
-  // Stacks a successful recovery removes: damaging stacks lose 3 or half (whichever is more), others half.
-  // Halves round up (GM ruling).
-  function recoveryLoss(type, count) {
-    const half = Math.ceil(count / 2);
-    return Math.min(count, DAMAGING_STACKS.includes(type) ? Math.max(3, half) : half);
-  }
-
   /* ---------- movement ---------- */
-  const movement = speed => Math.max(2, 5 + (Number(speed) || 0));   // meters (1 square = 1M)
+  const MIN_MOVEMENT = 2;                                                     // meters (1 square = 1M)
+  const movement = speed => Math.max(MIN_MOVEMENT, 5 + (Number(speed) || 0));
+  const rolledMovement = total => Math.max(MIN_MOVEMENT, total);               // the optional Speed roll, D10 + Speed
 
   /* ---------- text helpers ---------- */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -114,7 +101,7 @@
     PATH_TIER_LEVELS, maxPathTier, UNARMED, TWO_HANDED, handOf, STATS, STAT_NAMES, STAT_KEYS,
     TACTICS, TACTICS_TABLE, rarityForRoll, reachableRarities, COOLDOWNS, cooldownText,
     ROLES, ROLE_XP, xpFor, xpToNextLevel, SIZES,
-    STACKS, DAMAGING_STACKS, stackLimit, CHILLED_AT, RECOVERY_START, RECOVERY_FLOOR, recoveryLoss, movement,
+    movement, rolledMovement,
     esc, slug, signed, article, plural
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Core;

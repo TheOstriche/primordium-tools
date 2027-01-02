@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..');
 const suites = [
   ['Project (scripts parse, pages load real files, offline lists and versions)', 'node', ['tools/test-project.js']],
   ['Shared core (rule tables, helpers)', 'node', ['tools/test-core.js']],
+  ['Shared combat rules (initiative, damage, dodging, stacks, dying)', 'node', ['tools/test-combat-rules.js']],
   ['Character rules (skills granted, HP, armor)', 'node', ['tools/test-character.js']],
   ['Guided character creation (questions, suggested builds, points)', 'node', ['tools/test-creation.js']],
   ['Saved characters (older versions open with everything they had)', 'node', ['tools/test-sheet.js']],

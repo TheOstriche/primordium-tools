@@ -1,7 +1,7 @@
 // First Session: the pieces screens are made of. Everything here returns HTML text; anything that comes from data goes through esc().
 // A button carries data-do (which action of the screen) and data-v (with what); app.js finds the action and redraws.
 "use strict";
-const Core = PrimordiumCore, { esc, signed, STAT_NAMES } = Core, FX = PrimordiumFX, Dice = PrimordiumDice, Deck = PrimordiumDeck;
+const Core = PrimordiumCore, Fight = PrimordiumCombat, { esc, signed, STAT_NAMES } = Core, FX = PrimordiumFX, Dice = PrimordiumDice, Deck = PrimordiumDeck;
 const D = PRIMORDIUM_DATA, GUIDE = PRIMORDIUM_GUIDE, R = PrimordiumIntro;
 const $ = (q, el = document) => el.querySelector(q);
 // The guide's own words for one entry of a rules section.

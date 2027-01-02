@@ -1,18 +1,17 @@
-// Combat rules: building combat from an encounter, initiative, turns and phases,
-// damage, stacks and recovery, death clocks, and enemy ability choice.
+// Running a combat: building it from an encounter, turns and phases, who is hurt, downed or frozen,
+// and enemy ability choice. The rules themselves (damage, stacks, dying) are in ../shared/combat-rules.js.
 // No screen code here, so tools/test-combat.js can check it with fixed dice.
 // Sources: docs/rules.md (including the GM rulings section).
 (function (root) {
   // Shared game constants (rarities, the tactics table, stacks): ../shared/core.js.
   const Core = root.PrimordiumCore || require('../../shared/core.js');
-  const STACK_TYPES = Core.STACKS;
-  const DAMAGING_STACKS = Core.DAMAGING_STACKS;
+  const Fight = root.PrimordiumCombat || require('../../shared/combat-rules.js');
+  const { STACKS: STACK_TYPES, DAMAGING_STACKS, DEATH_CLOCK, distance, shareBonus } = Fight;
   // Conditions the GM can mark on a creature. Calmed, Enraged, and Terrified follow from Calm, Anger, and Fear stacks.
   const CONDITIONS = ['Disoriented', 'Silenced', 'Immobilized', 'Held', 'Stunned', 'Calmed', 'Enraged', 'Terrified'];
   // Squares a creature covers: [wide, tall]. Tiny and Small share a square.
   const FOOTPRINT = { Tiny: [1, 1], Small: [1, 1], Average: [1, 1], Large: [2, 1], Huge: [2, 2], Massive: [3, 3] };
   const DEFAULT_COOLDOWN = Core.COOLDOWNS;
-  const DEATH_CLOCK = 3;
 
   function make(Rules, findNpc, random, Items) {
     Items = Items || root.PRIMORDIUM_ITEMS;
@@ -105,25 +104,19 @@
 
     // Two sides: players and their allies, and enemies.
     const side = c => (c.kind === 'enemy' ? 'enemy' : 'player');
-    const KIND_ORDER = { player: 0, ally: 1, enemy: 2 };
 
     // ---------- Initiative and turns ----------
 
-    // NPCs (enemies and allies): 5 + Perception. Players: the D10 + Perception result the GM types in.
+    // NPCs do not roll. Players: the D10 + Perception result the GM types in.
     function initiativeOf(c) {
-      if (c.kind !== 'player') return 5 + ((c.stats && c.stats.PER) || 0);
+      if (c.kind !== 'player') return Fight.npcInitiative(c.stats && c.stats.PER);
       return Number(c.init) || 0;
     }
 
-    // Ties: players before allies before enemies; between players, higher Perception first.
-    // Any remaining tie keeps list order (the GM can move entries; players choose).
+    // What is still tied keeps list order (the GM can move entries; players choose).
     function buildOrder(combat) {
-      const list = combat.combatants.map((c, i) => ({ c, i }));
-      list.sort((a, b) =>
-        initiativeOf(b.c) - initiativeOf(a.c) ||
-        (KIND_ORDER[a.c.kind] - KIND_ORDER[b.c.kind]) ||
-        (a.c.kind === 'player' ? ((b.c.stats.PER || 0) - (a.c.stats.PER || 0)) : 0) ||
-        a.i - b.i);
+      const list = combat.combatants.map(c => ({ c, init: initiativeOf(c), side: c.kind, per: c.stats.PER }));
+      list.sort(Fight.byInitiative);
       combat.order = list.map(({ c }) => ({ cid: c.id }));
       // Bosses: second turn at the end of the phase (GM ruling).
       for (const { c } of list) {
@@ -189,12 +182,12 @@
         for (const type of DAMAGING_STACKS) {
           const s = c.stacks[type];
           if (!s || s.n <= 0) continue;
-          const dice = roll(s.n, 4);
+          const dice = roll(s.n, Fight.STACK_DIE);
           const dmg = sum(dice);
           hurt(combat, c, dmg, false);
           lines.push(c.name + ' takes ' + dmg + ' ' + type + ' damage (' + s.n + 'D4: ' + dice.join(', ') + ').');
         }
-        for (const s of Object.values(c.stacks)) s.target = Math.max(Core.RECOVERY_FLOOR, s.target - 1);
+        for (const s of Object.values(c.stacks)) s.target = Fight.easierTarget(s.target);
         c.effects = c.effects.filter(e => {
           if (e.phases == null) return true;
           e.phases--;
@@ -202,7 +195,7 @@
           return true;
         });
         if (isDowned(c) && !c.dead && !c.stabilized && c.deathClock != null) {
-          c.deathClock--;
+          setClock(c, Fight.downedPhase(clockOf(c)));
           if (c.deathClock <= 0) { c.dead = true; lines.push(c.name + ' dies.'); }
           else lines.push(c.name + "'s death clock: " + c.deathClock + ' phase' + (c.deathClock === 1 ? '' : 's') + ' left.');
         }
@@ -220,6 +213,8 @@
     // ---------- HP, damage, dying ----------
 
     const isDowned = c => c.kind === 'player' && c.hp != null && c.hp <= 0;
+    const clockOf = c => ({ clock: c.deathClock, stable: c.stabilized });
+    const setClock = (c, { clock, stable }) => { c.deathClock = clock; c.stabilized = stable; };
 
     // isHit: true for attacks (a hit on a downed character removes a death-clock phase),
     // false for stack damage and quick adjustments.
@@ -232,12 +227,11 @@
           c.deathClock = DEATH_CLOCK;
           c.stabilized = false;
           log(combat, c.name + ' is downed. Death clock: ' + DEATH_CLOCK + ' phases.');
-        } else if (wasDowned && isHit && c.stabilized && !c.dead) {
-          c.stabilized = false;
-          log(combat, c.name + ' is hit while stabilized. The death clock starts again: ' + c.deathClock + ' left.');
         } else if (wasDowned && isHit && !c.dead) {
-          c.deathClock--;
-          if (c.deathClock <= 0) { c.dead = true; log(combat, c.name + ' is hit while downed and dies.'); }
+          const was = c.stabilized;
+          setClock(c, Fight.downedHit(clockOf(c)));
+          if (was) log(combat, c.name + ' is hit while stabilized. The death clock starts again: ' + c.deathClock + ' left.');
+          else if (c.deathClock <= 0) { c.dead = true; log(combat, c.name + ' is hit while downed and dies.'); }
           else log(combat, c.name + ' is hit while downed. Death clock: ' + c.deathClock + '.');
         }
       } else if (c.hp <= 0 && !c.dead) {
@@ -272,21 +266,13 @@
       log(combat, c.name + ' is stabilized.');
     }
 
-    // Damage per strike after armor and AP, then a failed dodge (x1.5, round down),
-    // resistance (capped at 75%), and a block.
+    // What an attack deals to this target (the order is in ../shared/combat-rules.js).
     // opts: { strikes:[numbers], bonus, ap, ignoreArmor, failedDodge, resist, block }
     // bonus: Damage bonus given to this target. It goes on the best strike, before armor; a failed strike (0) takes none.
     function computeDamage(target, opts) {
-      const armor = opts.ignoreArmor ? 0 : Math.max(0, armorOf(target) - (opts.ap || 0));
       const strikes = [...(opts.strikes || [])], best = Math.max(0, ...strikes);
       if (opts.bonus && best > 0) strikes[strikes.indexOf(best)] += opts.bonus;
-      const perStrike = strikes.map(s => Math.max(0, s - armor));
-      let total = sum(perStrike);
-      if (opts.failedDodge) total = Math.floor(total * 1.5);
-      const resist = Math.min(75, Math.max(0, opts.resist || 0));
-      if (resist) total = Math.floor(total * (1 - resist / 100));
-      if (opts.block) total = Math.max(0, total - opts.block);
-      return { armor, perStrike, total };
+      return Fight.damage({ strikes, armor: armorOf(target), ap: opts.ap || 0, ignoreArmor: opts.ignoreArmor, failedDodge: opts.failedDodge, resist: opts.resist || 0, block: opts.block || 0 });
     }
 
     function applyAttack(combat, target, opts, source) {
@@ -300,25 +286,19 @@
     // ---------- Stacks ----------
 
     function addStacks(c, type, n) {
-      const s = c.stacks[type] || { n: 0, target: Core.RECOVERY_START };
+      const s = c.stacks[type] || { n: 0, target: Fight.RECOVERY_START };
       s.n = Math.max(0, s.n + n);
-      if (n > 0) s.target = Core.RECOVERY_START;   // a new stack resets the recovery target
+      if (n > 0) s.target = Fight.RECOVERY_START;   // a new stack resets the recovery target
       if (s.n === 0) delete c.stacks[type];
       else c.stacks[type] = s;
     }
 
-    // One D4 per stack type (GM ruling). A 1 never recovers.
-    // Damaging stacks lose 3 or half, whichever is more; others lose half. Halves round up.
+    // One roll per stack type (GM ruling).
     function recover(c, type) {
       const s = c.stacks[type];
       if (!s) return null;
-      const r = die(4);
-      const success = r !== 1 && r >= s.target;
-      let lost = 0;
-      if (success) {
-        lost = Core.recoveryLoss(type, s.n);
-        addStacks(c, type, -lost);
-      }
+      const r = die(Fight.RECOVERY_DIE), { success, lost } = Fight.recovery(type, s.n, s.target, r);
+      if (success) addStacks(c, type, -lost);
       return { roll: r, target: s.target, success, lost, left: c.stacks[type] ? c.stacks[type].n : 0 };
     }
 
@@ -327,14 +307,14 @@
     function stackEffects(c, combat) {
       const out = [];
       const n = t => (c.stacks[t] ? c.stacks[t].n : 0);
-      const limit = Core.stackLimit(c.level);
+      const is = t => (Fight.stackState(t, n(t), c.level) || {}).name;
       const ended = state => combat && c.resolve && c.resolve.key === turnKey(combat) && c.resolve.state === state;
-      if (n('Frozen') > limit) out.push(ended('Frozen solid') ? { text: 'Frozen solid, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Frozen solid: no actions', severe: true, state: 'Frozen solid' });
-      else if (n('Frozen') >= Core.CHILLED_AT) out.push({ text: 'Chilled: no Defensive; Quick only as Standard' });
-      if (n('Paralysis') > limit) out.push(ended('Paralyzed') ? { text: 'Paralyzed, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Paralyzed: no actions', severe: true, state: 'Paralyzed' });
+      if (is('Frozen') === 'Frozen solid') out.push(ended('Frozen solid') ? { text: 'Frozen solid, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Frozen solid: no actions', severe: true, state: 'Frozen solid' });
+      else if (is('Frozen')) out.push({ text: 'Chilled: no Defensive; Quick only as Standard' });
+      if (is('Paralysis')) out.push(ended('Paralyzed') ? { text: 'Paralyzed, ended this turn by Boss Resolve (stacks stay)' } : { text: 'Paralyzed: no actions', severe: true, state: 'Paralyzed' });
       else if (n('Paralysis')) out.push({ text: '-' + n('Paralysis') + ' Strength and Agility' });
-      for (const [t, state] of [['Calm', 'calmed'], ['Anger', 'enraged'], ['Fear', 'terrified']]) {
-        if (n(t) > limit / 2) out.push({ text: 'Knowledge check against 1D10 + ' + n(t) + ' or ' + state + ' for a phase', check: t });
+      for (const t of ['Calm', 'Anger', 'Fear']) {
+        if (is(t)) out.push({ text: 'Knowledge check against 1D10 + ' + n(t) + ' or ' + is(t) + ' for a phase', check: t });
       }
       return out;
     }
@@ -364,9 +344,6 @@
       const [w, h] = FOOTPRINT[c.size] || [1, 1];
       return c.rotated ? [h, w] : [w, h];
     }
-
-    // Squares between two squares, diagonals costing 1M (GM ruling).
-    const distance = (ax, ay, bx, by) => Math.max(Math.abs(ax - bx), Math.abs(ay - by));
 
     // ---------- Enemy turns ----------
 
@@ -416,20 +393,18 @@
       return { d20, rolled, ability: null, notes };
     }
 
-    // Roll an attack object. A strike only fails if every die rolls a 1.
+    // Roll an attack object.
     // Skill attacks (humanoids) also carry a Damage bonus, handed out once the targets are known (shareBonus).
     function rollAttack(atk) {
       const strikes = [];
       for (let i = 0; i < atk.strikes; i++) {
         const dice = roll(atk.dice, atk.sides);
-        const failed = dice.every(v => v === 1);
+        const failed = Fight.strikeFails(dice);
         const flat = atk.flat || 0;
         strikes.push({ dice, flat, failed, value: failed ? 0 : sum(dice) + flat });
       }
       return { strikes, bonus: atk.bonus || 0, ap: atk.ap || 0, ignoreArmor: !!atk.ignoreArmor, area: !!atk.area };
     }
-    // One attack's Damage bonus shared among its targets as evenly as it goes, the first ones getting what is left over.
-    const shareBonus = (bonus, targets) => Array.from({ length: targets }, (_, i) => Math.floor(bonus / targets) + (i < bonus % targets ? 1 : 0));
 
     // ---------- Ending combat ----------
 

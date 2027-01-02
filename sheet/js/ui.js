@@ -63,7 +63,7 @@ function logRoll(label, r, extra = '') {
 function quickRoll(kind, statKey) {
   const L = totals(current).live, D10 = m => DICE.roll(DICE.withMod('D10', m));
   if (kind === 'init') return logRoll('Initiative', D10(L.PER));
-  if (kind === 'speed') { const r = D10(L.SPD); return logRoll('Speed roll', r, `move ${Math.max(2, r.total)}M`); }
+  if (kind === 'speed') { const r = D10(L.SPD); return logRoll('Speed roll', r, `move ${Core.rolledMovement(r.total)}M`); }
   if (kind === 'stat') return logRoll(`${STATN[statKey]} contest`, D10(L[statKey]));
   if (kind === 'ooc') {
     return logRoll('Out of combat', DICE.roll('D10'), 'your GM says whether it works');

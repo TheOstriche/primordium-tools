@@ -21,7 +21,8 @@ Everything more than one app needs lives here, once. Each file sets one global (
 
 | File | Global | What it holds | Used by |
 |---|---|---|---|
-| `core.js` (*Node*) | `PrimordiumCore` | The game's rule tables and small helpers: rarities what they multiply the Damage bonus by and which abilities use it, the level each path tier opens at, the unarmed strike, stats, the D20 tactics table, cooldowns, roles and XP, stacks and recovery, movement; `esc`, `slug`, `signed`, `plural`. | all |
+| `core.js` (*Node*) | `PrimordiumCore` | The game's rule tables and small helpers: rarities what they multiply the Damage bonus by and which abilities use it, the level each path tier opens at, the unarmed strike, stats, the D20 tactics table, cooldowns, roles and XP, movement; `esc`, `slug`, `signed`, `plural`. | all |
+| `combat-rules.js` (*Node*) | `PrimordiumCombat` | How a fight works: initiative and ties, damage (armor, a failed dodge, resistance, a block, in that order), dodging, what stacks do and how they recover, the death clock. No dice and no screens: the apps roll and pass the results in. `tools/test-combat-rules.js` checks it, and fails if an app gets its own copy of one of these rules. | sheet, GM, First Session |
 | `primordium-data.js` | `PRIMORDIUM_DATA` | Every skill (tiers, paths, abilities, perks), race stats and specials, background traits. One entry to a line, kept so by `tools/format-data.js`. Generated from the owner's working sheets. | all |
 | `guide-data.js` | `PRIMORDIUM_GUIDE` | Guide text more than one app shows: rules sections, race lore, skill summaries and damage stats, the traits intro and sections, starting wealth and equipment. | sheet, Codex |
 | `items-data.js` | `PRIMORDIUM_ITEMS` | Items: materials, gear and its prices by tier, Condition and armor rules, consumables, selling and Haggler, which tiers shops stock by level, and the GM tool's shop defaults (shop types, quantities). | all |
@@ -46,6 +47,7 @@ Everything more than one app needs lives here, once. Each file sets one global (
 Owner's guides and working sheets
   ├─ shared/primordium-data.js, shared/npc-data.js   (generated; edit to change game data)
   ├─ shared/core.js                                   (rule tables, hand-written)
+  ├─ shared/combat-rules.js                           (how a fight works, hand-written)
   ├─ shared/items-data.js                             (materials, gear, prices, consumables, shop stock)
   ├─ shared/guide-data.js                             (rules text, race lore, skill summaries, trait sections, starting wealth and equipment)
   ├─ codex/codex-data.js                              (other tables, creature family notes: Codex only)
@@ -54,7 +56,7 @@ Owner's guides and working sheets
   └─ shared/map/primordium-map.json                   (the world map; the map app edits it, and its Save or
                                                         `node tools/build-map.js` writes shared/map/map-data.js)
         ↓
-  core.js → items-data.js → items.js → character-rules.js / tactics-deck.js / dice.js / fx.js → each app's own files
+  core.js → combat-rules.js → items-data.js → items.js → character-rules.js / tactics-deck.js / dice.js / fx.js → each app's own files
 ```
 
 ## Inside each app
@@ -108,7 +110,7 @@ All apps are on one site, so they share browser storage. Each uses its own keys:
 
 ## Changing things safely
 
-- **Game data:** edit `shared/primordium-data.js` or `shared/npc-data.js`; rule tables: `shared/core.js`. Keep `primordium-data.js` at one ability, perk, race or trait to a line, so GitHub Desktop shows exactly what changed; `node tools/format-data.js` lays it out again and never changes the contents. **After adding or rewording an ability, perk, trait or creature, run `node tools/format-data.js --read`**: it fills in the `rules` the apps use from the text and lists what changed. Run `node tools/test.js`.
+- **Game data:** edit `shared/primordium-data.js` or `shared/npc-data.js`; rule tables: `shared/core.js`; how a fight works: `shared/combat-rules.js`. Keep `primordium-data.js` at one ability, perk, race or trait to a line, so GitHub Desktop shows exactly what changed; `node tools/format-data.js` lays it out again and never changes the contents. **After adding or rewording an ability, perk, trait or creature, run `node tools/format-data.js --read`**: it fills in the `rules` the apps use from the text and lists what changed. Run `node tools/test.js`.
 - **A phone app's files (or anything in `shared/` it loads):** run `node tools/stamp-offline.js`. It raises the version in the app's `sw.js` and records a fingerprint of the cached files, so installed phones update; keep the file list there matching what its `index.html` loads. The tests fail if the version was not raised or a loaded file is not listed.
 - **The world map:** edit it in the map app and press Save, or replace `shared/map/primordium-map.json` and run `node tools/build-map.js`. After moving settlements, rivers or ranges, `node tools/route-roads.js` lays every road and path over the ground again by the road rules in its header. `node tools/test.js` checks the map (unique ids, roads join real settlements, settlements on land, rivers reach water) and that the packaged copy matches.
 - **A new screen or button:** follow the app's pattern: a view function in `views.js`, a `data-*` attribute on the button, an entry in `TAPS` in `app.js`.
